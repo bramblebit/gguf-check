@@ -1,0 +1,8 @@
+dist
+node_modules
+src/reference
+tests/fixtures
+package-lock.json
+.factory
+test-results
+playwright-report

@@ -1,0 +1,8 @@
+node_modules
+dist
+tests/fixtures/*.gguf
+tests/fixtures/*.bin
+tests/fixtures/*.txt
+test-results
+playwright-report
+.factory

@@ -1,0 +1,613 @@
+{
+  "families": [
+    {
+      "id": "qwen2.5",
+      "name": "Qwen 2.5",
+      "match": {
+        "architectures": [
+          "qwen2"
+        ],
+        "hints": [
+          "qwen2.5",
+          "qwen2-5",
+          "qwen-2.5"
+        ]
+      },
+      "variants": [
+        {
+          "id": "7b-instruct",
+          "label": "Qwen2.5 7B Instruct",
+          "repo": "Qwen/Qwen2.5-7B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "72b-instruct",
+          "label": "Qwen2.5 72B Instruct",
+          "repo": "Qwen/Qwen2.5-72B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "coder-7b-instruct",
+          "label": "Qwen2.5 Coder 7B Instruct",
+          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "qwen2.5",
+        "tag": "7b"
+      }
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen 3",
+      "match": {
+        "architectures": [
+          "qwen3",
+          "qwen3moe"
+        ],
+        "hints": [
+          "qwen3",
+          "qwen-3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "8b",
+          "label": "Qwen3 8B (Hybrid Thinking)",
+          "repo": "Qwen/Qwen3-8B",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "30b-a3b-instruct-2507",
+          "label": "Qwen3 30B-A3B Instruct 2507",
+          "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "30b-a3b-thinking-2507",
+          "label": "Qwen3 30B-A3B Thinking 2507",
+          "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "coder-30b-a3b-instruct",
+          "label": "Qwen3 Coder 30B-A3B Instruct",
+          "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "qwen3",
+        "tag": "8b"
+      }
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen 3.5",
+      "match": {
+        "architectures": [
+          "qwen35",
+          "qwen35moe"
+        ],
+        "hints": [
+          "qwen3.5",
+          "qwen3-5",
+          "qwen-3.5",
+          "qwen35"
+        ]
+      },
+      "variants": [
+        {
+          "id": "0.8b",
+          "label": "Qwen3.5 0.8B",
+          "repo": "Qwen/Qwen3.5-0.8B",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "9b",
+          "label": "Qwen3.5 9B",
+          "repo": "Qwen/Qwen3.5-9B",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "35b-a3b",
+          "label": "Qwen3.5 35B-A3B",
+          "repo": "Qwen/Qwen3.5-35B-A3B",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "397b-a17b",
+          "label": "Qwen3.5 397B-A17B",
+          "repo": "Qwen/Qwen3.5-397B-A17B",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "qwen3.5",
+        "tag": "9b"
+      }
+    },
+    {
+      "id": "llama3",
+      "name": "Llama 3.1 / 3.2 / 3.3",
+      "match": {
+        "architectures": [
+          "llama"
+        ],
+        "hints": [
+          "llama-3",
+          "llama3",
+          "llama 3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "3.1-8b-instruct",
+          "label": "Llama 3.1 8B Instruct",
+          "repo": "unsloth/Llama-3.1-8B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main",
+          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        },
+        {
+          "id": "3.2-3b-instruct",
+          "label": "Llama 3.2 3B Instruct",
+          "repo": "unsloth/Llama-3.2-3B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main",
+          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        },
+        {
+          "id": "3.3-70b-instruct",
+          "label": "Llama 3.3 70B Instruct",
+          "repo": "unsloth/Llama-3.3-70B-Instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main",
+          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        }
+      ],
+      "ollama": {
+        "model": "llama3.1",
+        "tag": "8b"
+      }
+    },
+    {
+      "id": "gemma3",
+      "name": "Gemma 3",
+      "match": {
+        "architectures": [
+          "gemma3"
+        ],
+        "hints": [
+          "gemma-3",
+          "gemma3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "4b-it",
+          "label": "Gemma 3 4B IT",
+          "repo": "unsloth/gemma-3-4b-it",
+          "path": "chat_template.jinja",
+          "ref": "main",
+          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        },
+        {
+          "id": "1b-it",
+          "label": "Gemma 3 1B IT",
+          "repo": "unsloth/gemma-3-1b-it",
+          "path": "chat_template.jinja",
+          "ref": "main",
+          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        },
+        {
+          "id": "27b-it",
+          "label": "Gemma 3 27B IT",
+          "repo": "unsloth/gemma-3-27b-it",
+          "path": "chat_template.jinja",
+          "ref": "main",
+          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+        }
+      ],
+      "ollama": {
+        "model": "gemma3",
+        "tag": "4b"
+      }
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma 4",
+      "match": {
+        "architectures": [
+          "gemma4"
+        ],
+        "hints": [
+          "gemma-4",
+          "gemma4"
+        ]
+      },
+      "variants": [
+        {
+          "id": "e2b-it",
+          "label": "Gemma 4 E2B IT",
+          "repo": "google/gemma-4-E2B-it",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "e4b-it",
+          "label": "Gemma 4 E4B IT",
+          "repo": "google/gemma-4-E4B-it",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "31b-it",
+          "label": "Gemma 4 31B IT",
+          "repo": "google/gemma-4-31B-it",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "26b-a4b-it",
+          "label": "Gemma 4 26B-A4B IT",
+          "repo": "google/gemma-4-26B-A4B-it",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "gemma4",
+        "tag": "e4b"
+      }
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral Instruct",
+      "match": {
+        "architectures": [
+          "llama",
+          "mistral"
+        ],
+        "hints": [
+          "mistral-7b",
+          "mistral-instruct",
+          "mixtral",
+          "mistral"
+        ]
+      },
+      "variants": [
+        {
+          "id": "7b-instruct-v0.1",
+          "label": "Mistral 7B Instruct v0.1",
+          "repo": "mistralai/Mistral-7B-Instruct-v0.1",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "7b-instruct-v0.2",
+          "label": "Mistral 7B Instruct v0.2",
+          "repo": "mistralai/Mistral-7B-Instruct-v0.2",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "7b-instruct-v0.3",
+          "label": "Mistral 7B Instruct v0.3",
+          "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "mixtral-8x7b-instruct-v0.1",
+          "label": "Mixtral 8x7B Instruct v0.1",
+          "repo": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "mistral",
+        "tag": "7b"
+      }
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "Mistral Nemo / Ministral",
+      "match": {
+        "architectures": [
+          "llama"
+        ],
+        "hints": [
+          "mistral-nemo",
+          "nemo",
+          "ministral"
+        ]
+      },
+      "variants": [
+        {
+          "id": "nemo-instruct-2407",
+          "label": "Mistral Nemo Instruct 2407",
+          "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "ministral-8b-instruct-2410",
+          "label": "Ministral 8B Instruct 2410",
+          "repo": "mistralai/Ministral-8B-Instruct-2410",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "mistral-nemo",
+        "tag": "12b"
+      }
+    },
+    {
+      "id": "mistral-small",
+      "name": "Mistral Small",
+      "match": {
+        "architectures": [
+          "llama",
+          "mistral3"
+        ],
+        "hints": [
+          "mistral-small",
+          "mistral small"
+        ]
+      },
+      "variants": [
+        {
+          "id": "24b-instruct-2501",
+          "label": "Mistral Small 24B Instruct 2501",
+          "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "3.1-24b-instruct-2503",
+          "label": "Mistral Small 3.1 24B Instruct 2503",
+          "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "3.2-24b-instruct-2506",
+          "label": "Mistral Small 3.2 24B Instruct 2506",
+          "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+          "path": "chat_template.jinja",
+          "ref": "main",
+          "note": "Offizielles mistralai-Repo enthält kein chat_template (404, nur mistral-common); unverändertes Template aus unsloth-Spiegel."
+        }
+      ],
+      "ollama": {
+        "model": "mistral-small",
+        "tag": "24b"
+      }
+    },
+    {
+      "id": "phi3",
+      "name": "Phi-3",
+      "match": {
+        "architectures": [
+          "phi3"
+        ],
+        "hints": [
+          "phi-3",
+          "phi3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "mini-4k-instruct",
+          "label": "Phi-3 mini 4k Instruct",
+          "repo": "microsoft/Phi-3-mini-4k-instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "medium-4k-instruct",
+          "label": "Phi-3 medium 4k Instruct",
+          "repo": "microsoft/Phi-3-medium-4k-instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "3.5-mini-instruct",
+          "label": "Phi-3.5 mini Instruct",
+          "repo": "microsoft/Phi-3.5-mini-instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "phi3",
+        "tag": "mini"
+      }
+    },
+    {
+      "id": "phi4",
+      "name": "Phi-4",
+      "match": {
+        "architectures": [
+          "phi3"
+        ],
+        "hints": [
+          "phi-4",
+          "phi4"
+        ]
+      },
+      "variants": [
+        {
+          "id": "14b",
+          "label": "Phi-4 14B",
+          "repo": "microsoft/phi-4",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "mini-instruct",
+          "label": "Phi-4 mini Instruct",
+          "repo": "microsoft/Phi-4-mini-instruct",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "phi4",
+        "tag": "14b"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek V3 / R1",
+      "match": {
+        "architectures": [
+          "deepseek2"
+        ],
+        "hints": [
+          "deepseek-v3",
+          "deepseek-r1",
+          "deepseek_v3",
+          "deepseek-v2"
+        ]
+      },
+      "variants": [
+        {
+          "id": "v3",
+          "label": "DeepSeek V3",
+          "repo": "deepseek-ai/DeepSeek-V3",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "v3-0324",
+          "label": "DeepSeek V3 0324",
+          "repo": "deepseek-ai/DeepSeek-V3-0324",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "v3.1",
+          "label": "DeepSeek V3.1",
+          "repo": "deepseek-ai/DeepSeek-V3.1",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "r1",
+          "label": "DeepSeek R1",
+          "repo": "deepseek-ai/DeepSeek-R1",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "r1-0528",
+          "label": "DeepSeek R1 0528",
+          "repo": "deepseek-ai/DeepSeek-R1-0528",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "deepseek-v3",
+        "tag": "latest"
+      }
+    },
+    {
+      "id": "deepseek-r1-distill",
+      "name": "DeepSeek R1 Distill",
+      "match": {
+        "architectures": [
+          "qwen2",
+          "llama"
+        ],
+        "hints": [
+          "deepseek-r1-distill",
+          "r1-distill"
+        ]
+      },
+      "variants": [
+        {
+          "id": "qwen-7b",
+          "label": "R1-Distill-Qwen 7B",
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "qwen-32b",
+          "label": "R1-Distill-Qwen 32B",
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "llama-8b",
+          "label": "R1-Distill-Llama 8B",
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        },
+        {
+          "id": "llama-70b",
+          "label": "R1-Distill-Llama 70B",
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+          "path": "tokenizer_config.json",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "deepseek-r1",
+        "tag": "7b"
+      }
+    },
+    {
+      "id": "gpt-oss",
+      "name": "GPT-OSS",
+      "match": {
+        "architectures": [
+          "gpt-oss"
+        ],
+        "hints": [
+          "gpt-oss",
+          "gptoss"
+        ]
+      },
+      "variants": [
+        {
+          "id": "20b",
+          "label": "gpt-oss-20b",
+          "repo": "openai/gpt-oss-20b",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        },
+        {
+          "id": "120b",
+          "label": "gpt-oss-120b",
+          "repo": "openai/gpt-oss-120b",
+          "path": "chat_template.jinja",
+          "ref": "main"
+        }
+      ],
+      "ollama": {
+        "model": "gpt-oss",
+        "tag": "20b"
+      }
+    }
+  ]
+}
