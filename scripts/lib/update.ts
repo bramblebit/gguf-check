@@ -7,6 +7,9 @@ import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { scanTemplate } from '../../src/analysis/patterns';
+import { locateHit, makeOrigin } from '../../src/analysis/context';
+import { reviewedKeys, type ReviewedHit } from '../../src/analysis/reviewed';
+import type { RefFamily } from '../../src/analysis/reference';
 
 export type SourceType = 'vendor' | 'converter';
 
@@ -211,6 +214,91 @@ export interface UpdateOptions {
   /** Fehler (außer roten Treffern) nicht als Abbruchgrund werten. */
   allowErrors?: boolean;
   now?: string;
+  /** Freigegebene Konvertierer-Treffer (`scripts/reviewed-hits.json`). */
+  reviewed?: readonly ReviewedHit[];
+}
+
+/** Gelber Treffer in einer Fassung ohne Hersteller-Quelle, die auch in keiner Hersteller-Fassung steht. */
+export interface ConverterHit {
+  family: string;
+  familyName: string;
+  label: string;
+  sources: string[];
+  rule: string;
+  /** Zeilennummern (1-basiert) */
+  first: number;
+  last: number;
+  line: string;
+  context: { before: string[]; after: string[]; firstLine: number };
+  approved: boolean;
+  key: string;
+}
+
+/* eslint-disable no-control-regex -- Steuerzeichen sollen hier gerade erfasst werden */
+const INVISIBLE_CHARS =
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u00ad\u061c\u180e\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/g;
+/* eslint-enable no-control-regex */
+
+/** Unsichtbare Zeichen als `\uXXXX` sichtbar machen und auf 200 Zeichen kürzen. */
+export function showLine(line: string, max = 200): string {
+  const cut = line.length > max ? `${line.slice(0, max)}…` : line;
+  return cut.replace(
+    INVISIBLE_CHARS,
+    (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`,
+  );
+}
+
+/** Markdown-Prüfbericht für Menschen (`reports/konvertierer-treffer.md`). */
+export function renderReport(
+  hits: readonly ConverterHit[],
+  now: string,
+): string {
+  const out = [
+    '# Treffer aus Konvertierer-Fassungen',
+    '',
+    `Erzeugt von \`npm run update-templates\` am ${now.slice(0, 10)}. Zu lesen von einem Menschen.`,
+    '',
+    'Gelbe Mustertreffer in Referenzfassungen ohne Hersteller-Quelle (unsloth, lmstudio-community, …),',
+    'deren Zeile auch in keiner Hersteller-Fassung der Familie steht. Nach dem Lesen harmlose Treffer in',
+    '`scripts/reviewed-hits.json` freigeben (Regel, SHA-256 der Zeile, Familie, Notiz, Datum); bis dahin',
+    'bleiben sie in Nutzerdateien gelb. Zeilenangaben: 1-basiert, Leerraum am Zeilenende entfernt.',
+    '',
+    `Offen: ${hits.filter((h) => !h.approved).length}, freigegeben: ${hits.filter((h) => h.approved).length}.`,
+    '',
+  ];
+  if (hits.length === 0) out.push('Keine Treffer.', '');
+  const fence = (body: string): string => {
+    const n = Math.max(
+      3,
+      ...[...body.matchAll(/~+/g)].map((m) => m[0].length + 1),
+    );
+    const f = '~'.repeat(n);
+    return `${f}\n${body}\n${f}`;
+  };
+  for (const h of hits) {
+    const where =
+      h.first === h.last ? `Zeile ${h.first}` : `Zeilen ${h.first}–${h.last}`;
+    out.push(
+      `## ${h.familyName} – ${h.label}`,
+      '',
+      `- Familie: \`${h.family}\``,
+      `- Quelle(n): ${h.sources.join(', ')}`,
+      `- Regel: \`${h.rule}\``,
+      `- ${where}${h.approved ? ' (freigegeben)' : ' (**offen**)'}`,
+      `- Schlüssel: \`${h.key}\``,
+      '',
+    );
+    const body: string[] = [];
+    let n = h.context.firstLine;
+    for (const l of h.context.before)
+      body.push(`  ${String(n++).padStart(5)}  ${showLine(l)}`);
+    for (const l of h.line.split('\n'))
+      body.push(`> ${String(n++).padStart(5)}  ${showLine(l)}`);
+    for (const l of h.context.after)
+      body.push(`  ${String(n++).padStart(5)}  ${showLine(l)}`);
+    out.push(fence(body.join('\n')), '');
+  }
+  return out.join('\n');
 }
 
 export interface FamilySummary {
@@ -224,8 +312,15 @@ export interface UpdateResult {
   index: OutIndex;
   summary: FamilySummary[];
   errors: string[];
-  /** Gelbe Mustertreffer in Fassungen ohne Hersteller-Quelle (nur Konvertierer) – bitte ansehen. */
+  /** Offene (nicht freigegebene) Treffer aus Konvertierer-Fassungen, mit Fundstelle. */
   warnings: string[];
+  /** Alle Treffer aus Konvertierer-Fassungen (offen und freigegeben). */
+  hits: ConverterHit[];
+  approvedCount: number;
+  /** Einträge in `reviewed-hits.json`, zu denen es keinen Treffer mehr gibt. */
+  stale: string[];
+  /** Prüfbericht (Markdown). */
+  report: string;
   written: boolean;
 }
 
@@ -263,6 +358,9 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
   const outFamilies: OutFamily[] = [];
   const redErrors: string[] = [];
   const warnings: string[] = [];
+  const hits: ConverterHit[] = [];
+  const reviewedList = opt.reviewed ?? [];
+  const approvedKeys = reviewedKeys(reviewedList);
   const summary: FamilySummary[] = [];
 
   for (const fam of families) {
@@ -426,14 +524,59 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
       const t = (found.get(v.sha256) as Found).template;
       files.set(v.file, t);
       redErrors.push(...redHits(`${fam.id}/${v.label}`, t));
-      // Gelbe Treffer in Fassungen, die nur aus Konvertierer-Quellen stammen, würden in Nutzerdateien
-      // als „Info“ gelten: hier sichtbar machen, damit sie jemand liest.
+      // Gelbe Treffer in Fassungen ohne Hersteller-Quelle gelten in Nutzerdateien nur nach menschlicher
+      // Freigabe als Info: hier mit Fundstelle sammeln (Zeilen, die auch in Hersteller-Fassungen stehen, nicht).
       if (!v.sources.some((s) => s.type === 'vendor')) {
-        const yellow = scanTemplate(t).filter((f) => f.level === 'review');
-        if (yellow.length)
-          warnings.push(
-            `${fam.id}/${v.label}: ${[...new Set(yellow.map((f) => f.ruleId))].join(', ')} (nur Konvertierer-Quelle)`,
-          );
+        const refFam: RefFamily = {
+          id: fam.id,
+          name: fam.name,
+          match: fam.match,
+          ollama: null,
+          variants: variants.map((x) => ({
+            id: x.id,
+            label: x.label,
+            sources: x.sources,
+            sha256: x.sha256,
+            template: (found.get(x.sha256) as Found).template,
+          })),
+        };
+        const self = refFam.variants.find((x) => x.sha256 === v.sha256);
+        const origin = makeOrigin(
+          refFam,
+          self ?? (refFam.variants[0] as never),
+        );
+        const seen = new Set<string>();
+        for (const f of scanTemplate(t).filter((f) => f.level === 'review')) {
+          const loc = locateHit(t, f);
+          if (origin(loc.span).vendor) continue;
+          const key = `${f.ruleId}:${sha256(loc.span)}`;
+          const dedupeKey = `${key}:${loc.first}`;
+          if (seen.has(dedupeKey)) continue;
+          seen.add(dedupeKey);
+          const ctx = 3;
+          const from = Math.max(0, loc.first - 1 - ctx);
+          hits.push({
+            family: fam.id,
+            familyName: fam.name,
+            label: v.label,
+            sources: [
+              ...new Set(
+                v.sources.map((s) => `${s.repo}@${s.commit.slice(0, 10)}`),
+              ),
+            ],
+            rule: f.ruleId,
+            first: loc.first,
+            last: loc.last,
+            line: loc.span,
+            context: {
+              firstLine: from + 1,
+              before: loc.lines.slice(from, loc.first - 1),
+              after: loc.lines.slice(loc.last, loc.last + ctx),
+            },
+            approved: approvedKeys.has(key),
+            key,
+          });
+        }
       }
     }
 
@@ -528,5 +671,32 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
     );
     written = true;
   }
-  return { index, summary, errors, warnings, written };
+  const open = hits.filter((h) => !h.approved);
+  for (const h of open)
+    warnings.push(
+      `${h.family}/${h.label}: ${h.rule}, Zeile ${h.first}${h.last > h.first ? `–${h.last}` : ''}: ${showLine(h.line.split('\n')[0] as string)} (nur Konvertierer-Quelle: ${h.sources.join(', ')})`,
+    );
+  const currentKeys = new Set(hits.map((h) => `${h.family}|${h.key}`));
+  const handled = new Set(families.map((f) => f.id));
+  const stale = reviewedList
+    .filter(
+      (e) =>
+        handled.has(e.family) &&
+        !currentKeys.has(`${e.family}|${e.rule}:${e.sha256}`),
+    )
+    .map(
+      (e) =>
+        `${e.family}: ${e.rule} ${e.sha256.slice(0, 12)} („${e.note}“) – veraltet, kein Treffer mehr`,
+    );
+  return {
+    index,
+    summary,
+    errors,
+    warnings,
+    hits,
+    approvedCount: hits.length - open.length,
+    stale,
+    report: renderReport(hits, now),
+    written,
+  };
 }

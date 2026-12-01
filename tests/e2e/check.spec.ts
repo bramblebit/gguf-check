@@ -56,3 +56,53 @@ test('Hilfe- und About-Seite sind erreichbar', async ({ page }) => {
   await page.getByRole('link', { name: 'About & Privacy' }).click();
   await expect(page.getByText('TODO: Impressum ergänzen')).toBeVisible();
 });
+
+for (const f of ['trailing-payload', 'duplicate-key', 'nul-alias']) {
+  test(`${f}.gguf: Warnkasten statt Export`, async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles(
+      '#file-input',
+      path.join(FIXTURE_DIR, `${f}.gguf`),
+    );
+    const card = page.locator('article.card-suspicious');
+    await expect(
+      card.getByRole('heading', { name: /Do not use this file/ }),
+    ).toBeVisible();
+    await expect(card.locator('.warn-box')).toContainText('ollama rm');
+    await expect(card.locator('.warn-box a')).toHaveAttribute('href', '#/help');
+    await expect(card.getByText('Use a clean template')).toHaveCount(0);
+    await expect(card.getByRole('button', { name: /Download/ })).toHaveCount(0);
+  });
+}
+
+test('powershell-template.gguf: Export mit gelbem Hinweis darüber', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.setInputFiles(
+    '#file-input',
+    path.join(FIXTURE_DIR, 'powershell-template.gguf'),
+  );
+  const card = page.locator('article.card-suspicious');
+  await expect(card.getByText('Use a clean template')).toBeVisible();
+  await expect(card.locator('.export > p.warn')).toContainText(
+    'The template in this file is suspicious',
+  );
+  await expect(
+    card.getByRole('button', { name: /Download \.jinja/ }),
+  ).toBeVisible();
+  await expect(card.locator('.warn-box')).toHaveCount(0);
+});
+
+test('clean.gguf: Export ohne Hinweis, sprechender Dateiname', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.setInputFiles('#file-input', path.join(FIXTURE_DIR, 'clean.gguf'));
+  const card = page.locator('article.card-none');
+  await expect(card.getByText('Use a clean template')).toBeVisible();
+  await expect(card.locator('.export > p.warn')).toHaveCount(0);
+  await expect(card.locator('.export')).toContainText(
+    /--chat-template-file qwen3-[a-z0-9-]+\.jinja/,
+  );
+});

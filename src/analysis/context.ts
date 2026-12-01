@@ -59,7 +59,7 @@ function lineOf(starts: readonly number[], index: number): number {
   return lo;
 }
 
-const hasVendor = (v: RefVariant): boolean =>
+export const hasVendor = (v: RefVariant): boolean =>
   v.sources.some((s) => s.type === 'vendor');
 
 /** Zeilen des Templates (normalisiert wie `normalizeTemplate`: Zeilenenden, Leerraum am Zeilenende). */
@@ -78,7 +78,7 @@ const containsLines = (padded: string, span: string): boolean =>
  * Herkunft einer Fundzeile in den Referenzen der Familie: `vendor` = steht in einer Fassung mit
  * Hersteller-Quelle; sonst Name der ersten Konvertierer-Quelle, in der sie steht.
  */
-function makeOrigin(family: RefFamily, prefer: RefVariant) {
+export function makeOrigin(family: RefFamily, prefer: RefVariant) {
   const padded = new Map<RefVariant, string>();
   const get = (v: RefVariant) => {
     let p = padded.get(v);
@@ -98,6 +98,23 @@ function makeOrigin(family: RefFamily, prefer: RefVariant) {
     const src =
       conv?.sources.find((s) => s.type === 'converter') ?? conv?.sources[0];
     return { vendor: false, source: src?.repo ?? '?' };
+  };
+}
+
+/** Fundstelle eines Treffers: Zeilen (1-basiert) und der normalisierte Zeilentext, auf den sich Freigaben beziehen. */
+export function locateHit(
+  text: string,
+  f: { start: number; end: number },
+): { first: number; last: number; span: string; lines: string[] } {
+  const starts = lineStarts(text);
+  const lines = normLines(text);
+  const a = lineOf(starts, f.start);
+  const b = lineOf(starts, Math.max(f.start, f.end - 1));
+  return {
+    first: a + 1,
+    last: b + 1,
+    span: lines.slice(a, b + 1).join('\n'),
+    lines,
   };
 }
 

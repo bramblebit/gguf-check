@@ -23,3 +23,11 @@
 - **Range-Request**: HTTP-Anfrage nur eines Byte-Bereichs; damit wird der GGUF-Dateikopf gelesen, ohne die Datei zu laden (nur im Update-Skript und in `test:real`).
 - **Bekannter Treffer (`known`)**: gelber Mustertreffer, der unverändert im offiziellen Template steht; wird als Info (grau) angezeigt.
 - **Beste Übereinstimmung**: der Referenzeintrag mit den wenigsten geänderten Zeilen (hinzugefügt + entfernt) zum geprüften Template.
+
+## Warnung und Freigabe
+
+- **Warnkasten**: roter Kasten „Do not use this file“ statt Export-Abschnitt, wenn Daten hinter dem letzten Tensor oder ein getarnter/doppelter Template-Schlüssel gefunden wurden.
+- **Exportplan**: Entscheidung (`warn`, `export-suspicious`, `export`, `none`), was der Export-Abschnitt zeigt.
+- **Freigabeliste (`scripts/reviewed-hits.json`)**: vom Betreiber gelesene, als harmlos eingestufte Konvertierer-Treffer (Regel-ID + SHA-256 der Fundzeile).
+- **Prüfbericht**: `reports/konvertierer-treffer.md`, vom Update-Skript erzeugt; alle Treffer aus Konvertierer-Fassungen mit Zeile und Kontext.
+- **Veraltete Freigabe**: Eintrag der Freigabeliste, zu dem es keinen Treffer mehr gibt.

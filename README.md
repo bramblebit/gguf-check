@@ -19,7 +19,7 @@ Drop one or more files on the page (or choose them). Files are recognised by the
 
 Levels: **Suspicious** (red), **Review** (yellow), **No known patterns** (grey). There is intentionally no green.
 
-For recognised families you can download a clean `Modelfile` (Ollama) or the original `.jinja` template (llama.cpp, `--jinja --chat-template-file <file>`).
+If the file itself is red (data after the last tensor, disguised template key), no export is offered – the card says "Do not use this file" instead. For other recognised files you can download a clean `Modelfile` (Ollama) or the original `.jinja` template (llama.cpp, `--jinja --chat-template-file <file>`; the file is named like `qwen3-original-release-2025-04.jinja`).
 
 Files are never loaded completely: only the header (and a few bytes at the end) are read via `Blob.slice()` inside a Web Worker. A 30 GB file is checked in seconds. The page ships a Content-Security-Policy with `connect-src 'none'`, so it cannot make network requests.
 
@@ -45,7 +45,7 @@ npm run update-templates              # fetch templates from the sources in scri
 npm run update-templates -- --dry-run # only show what would change
 ```
 
-For every vendor repo the script walks the **commit history** of `tokenizer_config.json` / `chat_template.jinja` and keeps every distinct template version (old releases and later revisions, all model sizes). It also reads the **head** of GGUF files from official GGUF sources (`ggml-org`, the vendor's own `*-GGUF`, `lmstudio-community`, `unsloth`) with HTTP range requests – never the whole file. Entries are de-duplicated by SHA-256 and carry all their sources (repo, path, commit, date, `vendor`/`converter`) plus a generated label such as "Qwen 3 – original release (2025-04)". Ollama templates come from `registry.ollama.ai`. The script aborts if a reference template triggers a red rule. Sources are listed in `scripts/sources.json` – no code change needed to add a family. The collection is shipped as a separate chunk that the worker loads on first use (ADR 0009).
+For every vendor repo the script walks the **commit history** of `tokenizer_config.json` / `chat_template.jinja` and keeps every distinct template version (old releases and later revisions, all model sizes). It also reads the **head** of GGUF files from official GGUF sources (`ggml-org`, the vendor's own `*-GGUF`, `lmstudio-community`, `unsloth`) with HTTP range requests – never the whole file. Entries are de-duplicated by SHA-256 and carry all their sources (repo, path, commit, date, `vendor`/`converter`) plus a generated label such as "Qwen 3 – original release (2025-04)". Ollama templates come from `registry.ollama.ai`. The script aborts if a reference template triggers a red rule. Yellow pattern hits that only appear in converter versions are written to `reports/konvertierer-treffer.md` (with line and context) and only count as "known" once a human has approved them in `scripts/reviewed-hits.json` (ADR 0013). Sources are listed in `scripts/sources.json` – no code change needed to add a family. The collection is shipped as a separate chunk that the worker loads on first use (ADR 0009).
 
 Tests that need the internet (real files from official sources, header only):
 

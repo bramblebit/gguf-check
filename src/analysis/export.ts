@@ -53,8 +53,10 @@ function sourceOf(variant: RefVariant): string {
 }
 
 /** Einzeiliger Kommentartext ohne Steuerzeichen. */
+/* eslint-disable no-control-regex -- Steuerzeichen sollen hier gerade erfasst werden */
 const oneLine = (s: string): string =>
   s.replace(/[\u0000-\u001f\u007f]+/g, ' ');
+/* eslint-enable no-control-regex */
 
 export function buildModelfile(
   family: RefFamily,
