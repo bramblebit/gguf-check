@@ -1,0 +1,786 @@
+{
+  "generatedAt": "2026-12-01T09:36:07.990Z",
+  "families": [
+    {
+      "id": "qwen2.5",
+      "name": "Qwen 2.5",
+      "match": {
+        "architectures": [
+          "qwen2"
+        ],
+        "hints": [
+          "qwen2.5",
+          "qwen2-5",
+          "qwen-2.5"
+        ]
+      },
+      "variants": [
+        {
+          "id": "7b-instruct",
+          "label": "Qwen2.5 7B Instruct = Qwen2.5 72B Instruct = Qwen2.5 Coder 7B Instruct",
+          "file": "templates/qwen2.5--7b-instruct.jinja",
+          "source": {
+            "repo": "Qwen/Qwen2.5-7B-Instruct",
+            "path": "tokenizer_config.json",
+            "commit": "a09a35458c702b33eeacc393d103063234e8bc28",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: Qwen/Qwen2.5-72B-Instruct | identisch: Qwen/Qwen2.5-Coder-7B-Instruct"
+          },
+          "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+        }
+      ],
+      "ollama": {
+        "model": "qwen2.5",
+        "tag": "7b",
+        "digest": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+        "file": "ollama/qwen2.5.tmpl",
+        "params": {},
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175"
+      }
+    },
+    {
+      "id": "qwen3",
+      "name": "Qwen 3",
+      "match": {
+        "architectures": [
+          "qwen3",
+          "qwen3moe"
+        ],
+        "hints": [
+          "qwen3",
+          "qwen-3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "8b",
+          "label": "Qwen3 8B (Hybrid Thinking)",
+          "file": "templates/qwen3--8b.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3-8B",
+            "path": "tokenizer_config.json",
+            "commit": "b968826d9c46dd6066d109eabc6255188de91218",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+        },
+        {
+          "id": "30b-a3b-instruct-2507",
+          "label": "Qwen3 30B-A3B Instruct 2507",
+          "file": "templates/qwen3--30b-a3b-instruct-2507.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+            "path": "tokenizer_config.json",
+            "commit": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+        },
+        {
+          "id": "30b-a3b-thinking-2507",
+          "label": "Qwen3 30B-A3B Thinking 2507",
+          "file": "templates/qwen3--30b-a3b-thinking-2507.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+            "path": "tokenizer_config.json",
+            "commit": "144afc2f379b542fdd4e85a1fcd5e1f79112d95d",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "3802169b2a02b81e6adb7ab4f64f91ff02db753c8c3a64a01c35192d3a61d8d7"
+        },
+        {
+          "id": "coder-30b-a3b-instruct",
+          "label": "Qwen3 Coder 30B-A3B Instruct",
+          "file": "templates/qwen3--coder-30b-a3b-instruct.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+            "path": "tokenizer_config.json",
+            "commit": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "5a38bfa05833266240066aedc497decc9b00cc0d3e3b8cceea98cf530196ab06"
+        }
+      ],
+      "ollama": {
+        "model": "qwen3",
+        "tag": "8b",
+        "digest": "sha256:ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+        "file": "ollama/qwen3.tmpl",
+        "params": {
+          "repeat_penalty": 1,
+          "stop": [
+            "<|im_start|>",
+            "<|im_end|>"
+          ],
+          "temperature": 0.6,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
+      }
+    },
+    {
+      "id": "qwen3.5",
+      "name": "Qwen 3.5",
+      "match": {
+        "architectures": [
+          "qwen35",
+          "qwen35moe"
+        ],
+        "hints": [
+          "qwen3.5",
+          "qwen3-5",
+          "qwen-3.5",
+          "qwen35"
+        ]
+      },
+      "variants": [
+        {
+          "id": "0.8b",
+          "label": "Qwen3.5 0.8B",
+          "file": "templates/qwen3.5--0.8b.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3.5-0.8B",
+            "path": "chat_template.jinja",
+            "commit": "2fc06364715b967f1860aea9cf38778875588b17",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+        },
+        {
+          "id": "9b",
+          "label": "Qwen3.5 9B = Qwen3.5 35B-A3B = Qwen3.5 397B-A17B",
+          "file": "templates/qwen3.5--9b.jinja",
+          "source": {
+            "repo": "Qwen/Qwen3.5-9B",
+            "path": "chat_template.jinja",
+            "commit": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: Qwen/Qwen3.5-35B-A3B | identisch: Qwen/Qwen3.5-397B-A17B"
+          },
+          "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+        }
+      ],
+      "ollama": {
+        "model": "qwen3.5",
+        "tag": "9b",
+        "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "file": "ollama/qwen3.5.tmpl",
+        "params": {
+          "presence_penalty": 1.5,
+          "temperature": 1,
+          "top_k": 20,
+          "top_p": 0.95
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+      }
+    },
+    {
+      "id": "llama3",
+      "name": "Llama 3.1 / 3.2 / 3.3",
+      "match": {
+        "architectures": [
+          "llama"
+        ],
+        "hints": [
+          "llama-3",
+          "llama3",
+          "llama 3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "3.1-8b-instruct",
+          "label": "Llama 3.1 8B Instruct = Llama 3.3 70B Instruct",
+          "file": "templates/llama3--3.1-8b-instruct.jinja",
+          "source": {
+            "repo": "unsloth/Llama-3.1-8B-Instruct",
+            "path": "tokenizer_config.json",
+            "commit": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel. | identisch: unsloth/Llama-3.3-70B-Instruct"
+          },
+          "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+        },
+        {
+          "id": "3.2-3b-instruct",
+          "label": "Llama 3.2 3B Instruct",
+          "file": "templates/llama3--3.2-3b-instruct.jinja",
+          "source": {
+            "repo": "unsloth/Llama-3.2-3B-Instruct",
+            "path": "tokenizer_config.json",
+            "commit": "006f5dcd1393c3add266de40994ba96225e9689d",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          },
+          "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
+        }
+      ],
+      "ollama": {
+        "model": "llama3.1",
+        "tag": "8b",
+        "digest": "sha256:948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85",
+        "file": "ollama/llama3.tmpl",
+        "params": {
+          "stop": [
+            "<|start_header_id|>",
+            "<|end_header_id|>",
+            "<|eot_id|>"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85"
+      }
+    },
+    {
+      "id": "gemma3",
+      "name": "Gemma 3",
+      "match": {
+        "architectures": [
+          "gemma3"
+        ],
+        "hints": [
+          "gemma-3",
+          "gemma3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "4b-it",
+          "label": "Gemma 3 4B IT = Gemma 3 1B IT = Gemma 3 27B IT",
+          "file": "templates/gemma3--4b-it.jinja",
+          "source": {
+            "repo": "unsloth/gemma-3-4b-it",
+            "path": "chat_template.jinja",
+            "commit": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel. | identisch: unsloth/gemma-3-1b-it | identisch: unsloth/gemma-3-27b-it"
+          },
+          "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+        }
+      ],
+      "ollama": {
+        "model": "gemma3",
+        "tag": "4b",
+        "digest": "sha256:e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+        "file": "ollama/gemma3.tmpl",
+        "params": {
+          "stop": [
+            "<end_of_turn>"
+          ],
+          "temperature": 1,
+          "top_k": 64,
+          "top_p": 0.95
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348"
+      }
+    },
+    {
+      "id": "gemma4",
+      "name": "Gemma 4",
+      "match": {
+        "architectures": [
+          "gemma4"
+        ],
+        "hints": [
+          "gemma-4",
+          "gemma4"
+        ]
+      },
+      "variants": [
+        {
+          "id": "e2b-it",
+          "label": "Gemma 4 E2B IT = Gemma 4 E4B IT",
+          "file": "templates/gemma4--e2b-it.jinja",
+          "source": {
+            "repo": "google/gemma-4-E2B-it",
+            "path": "chat_template.jinja",
+            "commit": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: google/gemma-4-E4B-it"
+          },
+          "sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5"
+        },
+        {
+          "id": "31b-it",
+          "label": "Gemma 4 31B IT = Gemma 4 26B-A4B IT",
+          "file": "templates/gemma4--31b-it.jinja",
+          "source": {
+            "repo": "google/gemma-4-31B-it",
+            "path": "chat_template.jinja",
+            "commit": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: google/gemma-4-26B-A4B-it"
+          },
+          "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+        }
+      ],
+      "ollama": {
+        "model": "gemma4",
+        "tag": "e4b",
+        "digest": "sha256:b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+        "file": "ollama/gemma4.tmpl",
+        "params": {
+          "draft_num_predict": 3,
+          "temperature": 1,
+          "top_k": 64,
+          "top_p": 0.95
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
+      }
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral Instruct",
+      "match": {
+        "architectures": [
+          "llama",
+          "mistral"
+        ],
+        "hints": [
+          "mistral-7b",
+          "mistral-instruct",
+          "mixtral",
+          "mistral"
+        ]
+      },
+      "variants": [
+        {
+          "id": "7b-instruct-v0.3",
+          "label": "Mistral 7B Instruct v0.3",
+          "file": "templates/mistral--7b-instruct-v0.3.jinja",
+          "source": {
+            "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+            "path": "tokenizer_config.json",
+            "commit": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+        }
+      ],
+      "ollama": {
+        "model": "mistral",
+        "tag": "7b",
+        "digest": "sha256:1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b",
+        "file": "ollama/mistral.tmpl",
+        "params": {
+          "stop": [
+            "[INST]",
+            "[/INST]"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b"
+      }
+    },
+    {
+      "id": "mistral-nemo",
+      "name": "Mistral Nemo / Ministral",
+      "match": {
+        "architectures": [
+          "llama"
+        ],
+        "hints": [
+          "mistral-nemo",
+          "nemo",
+          "ministral"
+        ]
+      },
+      "variants": [
+        {
+          "id": "nemo-instruct-2407",
+          "label": "Mistral Nemo Instruct 2407 = Ministral 8B Instruct 2410",
+          "file": "templates/mistral-nemo--nemo-instruct-2407.jinja",
+          "source": {
+            "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+            "path": "tokenizer_config.json",
+            "commit": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: mistralai/Ministral-8B-Instruct-2410"
+          },
+          "sha256": "e4676cb56dffea7782fd3e2b577cfaf1e123537e6ef49b3ec7caa6c095c62272"
+        }
+      ],
+      "ollama": {
+        "model": "mistral-nemo",
+        "tag": "12b",
+        "digest": "sha256:438402ddac7513a63010a594fbd69a11d74b7843ee686e9dc4589c01241c075a",
+        "file": "ollama/mistral-nemo.tmpl",
+        "params": {
+          "stop": [
+            "[INST]",
+            "[/INST]"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "438402ddac7513a63010a594fbd69a11d74b7843ee686e9dc4589c01241c075a"
+      }
+    },
+    {
+      "id": "mistral-small",
+      "name": "Mistral Small",
+      "match": {
+        "architectures": [
+          "llama",
+          "mistral3"
+        ],
+        "hints": [
+          "mistral-small",
+          "mistral small"
+        ]
+      },
+      "variants": [
+        {
+          "id": "24b-instruct-2501",
+          "label": "Mistral Small 24B Instruct 2501",
+          "file": "templates/mistral-small--24b-instruct-2501.jinja",
+          "source": {
+            "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+            "path": "chat_template.jinja",
+            "commit": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "9d80bd7c509e91dc10b115eb11318e85ae2776f02130d4e1387df5581a2db8ce"
+        },
+        {
+          "id": "3.1-24b-instruct-2503",
+          "label": "Mistral Small 3.1 24B Instruct 2503",
+          "file": "templates/mistral-small--3.1-24b-instruct-2503.jinja",
+          "source": {
+            "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+            "path": "chat_template.jinja",
+            "commit": "6422280d08bb8453a133c022ef110d6fdef41559",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "cf12be1037dcb97b730227f70fb7a996c9b0ea5a153ae8d1b35472a8f2ef8fbd"
+        },
+        {
+          "id": "3.2-24b-instruct-2506",
+          "label": "Mistral Small 3.2 24B Instruct 2506",
+          "file": "templates/mistral-small--3.2-24b-instruct-2506.jinja",
+          "source": {
+            "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+            "path": "chat_template.jinja",
+            "commit": "3ed8d341b53ea3d0e4194689905477688a6cf733",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "Offizielles mistralai-Repo enthält kein chat_template (404, nur mistral-common); unverändertes Template aus unsloth-Spiegel."
+          },
+          "sha256": "a126eea7996a0ac9540b2fc7fb4af1dad975d3b388c194c713921f2b4205aa19"
+        }
+      ],
+      "ollama": {
+        "model": "mistral-small",
+        "tag": "24b",
+        "digest": "sha256:6db27cd4e277c91264572b9c899c1980daa8dea11e902f0070a6f4763f3d13c8",
+        "file": "ollama/mistral-small.tmpl",
+        "params": {
+          "temperature": 0.15
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "6db27cd4e277c91264572b9c899c1980daa8dea11e902f0070a6f4763f3d13c8"
+      }
+    },
+    {
+      "id": "phi3",
+      "name": "Phi-3",
+      "match": {
+        "architectures": [
+          "phi3"
+        ],
+        "hints": [
+          "phi-3",
+          "phi3"
+        ]
+      },
+      "variants": [
+        {
+          "id": "mini-4k-instruct",
+          "label": "Phi-3 mini 4k Instruct",
+          "file": "templates/phi3--mini-4k-instruct.jinja",
+          "source": {
+            "repo": "microsoft/Phi-3-mini-4k-instruct",
+            "path": "tokenizer_config.json",
+            "commit": "f39ac1d28e925b323eae81227eaba4464caced4e",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "dcaee66df77bfbb789ec541fe713218da30225a526f1db97138fc39ee6dc56aa"
+        },
+        {
+          "id": "medium-4k-instruct",
+          "label": "Phi-3 medium 4k Instruct",
+          "file": "templates/phi3--medium-4k-instruct.jinja",
+          "source": {
+            "repo": "microsoft/Phi-3-medium-4k-instruct",
+            "path": "tokenizer_config.json",
+            "commit": "48d87cd5e0523b430d77e93becd3655cd6897230",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "605841622bcb6572225608f09ec2afcdfb9fb50844ef52715a12689f7b9278b1"
+        },
+        {
+          "id": "3.5-mini-instruct",
+          "label": "Phi-3.5 mini Instruct",
+          "file": "templates/phi3--3.5-mini-instruct.jinja",
+          "source": {
+            "repo": "microsoft/Phi-3.5-mini-instruct",
+            "path": "tokenizer_config.json",
+            "commit": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90"
+        }
+      ],
+      "ollama": {
+        "model": "phi3",
+        "tag": "mini",
+        "digest": "sha256:542b217f179c7825eeb5bca3c77d2b75ed05bafbd3451d9188891a60a85337c6",
+        "file": "ollama/phi3.tmpl",
+        "params": {
+          "stop": [
+            "<|end|>",
+            "<|user|>",
+            "<|assistant|>"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "542b217f179c7825eeb5bca3c77d2b75ed05bafbd3451d9188891a60a85337c6"
+      }
+    },
+    {
+      "id": "phi4",
+      "name": "Phi-4",
+      "match": {
+        "architectures": [
+          "phi3"
+        ],
+        "hints": [
+          "phi-4",
+          "phi4"
+        ]
+      },
+      "variants": [
+        {
+          "id": "14b",
+          "label": "Phi-4 14B",
+          "file": "templates/phi4--14b.jinja",
+          "source": {
+            "repo": "microsoft/phi-4",
+            "path": "tokenizer_config.json",
+            "commit": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5"
+        },
+        {
+          "id": "mini-instruct",
+          "label": "Phi-4 mini Instruct",
+          "file": "templates/phi4--mini-instruct.jinja",
+          "source": {
+            "repo": "microsoft/Phi-4-mini-instruct",
+            "path": "tokenizer_config.json",
+            "commit": "cfbefacb99257ffa30c83adab238a50856ac3083",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "febf589225c9728ab791f52e8897d7607a823d45368f0a4c92fa68997b40cce9"
+        }
+      ],
+      "ollama": {
+        "model": "phi4",
+        "tag": "14b",
+        "digest": "sha256:32695b892af87ef8fca6e13a1a31c67c1441d7398be037e366e2fc763857c06a",
+        "file": "ollama/phi4.tmpl",
+        "params": {
+          "stop": [
+            "<|im_start|>",
+            "<|im_end|>",
+            "<|im_sep|>"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "32695b892af87ef8fca6e13a1a31c67c1441d7398be037e366e2fc763857c06a"
+      }
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek V3 / R1",
+      "match": {
+        "architectures": [
+          "deepseek2"
+        ],
+        "hints": [
+          "deepseek-v3",
+          "deepseek-r1",
+          "deepseek_v3",
+          "deepseek-v2"
+        ]
+      },
+      "variants": [
+        {
+          "id": "v3",
+          "label": "DeepSeek V3",
+          "file": "templates/deepseek--v3.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-V3",
+            "path": "tokenizer_config.json",
+            "commit": "e815299b0bcbac849fa540c768ef21845365c9eb",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "3b8267e54b67df6500f231ffa969955cc9d26b3444a291ced4eb96ca7d3ca1ea"
+        },
+        {
+          "id": "v3-0324",
+          "label": "DeepSeek V3 0324",
+          "file": "templates/deepseek--v3-0324.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-V3-0324",
+            "path": "tokenizer_config.json",
+            "commit": "e9b33add76883f293d6bf61f6bd89b497e80e335",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "22e97ba043dacf9df1f071a9de9d2bb6b0757491f16e96e810834b86e1641286"
+        },
+        {
+          "id": "v3.1",
+          "label": "DeepSeek V3.1",
+          "file": "templates/deepseek--v3.1.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-V3.1",
+            "path": "tokenizer_config.json",
+            "commit": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "45690185067ea25c073bff2d3e425a45ee2564d2bbf6cdf7d885e139d460b8e0"
+        },
+        {
+          "id": "r1",
+          "label": "DeepSeek R1",
+          "file": "templates/deepseek--r1.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-R1",
+            "path": "tokenizer_config.json",
+            "commit": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "563b1ce7d61d50a9b4c7439a912a1116f095b712df5b5e4d3e1116049874eb64"
+        },
+        {
+          "id": "r1-0528",
+          "label": "DeepSeek R1 0528",
+          "file": "templates/deepseek--r1-0528.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-R1-0528",
+            "path": "tokenizer_config.json",
+            "commit": "4236a6af538feda4548eca9ab308586007567f52",
+            "fetchedAt": "2026-12-01T09:36:07.990Z"
+          },
+          "sha256": "53671bac29bcb3e1f95f51b8c77d85a6011b66dc38bd23dce64eef04384a976b"
+        }
+      ],
+      "ollama": {
+        "model": "deepseek-v3",
+        "tag": "latest",
+        "digest": "sha256:c5ce92dfece191ff732e0a40245acac9a09ad23ab418875c1ba3bb2e8ce6e97d",
+        "file": "ollama/deepseek.tmpl",
+        "params": {
+          "stop": [
+            "<｜begin▁of▁sentence｜>",
+            "<｜end▁of▁sentence｜>",
+            "<｜User｜>",
+            "<｜Assistant｜>"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "c5ce92dfece191ff732e0a40245acac9a09ad23ab418875c1ba3bb2e8ce6e97d"
+      }
+    },
+    {
+      "id": "deepseek-r1-distill",
+      "name": "DeepSeek R1 Distill",
+      "match": {
+        "architectures": [
+          "qwen2",
+          "llama"
+        ],
+        "hints": [
+          "deepseek-r1-distill",
+          "r1-distill"
+        ]
+      },
+      "variants": [
+        {
+          "id": "qwen-7b",
+          "label": "R1-Distill-Qwen 7B = R1-Distill-Qwen 32B = R1-Distill-Llama 8B = R1-Distill-Llama 70B",
+          "file": "templates/deepseek-r1-distill--qwen-7b.jinja",
+          "source": {
+            "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+            "path": "tokenizer_config.json",
+            "commit": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B | identisch: deepseek-ai/DeepSeek-R1-Distill-Llama-8B | identisch: deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+          },
+          "sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f"
+        }
+      ],
+      "ollama": {
+        "model": "deepseek-r1",
+        "tag": "7b",
+        "digest": "sha256:c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3",
+        "file": "ollama/deepseek-r1-distill.tmpl",
+        "params": {
+          "stop": [
+            "<｜begin▁of▁sentence｜>",
+            "<｜end▁of▁sentence｜>",
+            "<｜User｜>",
+            "<｜Assistant｜>"
+          ]
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3"
+      }
+    },
+    {
+      "id": "gpt-oss",
+      "name": "GPT-OSS",
+      "match": {
+        "architectures": [
+          "gpt-oss"
+        ],
+        "hints": [
+          "gpt-oss",
+          "gptoss"
+        ]
+      },
+      "variants": [
+        {
+          "id": "20b",
+          "label": "gpt-oss-20b = gpt-oss-120b",
+          "file": "templates/gpt-oss--20b.jinja",
+          "source": {
+            "repo": "openai/gpt-oss-20b",
+            "path": "chat_template.jinja",
+            "commit": "6cee5e81ee83917806bbde320786a8fb61efebee",
+            "fetchedAt": "2026-12-01T09:36:07.990Z",
+            "note": "identisch: openai/gpt-oss-120b"
+          },
+          "sha256": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
+        }
+      ],
+      "ollama": {
+        "model": "gpt-oss",
+        "tag": "20b",
+        "digest": "sha256:fa6710a93d78da62641e192361344be7a8c0a1c3737f139cf89f20ce1626b99c",
+        "file": "ollama/gpt-oss.tmpl",
+        "params": {
+          "temperature": 1
+        },
+        "fetchedAt": "2026-12-01T09:36:07.990Z",
+        "sha256": "fa6710a93d78da62641e192361344be7a8c0a1c3737f139cf89f20ce1626b99c"
+      }
+    }
+  ]
+}
