@@ -109,6 +109,13 @@ describe('Jinja-Lexer', () => {
     expect(toks.filter((k) => k.kind === 'unknown')).toHaveLength(1);
   });
 
+  it('unknown überlappt keine früheren Tokens', () => {
+    expect(seq("a{{ x 'abc")).toEqual([
+      ['text', 'a'],
+      ['unknown', "{{ x 'abc"],
+    ]);
+  });
+
   it('beliebiger Müll bricht nicht ab', () => {
     for (const t of [
       '',

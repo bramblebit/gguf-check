@@ -88,7 +88,7 @@ export function lexInto(
       if (c === "'" || c === '"') {
         let i = pos + 1;
         while (i < n && text[i] !== c) i += text[i] === '\\' ? 2 : 1;
-        if (i >= n) return fail(pos);
+        if (i >= n) return fail(from);
         emit('string', pos, i + 1);
         pos = i + 1;
         continue;
@@ -226,6 +226,10 @@ export function tokenize(text: string): Token[] {
       lineStart = nextNl + 1;
       nextNl = text.indexOf('\n', lineStart);
     }
+    // `unknown` beginnt am Anfang des kaputten Blocks: schon ausgegebene Tokens daraus entfallen.
+    if (kind === 'unknown')
+      while (out.length > 0 && (out[out.length - 1] as Token).start >= start)
+        out.pop();
     out.push({ kind, start, end, line, col: start - lineStart + 1 });
   });
   return out;
