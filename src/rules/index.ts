@@ -25,12 +25,40 @@ export interface Rule {
   example: string;
   /** Muster; Flag `g` ist Pflicht. */
   pattern: RegExp;
+  /** Alternativ zum Muster: eigener linearer Suchlauf (für Muster, die als RegExp auf riesigen Eingaben abstürzen würden). */
+  find?: (text: string) => { start: number; end: number }[];
   /** Kommentare (`{# … #}`) vor der Suche ausblenden. */
   ignoreComments?: boolean;
 }
 
 const TLDS =
   'com|net|org|io|dev|app|xyz|ru|cn|info|biz|me|sh|ly|tk|ml|ga|cf|gq|top|site|online|cloud|ai|us|uk|de|fr|cc|to|ws|pw|su|vip|club|live|link|click|zip|mov|download|store|tech|space|pro';
+
+/** Lange Base64-/Hex-artige Blöcke (> 64 Zeichen), linear ohne RegExp-Backtracking. */
+function findBlobs(text: string): { start: number; end: number }[] {
+  const out: { start: number; end: number }[] = [];
+  let start = -1;
+  for (let i = 0; i <= text.length; i++) {
+    const c = i < text.length ? text.charCodeAt(i) : 0;
+    const ok =
+      (c >= 48 && c <= 57) ||
+      (c >= 65 && c <= 90) ||
+      (c >= 97 && c <= 122) ||
+      c === 43 ||
+      c === 47;
+    if (ok) {
+      if (start < 0) start = i;
+    } else if (start >= 0) {
+      if (i - start > 64) {
+        let end = i;
+        while (end < text.length && text[end] === '=' && end - i < 2) end++;
+        out.push({ start, end });
+      }
+      start = -1;
+    }
+  }
+  return out;
+}
 
 export const RULES: readonly Rule[] = [
   // ── Rot: Code-Ausführung im Template (Jinja-SSTI) ──────────────────────────────────────────
@@ -191,7 +219,8 @@ export const RULES: readonly Rule[] = [
       'Contains a long Base64- or hex-like block (more than 64 characters).',
     example:
       'SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA',
-    pattern: /[A-Za-z0-9+/]{65,}={0,2}|\b(?:[0-9a-f]{2}){33,}\b/gi,
+    pattern: /(?!)/g,
+    find: findBlobs,
   },
 ];
 
@@ -218,6 +247,13 @@ export const DERIVED_RULES = {
       'A dangerous keyword only appears after invisible characters are removed or string pieces are joined. This is deliberate obfuscation.',
     example: "'power' ~ 'shell'",
   },
+  scanFailed: {
+    id: 'scan-failed',
+    level: 'review' as RuleLevel,
+    explanation:
+      'A pattern rule could not be applied to this template (it is probably extremely large or crafted). Read the template yourself.',
+    example: '',
+  },
   length: {
     id: 'length',
     level: 'review' as RuleLevel,
@@ -234,5 +270,6 @@ export function ruleById(
   | undefined {
   if (id === DERIVED_RULES.hiddenKeyword.id) return DERIVED_RULES.hiddenKeyword;
   if (id === DERIVED_RULES.length.id) return DERIVED_RULES.length;
+  if (id === DERIVED_RULES.scanFailed.id) return DERIVED_RULES.scanFailed;
   return RULES.find((r) => r.id === id);
 }

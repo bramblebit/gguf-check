@@ -1,6 +1,8 @@
 import type { RefFamily, RefVariant } from './reference';
 
 const BLOB_NAME = /^sha256[-:][0-9a-f]{64}$/i;
+/** Dateinamen, die ohne Anführungszeichen sicher hinter `FROM` stehen können. */
+const SAFE_NAME = /^[\w.+-]+$/;
 
 export interface ExportFiles {
   /** `null`, wenn die Familie kein Ollama-Template hat. */
@@ -20,7 +22,10 @@ export function buildModelfile(
   if (!family.ollama || !family.ollama.template) return null;
   const tpl = quoteTemplate(family.ollama.template);
   if (!tpl) return null;
-  const from = BLOB_NAME.test(fileName) ? './model.gguf' : `./${fileName}`;
+  const from =
+    !BLOB_NAME.test(fileName) && SAFE_NAME.test(fileName)
+      ? `./${fileName}`
+      : './model.gguf';
   const lines: string[] = [];
   if (from !== `./${fileName}`)
     lines.push('# Replace ./model.gguf with the path to the file you checked.');

@@ -113,7 +113,7 @@ export async function analyzeFile(
       }
     }
     const res = base(name, blob.size, 'not-gguf');
-    res.message = check('none', 'file.notGguf');
+    res.message = check('error', 'file.notGguf');
     return finish(res);
   }
   if (magic.kind === 'unsupported') {

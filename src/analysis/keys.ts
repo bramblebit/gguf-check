@@ -62,7 +62,7 @@ export function escapeKey(key: string): string {
 export function isCleanTemplateKey(key: string): boolean {
   if (key === TEMPLATE_KEY) return true;
   if (!key.startsWith(`${TEMPLATE_KEY}.`)) return false;
-  return /^[A-Za-z0-9_-]+$/.test(key.slice(TEMPLATE_KEY.length + 1));
+  return /^[A-Za-z0-9_.-]+$/.test(key.slice(TEMPLATE_KEY.length + 1));
 }
 
 function isTemplateName(n: string): boolean {
@@ -101,15 +101,21 @@ export function checkKeys(metadata: readonly MetaEntry[]): KeysOutcome {
   let level: Level = 'none';
   const seen = new Map<string, number>();
 
+  // Doppelte Schlüssel nach Rohbytes zählen (nicht nach dekodiertem Text).
+  const names = new Map<string, string>();
   for (const m of metadata) {
-    seen.set(m.key, (seen.get(m.key) ?? 0) + 1);
+    const raw = Array.from(m.keyBytes, (b) =>
+      b.toString(16).padStart(2, '0'),
+    ).join('');
+    seen.set(raw, (seen.get(raw) ?? 0) + 1);
+    names.set(raw, m.key);
   }
-  for (const [key, count] of seen) {
+  for (const [raw, count] of seen) {
     if (count > 1) {
       level = 'suspicious';
       details.push({
         code: 'check.keys.duplicate',
-        params: { key: escapeKey(key), count },
+        params: { key: escapeKey(names.get(raw) ?? ''), count },
       });
     }
   }
@@ -141,6 +147,20 @@ export function checkKeys(metadata: readonly MetaEntry[]): KeysOutcome {
         params: { key: escapeKey(m.key) },
       });
     }
+    if (like && typeof m.value !== 'string') {
+      level = 'suspicious';
+      details.push({
+        code: 'check.keys.nonString',
+        params: { key: escapeKey(m.key) },
+      });
+    }
+    if (like && typeof m.value === 'string' && m.valueValidUtf8 === false) {
+      if (level === 'none') level = 'review';
+      details.push({
+        code: 'check.keys.invalidValue',
+        params: { key: escapeKey(m.key) },
+      });
+    }
     if (like && typeof m.value === 'string') {
       const nul = m.key.indexOf('\u0000');
       templates.push({
@@ -166,7 +186,7 @@ export function checkKeys(metadata: readonly MetaEntry[]): KeysOutcome {
   return {
     result: check(
       level,
-      'check.keys.suspicious',
+      level === 'suspicious' ? 'check.keys.suspicious' : 'check.keys.review',
       { count: details.length },
       details,
     ),

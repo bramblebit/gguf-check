@@ -1,5 +1,6 @@
 import { t } from '../i18n';
 import { createCard } from './card';
+import { collectFiles } from './files';
 import { h } from './dom';
 import { aboutPage, GITHUB_URL, helpPage } from './pages';
 import { Runner } from './runner';
@@ -46,7 +47,7 @@ function checkPage(runner: Runner): HTMLElement {
       { class: 'btn btn-primary', for: 'file-input', tabindex: '0' },
       t('drop.choose'),
     ),
-    h('p', { class: 'muted small' }, t('drop.note')),
+    h('p', { class: 'muted small' }, t('drop.note'), ' ', t('drop.folderNote')),
   );
   const label = drop.querySelector('label') as HTMLLabelElement;
   label.addEventListener('keydown', (e) => {
@@ -73,10 +74,11 @@ function checkPage(runner: Runner): HTMLElement {
     });
   }
   document.addEventListener('drop', (e) => {
-    if (e.dataTransfer?.files?.length) {
-      if (currentRoute() !== 'check') location.hash = '#/check';
-      handle(e.dataTransfer.files);
-    }
+    const dt = e.dataTransfer;
+    if (!dt || dt.files.length === 0) return;
+    if (currentRoute() !== 'check') location.hash = '#/check';
+    // Die Einträge müssen synchron gelesen werden, bevor das Ereignis endet.
+    void collectFiles(dt).then(handle);
   });
 
   return h(

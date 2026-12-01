@@ -4,6 +4,7 @@ import {
   KEYWORD_GROUPS,
   RULES,
   ruleById,
+  type Rule,
   type RuleLevel,
 } from '../rules';
 import { check, type CheckResult } from './types';
@@ -27,6 +28,9 @@ const keywordRules = RULES.filter((r) => KEYWORD_GROUPS.has(r.group));
 const INVISIBLE = RULES.find((r) => r.id === 'obf-invisible')
   ?.pattern as RegExp;
 
+/** Obergrenze für Treffer je Regel und Template (Schutz vor präparierten Riesen-Templates). */
+export const MAX_FINDINGS_PER_RULE = 200;
+
 function runRule(
   pattern: RegExp,
   text: string,
@@ -39,9 +43,23 @@ function runRule(
   for (const m of text.matchAll(re)) {
     if (m[0].length === 0) continue;
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length });
+    if (out.length >= MAX_FINDINGS_PER_RULE) break;
   }
   return out;
 }
+
+function matchesOf(rule: Rule, text: string): { start: number; end: number }[] {
+  if (rule.find) return rule.find(text).slice(0, MAX_FINDINGS_PER_RULE);
+  return runRule(rule.pattern, text);
+}
+
+const failed = (): Finding => ({
+  ruleId: DERIVED_RULES.scanFailed.id,
+  level: DERIVED_RULES.scanFailed.level,
+  start: 0,
+  end: 0,
+  text: '',
+});
 
 function hasKeyword(text: string): boolean {
   return keywordRules.some((r) => runRule(r.pattern, text).length > 0);
@@ -49,13 +67,28 @@ function hasKeyword(text: string): boolean {
 
 /** Wendet alle Regeln auf den Template-Text an. Reiner Text, keine Auswertung. */
 export function scanTemplate(text: string): Finding[] {
+  try {
+    return scanUnsafe(text);
+  } catch {
+    // z. B. RangeError bei gigantischen Eingaben: nicht abstürzen, sondern „Review“ melden.
+    return [failed()];
+  }
+}
+
+function scanUnsafe(text: string): Finding[] {
   const findings: Finding[] = [];
+  /** Eine Regel, die an gigantischen Eingaben scheitert, ergibt „scan-failed“ statt eines Absturzes. */
+  const safe = (rule: Rule, input: string) => {
+    try {
+      return matchesOf(rule, input);
+    } catch {
+      findings.push(failed());
+      return [];
+    }
+  };
   const masked = maskComments(text);
   for (const rule of RULES) {
-    for (const m of runRule(
-      rule.pattern,
-      rule.ignoreComments ? masked : text,
-    )) {
+    for (const m of safe(rule, rule.ignoreComments ? masked : text)) {
       findings.push({
         ruleId: rule.id,
         level: rule.level,
@@ -67,7 +100,7 @@ export function scanTemplate(text: string): Finding[] {
   }
 
   // Verschleierung 1: aneinandergehängte Zeichenketten ergeben ein gefährliches Schlüsselwort.
-  for (const m of runRule(CONCAT_PATTERN, text)) {
+  for (const m of safe({ pattern: CONCAT_PATTERN } as Rule, text)) {
     const piece = text.slice(m.start, m.end);
     const joined = [...piece.matchAll(/'([^'\n]*)'|"([^"\n]*)"/g)]
       .map((x) => x[1] ?? x[2] ?? '')
@@ -85,17 +118,18 @@ export function scanTemplate(text: string): Finding[] {
 
   // Verschleierung 2: Schlüsselwort erscheint erst, wenn unsichtbare Zeichen entfernt werden.
   const map: number[] = [];
-  let stripped = '';
+  const parts: string[] = [];
   const invisibleRe = new RegExp(INVISIBLE.source, 'u');
   for (let i = 0; i < text.length; i++) {
     const ch = text[i] as string;
     if (invisibleRe.test(ch)) continue;
-    stripped += ch;
+    parts.push(ch);
     map.push(i);
   }
+  const stripped = parts.join('');
   if (stripped.length !== text.length) {
     for (const rule of keywordRules) {
-      for (const m of runRule(rule.pattern, stripped)) {
+      for (const m of safe(rule, stripped)) {
         const start = map[m.start] as number;
         const end = (map[m.end - 1] as number) + 1;
         if (end - start !== m.end - m.start) {

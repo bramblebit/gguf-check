@@ -17,7 +17,7 @@
   "level.suspicious": "Suspicious",
   "level.review": "Review",
   "level.none": "No known patterns",
-  "level.error": "Error",
+  "level.error": "Could not check",
   "level.symbol.suspicious": "▲",
   "level.symbol.review": "●",
   "level.symbol.none": "○",
@@ -70,9 +70,9 @@
   "check.reference.noTemplate": "No chat template in file – nothing to compare.",
   "check.reference.matchDetail": "{template} matches {family} / {variant}.",
   "check.reference.diffDetail": "{template}: closest is {family} / {variant}, {added} line(s) added, {removed} removed.",
-  "file.notGguf": "Not a GGUF file.",
-  "file.bigEndian": "Big-endian GGUF files are not supported.",
-  "file.unsupportedVersion": "GGUF version {version} is not supported (versions 2 and 3 are).",
+  "file.notGguf": "Not a GGUF file. Nothing was checked.",
+  "file.bigEndian": "Big-endian GGUF files are not supported. Nothing was checked.",
+  "file.unsupportedVersion": "GGUF version {version} is not supported (versions 2 and 3 are). Nothing was checked.",
   "file.error.truncated": "File incomplete or corrupted: the header points beyond the end of the file.",
   "file.error.limit": "File rejected: a value in the header is absurdly large ({what}: {value}, limit {limit}). The file is probably corrupted or crafted.",
   "file.error.bad_value_type": "File incomplete or corrupted: unknown metadata value type {type}.",
@@ -142,5 +142,9 @@
   "footer.note": "gguf-check is a tool for looking closer, not a safety certificate.",
   "template.truncated": "Only the first {shown} lines are shown. The template has {total} lines.",
   "template.copyKey": "Key",
-  "card.type": "Type"
+  "card.type": "Type",
+  "check.keys.nonString": "The key “{key}” looks like a chat template key but its value is not a string.",
+  "check.keys.invalidValue": "The template under “{key}” is not valid UTF-8; invalid bytes are shown as �.",
+  "drop.folderNote": "You can also drop whole folders.",
+  "check.keys.review": "{count} note(s) on template keys."
 }

@@ -8,7 +8,7 @@ export const LIMITS = {
   maxStringBytes: 32 << 20,
   maxArrayLength: 1 << 28,
   maxDims: 8,
-  maxHeaderBytes: 1 << 29,
+  maxHeaderBytes: 1 << 27,
   maxArrayDepth: 1,
 };
 

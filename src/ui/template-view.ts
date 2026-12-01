@@ -15,9 +15,9 @@ interface Span {
 
 /** Überlappende Treffer zu Abschnitten zusammenfassen. */
 export function mergeFindings(findings: readonly Finding[]): Span[] {
-  const sorted = [...findings].sort(
-    (a, b) => a.start - b.start || b.end - a.end,
-  );
+  const sorted = findings
+    .filter((f) => f.end > f.start)
+    .sort((a, b) => a.start - b.start || b.end - a.end);
   const spans: Span[] = [];
   for (const f of sorted) {
     const rule = ruleById(f.ruleId);

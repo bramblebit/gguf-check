@@ -13,3 +13,4 @@
 - **Template-Datei**: Reine UTF-8-Textdatei ohne GGUF-Kennung (z. B. Ollama-Template-Blob); nur Musterprüfung.
 - **Alignment**: `general.alignment` (Standard 32); der Datenbereich beginnt am nächsten Vielfachen hinter den Tensor-Infos.
 - **Regel**: Eintrag in `src/rules/` mit ID, Stufe, Erklärung, Beispiel und Muster.
+- **Could not check** (Stufe `error`): Datei wurde nicht oder nur teilweise geprüft (keine GGUF-Datei, nicht unterstützt, defekt). Kein Urteil über Sicherheit.
