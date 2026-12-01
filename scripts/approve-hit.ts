@@ -19,7 +19,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const val = (n: string): string | null => {
   const i = args.findIndex((a) => a === `--${n}`);
-  if (i >= 0) return args[i + 1] ?? '';
+  if (i >= 0) {
+    const v = args[i + 1] ?? '';
+    return v.startsWith('--') ? '' : v;
+  }
   return args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? null;
 };
 const refDir = resolve(val('ref') ?? join(ROOT, 'src', 'reference'));
