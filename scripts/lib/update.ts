@@ -103,6 +103,12 @@ export interface Source {
   }>;
 }
 
+/** Geteilte Dateien (`…-00002-of-00005.gguf`): nur der erste Teil enthält die Metadaten. */
+export function isFirstShard(path: string): boolean {
+  const m = /-(\d+)-of-\d+\.gguf$/i.exec(path);
+  return !m || Number(m[1]) === 1;
+}
+
 export const DEFAULT_PATHS = ['tokenizer_config.json', 'chat_template.jinja'];
 
 export const sha256 = (s: string): string =>
@@ -363,7 +369,7 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
             (f) =>
               /\.gguf$/i.test(f.path) &&
               !/mmproj/i.test(f.path) &&
-              !/-0*(?!1\b)\d+-of-\d+\.gguf$/i.test(f.path),
+              isFirstShard(f.path),
           )
           .sort((a, b) => a.size - b.size || a.path.localeCompare(b.path))
           .slice(0, Math.max(1, config.maxGgufFilesPerRepo));

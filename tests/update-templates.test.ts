@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assignLabels,
   extractTemplate,
+  isFirstShard,
   runUpdate,
   RedPatternError,
   type Config,
@@ -181,5 +182,11 @@ describe('update-templates (lokale Quelle)', () => {
     )!;
     expect(extra.label).toContain('via ggml-org');
     expect(extra.sources[0]!.type).toBe('converter');
+  });
+
+  it('liest bei geteilten GGUF-Dateien nur den ersten Teil', () => {
+    expect(isFirstShard('Q4/model-00001-of-00009.gguf')).toBe(true);
+    expect(isFirstShard('Q4/model-00002-of-00009.gguf')).toBe(false);
+    expect(isFirstShard('model-Q4_K_M.gguf')).toBe(true);
   });
 });

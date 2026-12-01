@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:36:07.990Z",
+  "generatedAt": "2026-12-01T11:17:27.371Z",
   "families": [
     {
       "id": "qwen2.5",
@@ -16,17 +16,505 @@
       },
       "variants": [
         {
-          "id": "7b-instruct",
-          "label": "Qwen2.5 7B Instruct = Qwen2.5 72B Instruct = Qwen2.5 Coder 7B Instruct",
-          "file": "templates/qwen2.5--7b-instruct.jinja",
-          "source": {
-            "repo": "Qwen/Qwen2.5-7B-Instruct",
-            "path": "tokenizer_config.json",
-            "commit": "a09a35458c702b33eeacc393d103063234e8bc28",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: Qwen/Qwen2.5-72B-Instruct | identisch: Qwen/Qwen2.5-Coder-7B-Instruct"
-          },
-          "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+          "id": "89d726e7795b",
+          "label": "Qwen 2.5 – original release (2024-09)",
+          "file": "templates/qwen2.5--89d726e7795b.jinja",
+          "sha256": "89d726e7795b101935db5c909c75a7d403a47deedad53a64947e9b079ba94def",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "eaa56b503cc0a8a4d15de1dd8bd2a7e95a716be2",
+              "date": "2024-09-16T11:58:16.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "d1e200fcf95ef0d4326873ddf63e5562d5f1fdbb",
+              "date": "2024-09-16T13:55:22.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-14B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "336cd7ff9b3a3f4392a6172197cdcfd7a9d73a30",
+              "date": "2024-09-16T15:35:35.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-72B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "f689aa03cd0893b424bb44b7292ca01f11dc6626",
+              "date": "2024-09-16T18:06:40.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-32B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "59eaef4212cfe2f5df3cb438c9acd0934913d8a7",
+              "date": "2024-09-17T05:44:40.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "3ca5f5bff0f44b2b436a9aba99b900ab157c9a27",
+              "date": "2024-09-17T14:27:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "775b11afaf83e0dc75bd5abaf90133e47b3ec082",
+              "date": "2024-09-17T14:28:58.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "6ab006b7202ec68b6df47693b5c3003998dc3124",
+              "date": "2024-09-17T16:13:45.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "e3b23484d3a9a85090a66068cd8396cc015c3637",
+              "date": "2024-09-18T12:38:14.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "d5495a1e5db0",
+          "label": "Qwen 2.5 – revision 2024-09-17",
+          "file": "templates/qwen2.5--d5495a1e5db0.jinja",
+          "sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen2.5-72B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "f073433cb484002b27d7a84e8bce1c7435e14a1c",
+              "date": "2024-09-17T19:04:31.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "a338b55dd21219a5f4da42bc11a9313d1a27d4cc",
+              "date": "2024-09-18T01:38:51.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "b9d14db30f3849a06f43e2c7d5d413223919f5ed",
+              "date": "2024-09-18T01:39:57.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "9fbe4b579dd1096693a521a055df1472cbb211bf",
+              "date": "2024-09-18T01:40:42.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "929d90a7473be218ae132181708d94dbf08a0420",
+              "date": "2024-09-18T01:42:04.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-14B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "e648520a381cc1bac5b91ff5f42879ba32550fc9",
+              "date": "2024-09-18T01:43:14.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-32B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "a7e76d7ea0d64956a3238b461efa58a47f77c8b3",
+              "date": "2024-09-18T01:45:12.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "8d20e2b046afe44cb4f759cff10574b995c0ddb8",
+              "date": "2024-09-18T03:28:39.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+              "path": "qwen2.5-0.5b-instruct-q2_k.gguf",
+              "commit": "6dd44a1fb35d11b5d1b28902876ce3cc9e882d0e",
+              "date": "2024-09-18T06:22:45.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+              "path": "qwen2.5-1.5b-instruct-q2_k.gguf",
+              "commit": "dd26da440ef0330c47919d1ecae0966d24022222",
+              "date": "2024-09-18T06:25:23.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+              "path": "qwen2.5-3b-instruct-q2_k.gguf",
+              "commit": "cc1e68eea5f05f88f41a6de1fc73110178f23715",
+              "date": "2024-09-18T06:29:21.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+              "path": "qwen2.5-7b-instruct-q2_k.gguf",
+              "commit": "293ca9a10157b0e5fc5cb32af8b636a88bede891",
+              "date": "2024-09-18T06:36:08.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-14B-Instruct-GGUF",
+              "path": "qwen2.5-14b-instruct-q2_k-00001-of-00002.gguf",
+              "commit": "2b6a96d780143b4e8e3b970394e39e3774551f29",
+              "date": "2024-09-18T06:49:07.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-32B-Instruct-GGUF",
+              "path": "qwen2.5-32b-instruct-q2_k-00001-of-00004.gguf",
+              "commit": "84a3a6a9bb7f6d77eecaff32c2ff29ad6d39c19a",
+              "date": "2024-09-18T07:12:12.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-72B-Instruct-GGUF",
+              "path": "qwen2.5-72b-instruct-q2_k-00001-of-00007.gguf",
+              "commit": "d80a54e5367a08105372d6e82c3b43fa53d701c1",
+              "date": "2024-09-18T09:01:47.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+              "path": "qwen2.5-coder-7b-instruct-q2_k.gguf",
+              "commit": "9fd1a598a0c90a2973cbc8c9b45868cf07ca7f02",
+              "date": "2024-09-18T11:58:14.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+              "path": "qwen2.5-coder-1.5b-instruct-q2_k.gguf",
+              "commit": "2ab9f8f42af02fc212effaef7c4850c885e965f4",
+              "date": "2024-09-18T14:05:01.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "cd8e9439f057",
+          "label": "Qwen 2.5 – revision 2024-09-19 [cd8e94]",
+          "file": "templates/qwen2.5--cd8e9439f057.jinja",
+          "sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen2.5-0.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "a8b602d9dafd3a75d382e62757d83d89fca3be54",
+              "date": "2024-09-19T07:29:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "5fee7c4ed634dc66c6e318c8ac2897b8b9154536",
+              "date": "2024-09-19T07:29:59.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "82f42baa094a9600e39ccd80d34058aeeb3abbc1",
+              "date": "2024-09-19T07:30:05.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "acbd96531cda22292a3ceaa67e984955d3965282",
+              "date": "2024-09-19T07:30:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-14B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "502e5d8bfd665ed113fd9b3626445ca7b0596303",
+              "date": "2024-09-19T07:30:18.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-32B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "70e8dfb9ad18a7d499f765fe206ff065ed8ca197",
+              "date": "2024-09-19T07:30:25.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-72B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "a13fff9ad76700c7ecff2769f75943ba8395b4a7",
+              "date": "2024-09-19T07:30:33.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "0b044f5762b0be9c48fc2b7bc216454c5eff0bb8",
+              "date": "2024-09-19T07:30:44.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "19ddfaeed64b22390fd727ac3caf3c2571fda6e3",
+              "date": "2024-09-20T03:47:19.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-14B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "215507574115bc17fc170a0dc20b86bd7d675d59",
+              "date": "2024-11-06T09:43:39.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-32B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "f447f76906c7759a2b2f9aa05f892361a167c6bb",
+              "date": "2024-11-06T10:08:29.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "098f9cdcafcfa7eceb4827d10427f97c014c811c",
+              "date": "2024-11-06T11:28:02.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "132c34693d0842885f004a9afbc6a07710d375ae",
+              "date": "2024-11-06T12:06:29.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-72B-Instruct-GGUF",
+              "path": "Qwen2.5-72B-Instruct-Q8_0-00001-of-00002.gguf",
+              "commit": "c19c4c34fcd1d4a8df0a9cb2c7155b1f47a4c157",
+              "date": "2024-09-19T08:00:13.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-32B-Instruct-GGUF",
+              "path": "Qwen2.5-32B-Instruct-Q8_0.gguf",
+              "commit": "5553096e11c25e8deade5b7cc96efbfecb9bc33c",
+              "date": "2024-09-19T08:15:13.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-14B-Instruct-GGUF",
+              "path": "Qwen2.5-14B-Instruct-Q8_0.gguf",
+              "commit": "8bc90900a6456896e97c74899f9ea2f2a414f4c2",
+              "date": "2024-09-19T08:21:52.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-7B-Instruct-GGUF",
+              "path": "Qwen2.5-7B-Instruct-Q8_0.gguf",
+              "commit": "7775b219f9d4847b539a5bdd54420a9bb831c1df",
+              "date": "2024-09-19T12:36:34.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-7B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-7B-Instruct-Q8_0.gguf",
+              "commit": "acb546f7216ad8daf5a05cf1c60e49de93a4e2b7",
+              "date": "2024-09-19T14:35:02.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-3B-Instruct-GGUF",
+              "path": "Qwen2.5-3B-Instruct-Q8_0.gguf",
+              "commit": "e21c2fad2f6418dcb1c5397d36971d26a8f72492",
+              "date": "2024-09-19T14:54:32.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-1.5B-Instruct-GGUF",
+              "path": "Qwen2.5-1.5B-Instruct-Q8_0.gguf",
+              "commit": "c069d7d30ee52a34669414d52f184b49723710fe",
+              "date": "2024-09-19T15:56:14.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-0.5B-Instruct-GGUF",
+              "path": "Qwen2.5-0.5B-Instruct-Q8_0.gguf",
+              "commit": "9dedd3ceee90f81a89310b80111d5ce85d87fdd5",
+              "date": "2024-09-19T17:48:10.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-0.5B-Instruct-Q8_0.gguf",
+              "commit": "129ce90f7639e1b5b27ad310db3ae488aff658d2",
+              "date": "2024-11-09T17:18:48.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-3B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-3B-Instruct-Q8_0.gguf",
+              "commit": "8f622b1a6e47959651c135ad3d90131fb53504dc",
+              "date": "2024-11-09T17:23:03.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-14B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-14B-Instruct-Q8_0.gguf",
+              "commit": "955632faecc14c18b91aeb7c35088fecc4043c1a",
+              "date": "2024-11-09T17:44:54.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+              "path": "qwen2.5-coder-0.5b-instruct-fp16.gguf",
+              "commit": "bf1da6ca8f02b444067db175f02a14e74f49c5c0",
+              "date": "2024-11-10T03:50:50.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-3B-Instruct-GGUF",
+              "path": "qwen2.5-coder-3b-instruct-fp16.gguf",
+              "commit": "b052da96e84324589544585e439f410ccae19904",
+              "date": "2024-11-10T04:15:02.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+              "path": "qwen2.5-coder-14b-instruct-fp16-00001-of-00004.gguf",
+              "commit": "fbbd41c3299ef596c08a5541a0c4aca9b2c5772f",
+              "date": "2024-11-10T04:26:42.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-Coder-32B-Instruct-GGUF",
+              "path": "qwen2.5-coder-32b-instruct-fp16-00001-of-00009.gguf",
+              "commit": "f5b9c9eefd0b4f02a0401ed345e47f5404a755fb",
+              "date": "2024-11-10T13:08:20.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-32B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-32B-Instruct-Q8_0.gguf",
+              "commit": "d30ed053fb7a360de11cf004e51e0893c20fc75b",
+              "date": "2024-11-10T21:15:28.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-32B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-32B-Instruct-Q2_K.gguf",
+              "commit": "f461991488d8da623bf529c68dbe309ee7d52b67",
+              "date": "2024-11-12T05:59:14.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-14B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-14B-Instruct-Q2_K.gguf",
+              "commit": "3f6361607f42f2125f0259ef88c7511460402c40",
+              "date": "2024-11-12T06:31:41.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-7B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-7B-Instruct-Q2_K.gguf",
+              "commit": "8435c3dedbc3a613dac1643919943ef2d0ce9ab9",
+              "date": "2024-11-12T07:26:37.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-3B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-3B-Instruct-Q2_K.gguf",
+              "commit": "bce353a4028082bcb3eb14d91aa44f624dd7f539",
+              "date": "2024-11-12T08:19:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-1.5B-Instruct-Q2_K.gguf",
+              "commit": "0edaae7e156bdb9e9708435b2ad28d2fb74280eb",
+              "date": "2024-11-12T08:51:28.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-0.5B-Instruct-Q2_K.gguf",
+              "commit": "9cb555f595304e6f458017aa7f9ac8d8266eb965",
+              "date": "2024-11-12T08:55:03.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "44d5f08f3f72",
+          "label": "Qwen 2.5 – revision 2024-09-19 [44d5f0]",
+          "file": "templates/qwen2.5--44d5f08f3f72.jinja",
+          "sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "71754d9e15bcc0c2223ad2854682b4ea58fd6f66",
+              "date": "2024-09-19T07:30:41.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-14B-Instruct-1M",
+              "path": "tokenizer_config.json",
+              "commit": "261fc4118f40b7f9bd03474c39f838f803c8799a",
+              "date": "2025-01-23T13:28:54.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen2.5-7B-Instruct-1M",
+              "path": "tokenizer_config.json",
+              "commit": "7016d12ad5e003aa9937546d0d8550122c2348e7",
+              "date": "2025-01-23T13:35:34.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+              "path": "Qwen2.5-Coder-1.5B-Instruct-Q8_0.gguf",
+              "commit": "cbdb25733a60e6fdeb628d4551918f899c629871",
+              "date": "2024-09-19T15:03:41.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-7B-Instruct-1M-GGUF",
+              "path": "Qwen2.5-7B-Instruct-1M-Q8_0.gguf",
+              "commit": "6f2523494adaeaf7359038d04d366d3ed24609e3",
+              "date": "2025-01-25T15:37:50.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen2.5-14B-Instruct-1M-GGUF",
+              "path": "Qwen2.5-14B-Instruct-1M-Q8_0.gguf",
+              "commit": "2fe5d7c09a3a4fe4c04c3a89dce9935cc27b7e51",
+              "date": "2025-01-25T15:41:10.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -35,7 +523,6 @@
         "digest": "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
         "file": "ollama/qwen2.5.tmpl",
         "params": {},
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175"
       }
     },
@@ -54,52 +541,756 @@
       },
       "variants": [
         {
-          "id": "8b",
-          "label": "Qwen3 8B (Hybrid Thinking)",
-          "file": "templates/qwen3--8b.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3-8B",
-            "path": "tokenizer_config.json",
-            "commit": "b968826d9c46dd6066d109eabc6255188de91218",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+          "id": "87a2728cb8dc",
+          "label": "Qwen 3 – original release (2025-04)",
+          "file": "templates/qwen3--87a2728cb8dc.jinja",
+          "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-0.6B",
+              "path": "tokenizer_config.json",
+              "commit": "167b8104f88905a951069f5f95f9776908da5f68",
+              "date": "2025-04-28T05:19:05.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-1.7B",
+              "path": "tokenizer_config.json",
+              "commit": "8d4744f9e13072f4920c326350fa81eedb74eae9",
+              "date": "2025-04-28T05:44:48.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-8B",
+              "path": "tokenizer_config.json",
+              "commit": "47719a242beab8f9aecc40ce3928b034dd5dd559",
+              "date": "2025-04-28T06:31:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B",
+              "path": "tokenizer_config.json",
+              "commit": "3101254bbe4169895668a0e7653c3fd1f313576e",
+              "date": "2025-04-28T06:32:33.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-14B",
+              "path": "tokenizer_config.json",
+              "commit": "f8c293defed9c6a8026291e8e7d780697e88d7af",
+              "date": "2025-04-28T06:57:06.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-32B",
+              "path": "tokenizer_config.json",
+              "commit": "1aecd22f7ae87d957e541aaf933345c33d8a3a26",
+              "date": "2025-04-28T07:23:26.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B",
+              "path": "tokenizer_config.json",
+              "commit": "fd4bf3be3236d0145638d8105f2ee424efeda2e3",
+              "date": "2025-04-28T07:49:09.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-235B-A22B",
+              "path": "tokenizer_config.json",
+              "commit": "732a7f4dba756cf2cb75b309d5df0726b9a86990",
+              "date": "2025-04-28T09:09:23.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-f16.gguf",
+              "commit": "f09dee1daf2a1a106ee5dde7615ff40a3c489d93",
+              "date": "2025-04-28T21:00:45.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-1.7B-GGUF",
+              "path": "Qwen3-1.7B-Q4_K_M.gguf",
+              "commit": "daeb8e2d528a760970442092f6bf1e55c3b659eb",
+              "date": "2025-04-28T21:10:12.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-4B-GGUF",
+              "path": "Qwen3-4B-Q4_K_M.gguf",
+              "commit": "2f3b082b1356a6123f7ed71e65aea340da25d53c",
+              "date": "2025-04-28T21:15:36.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-14B-GGUF",
+              "path": "Qwen3-14B-Q8_0.gguf",
+              "commit": "f3f541328dd248ab1b80d266da3c92fe8337d0f8",
+              "date": "2025-04-28T21:42:34.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-30B-A3B-GGUF",
+              "path": "Qwen3-30B-A3B-Q4_K_M.gguf",
+              "commit": "5e715e4820c9800095ca3e0b217139ceb2ba38f0",
+              "date": "2025-04-28T22:05:48.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-32B-GGUF",
+              "path": "Qwen3-32B-Q4_K_M.gguf",
+              "commit": "e4005dee6f6a2628021dc11026193fd389c476ba",
+              "date": "2025-04-28T22:08:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-235B-A22B-GGUF",
+              "path": "Qwen3-235B-A22B-Q4_K_M-00001-of-00003.gguf",
+              "commit": "94a70ddc17e5a3781184cd1ee6fd6cb464762b90",
+              "date": "2025-04-29T10:42:09.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "30b-a3b-instruct-2507",
-          "label": "Qwen3 30B-A3B Instruct 2507",
-          "file": "templates/qwen3--30b-a3b-instruct-2507.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
-            "path": "tokenizer_config.json",
-            "commit": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+          "id": "5595e8741bb5",
+          "label": "Qwen 3 – revision 2025-04 via lmstudio-community",
+          "file": "templates/qwen3--5595e8741bb5.jinja",
+          "sha256": "5595e8741bb5500f9d395e05a0aefe6ca1e8d54c5dd8b98bcf7760d895fdc6e6",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Qwen3-8B-GGUF",
+              "path": "Qwen3-8B-Q8_0.gguf",
+              "commit": "2f3dc68e8bcd1795f937891394734e030163e5f3",
+              "date": "2025-04-28T15:55:08.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-14B-GGUF",
+              "path": "Qwen3-14B-Q8_0.gguf",
+              "commit": "e6c7e1d56af7dc1d961cfd53ba90d058ece5753b",
+              "date": "2025-04-28T16:00:59.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-4B-GGUF",
+              "path": "Qwen3-4B-Q8_0.gguf",
+              "commit": "f353b98eb4dea1f4fd2097504ce22d0c5a28c1eb",
+              "date": "2025-04-28T16:54:43.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-1.7B-GGUF",
+              "path": "Qwen3-1.7B-Q8_0.gguf",
+              "commit": "f6b0fc616fdd6fef0362de75f2ebb61f119187e8",
+              "date": "2025-04-28T17:07:42.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-Q8_0.gguf",
+              "commit": "f5d22ee4b428c128fcd575d4cde5544533a2dc76",
+              "date": "2025-04-28T17:18:15.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-30B-A3B-GGUF",
+              "path": "Qwen3-30B-A3B-Q8_0.gguf",
+              "commit": "62783a2f5b32318ee76ba5dddb1f26f6b6df65d7",
+              "date": "2025-04-28T17:29:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-32B-GGUF",
+              "path": "Qwen3-32B-Q8_0.gguf",
+              "commit": "f4d9c19309f2112e5f08188beccf2b4edd135f9b",
+              "date": "2025-04-28T19:46:28.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-235B-A22B-GGUF",
+              "path": "Qwen3-235B-A22B-Q8_0-00001-of-00007.gguf",
+              "commit": "b2a9340bd6377df08d18e0a8af5b93afcf5fc5a3",
+              "date": "2025-04-28T23:45:31.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "30b-a3b-thinking-2507",
-          "label": "Qwen3 30B-A3B Thinking 2507",
-          "file": "templates/qwen3--30b-a3b-thinking-2507.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
-            "path": "tokenizer_config.json",
-            "commit": "144afc2f379b542fdd4e85a1fcd5e1f79112d95d",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "3802169b2a02b81e6adb7ab4f64f91ff02db753c8c3a64a01c35192d3a61d8d7"
+          "id": "57f1fd00f001",
+          "label": "Qwen 3 – revision 2025-05 via Qwen",
+          "file": "templates/qwen3--57f1fd00f001.jinja",
+          "sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-14B-GGUF",
+              "path": "Qwen3-14B-Q4_K_M.gguf",
+              "commit": "c75e7b2d0234068f674a1bacf548ea32e27ccd29",
+              "date": "2025-05-02T09:18:19.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-32B-GGUF",
+              "path": "Qwen3-32B-Q4_K_M.gguf",
+              "commit": "99caa2c657b2d35e922d903773e5ca3892c3b248",
+              "date": "2025-05-02T09:58:29.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-8B-GGUF",
+              "path": "Qwen3-8B-Q4_K_M.gguf",
+              "commit": "6a569868d07d3bd59e8b97fb001bf8c0b254bb20",
+              "date": "2025-05-03T07:13:02.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+              "path": "Qwen3-30B-A3B-Q4_K_M.gguf",
+              "commit": "e4f67a52d4bd1ea8fa6a5da13e415a9c177aa723",
+              "date": "2025-05-05T09:09:38.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B-GGUF",
+              "path": "Qwen3-4B-Q4_K_M.gguf",
+              "commit": "a9a60d009fa7ff9606305047c2bf77ac25dbec49",
+              "date": "2025-05-05T09:13:18.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-1.7B-GGUF",
+              "path": "Qwen3-1.7B-Q8_0.gguf",
+              "commit": "61cf2fab285ddd4cad3dafa9c69dfef96426ee0b",
+              "date": "2025-05-08T10:47:31.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-Q8_0.gguf",
+              "commit": "1eaf4d9657fe65ad10a51eab76a8db5b363bddaa",
+              "date": "2025-05-08T10:51:47.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-GGUF",
+              "path": "Q4_K_M/Qwen3-235B-A22B-Q4_K_M-00001-of-00005.gguf",
+              "commit": "d3e2f04bcdc90f2c6a598e4b1a7ee8ec5dda33e2",
+              "date": "2025-05-11T03:26:53.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "coder-30b-a3b-instruct",
-          "label": "Qwen3 Coder 30B-A3B Instruct",
-          "file": "templates/qwen3--coder-30b-a3b-instruct.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-            "path": "tokenizer_config.json",
-            "commit": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "5a38bfa05833266240066aedc497decc9b00cc0d3e3b8cceea98cf530196ab06"
+          "id": "8428c815ac94",
+          "label": "Qwen 3 – revision 2025-05-09 via unsloth",
+          "file": "templates/qwen3--8428c815ac94.jinja",
+          "sha256": "8428c815ac94d82064e35ff1e841dcbe260e7e53a8d0bd3b94afa2eefa9bccab",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-1.7B-GGUF",
+              "path": "Qwen3-1.7B-UD-IQ1_M.gguf",
+              "commit": "cfa1c6334eba56403300a5efaa6f1f7bde3565c5",
+              "date": "2025-05-09T01:34:19.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "5da44855ab7e",
+          "label": "Qwen 3 – revision 2025-05-13 via unsloth",
+          "file": "templates/qwen3--5da44855ab7e.jinja",
+          "sha256": "5da44855ab7e0641774d5ed0ff0b4f89671d01df7d316e54d06557a962211cb4",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-BF16.gguf",
+              "commit": "5dd0bdfef22d2064e5fd14d5f0dda89a2236e630",
+              "date": "2025-05-13T19:26:38.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-4B-GGUF",
+              "path": "Qwen3-4B-Q4_K_M.gguf",
+              "commit": "9b5c4f3506ac99d74e59ecd9aa9abb05537b7f59",
+              "date": "2025-05-13T20:10:55.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-30B-A3B-GGUF",
+              "path": "Qwen3-30B-A3B-Q4_K_M.gguf",
+              "commit": "bf600569c928d6730d4f50fed09a99829a4a936c",
+              "date": "2025-05-13T20:42:58.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-8B-GGUF",
+              "path": "Qwen3-8B-Q4_K_M.gguf",
+              "commit": "14d6a0c6f786c9914abcc33c4c95c81439574020",
+              "date": "2025-05-13T21:11:41.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-14B-GGUF",
+              "path": "Qwen3-14B-Q4_K_M.gguf",
+              "commit": "d2f0b1e52b07ef479c3a7bd2f0906ed7678cc7f4",
+              "date": "2025-05-13T22:38:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-32B-GGUF",
+              "path": "Qwen3-32B-Q4_K_M.gguf",
+              "commit": "3b133a9e261e6799281fe44f80c2b498411ce260",
+              "date": "2025-05-14T01:12:13.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-235B-A22B-GGUF",
+              "path": "Q8_0/Qwen3-235B-A22B-Q8_0-00001-of-00006.gguf",
+              "commit": "12d362123187133a97416fdada2bca8a5076efbb",
+              "date": "2025-05-14T06:17:12.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "a55ee1b16601",
+          "label": "Qwen 3 – revision 2025-05",
+          "file": "templates/qwen3--a55ee1b16601.jinja",
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-0.6B",
+              "path": "tokenizer_config.json",
+              "commit": "7e4ae267688d671ddfca3122e4528ee980cf3234",
+              "date": "2025-05-19T07:39:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-1.7B",
+              "path": "tokenizer_config.json",
+              "commit": "0ecc654158dd093daab47fd37c5f122925d93983",
+              "date": "2025-05-19T07:40:08.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-14B",
+              "path": "tokenizer_config.json",
+              "commit": "ec3b5103878832857b9e0f6ab32eb37ee5e28e9a",
+              "date": "2025-05-19T07:41:02.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-235B-A22B",
+              "path": "tokenizer_config.json",
+              "commit": "d5280577feb14062e43e5d6ad97fcdf9d2f581cc",
+              "date": "2025-05-19T07:42:02.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B",
+              "path": "tokenizer_config.json",
+              "commit": "f0abbbee7f4db139f64a2c3be5dc133fd7328acb",
+              "date": "2025-05-19T07:42:56.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-32B",
+              "path": "tokenizer_config.json",
+              "commit": "a09d5ccb54a84a572fcde9e54da24ec6e5a4b4a2",
+              "date": "2025-05-19T07:43:51.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B",
+              "path": "tokenizer_config.json",
+              "commit": "8136a03248eac0530d0f630f9a4e21810f9137de",
+              "date": "2025-05-19T07:44:39.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-8B",
+              "path": "tokenizer_config.json",
+              "commit": "895c8d171bc03c30e113cd7a28c02494b5e068b7",
+              "date": "2025-05-19T07:46:12.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "d4dc8b0260055bf2289e8a5c505a229feb9db486",
+              "date": "2025-07-21T08:01:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+              "path": "tokenizer_config.json",
+              "commit": "8546b01e28b4a3ac9f3cfef38f80745c1b167c96",
+              "date": "2025-07-25T07:03:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "4457916f69bf6a9a24dfebd20608f00aeef2f349",
+              "date": "2025-07-28T07:42:35.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/Qwen3-14B-GGUF",
+              "path": "Qwen3-14B-Q4_K_M.gguf",
+              "commit": "af3732ec4e23a1dfff21a0479cd3545ace763e38",
+              "date": "2025-12-30T08:49:10.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-BF16.gguf",
+              "commit": "426eae92d7a4b4aa84982d7184666f40ca5f69d2",
+              "date": "2026-07-16T16:52:46.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3-8B-GGUF",
+              "path": "Qwen3-8B-BF16.gguf",
+              "commit": "727d9924d050e83806b3471cf92c1cb11876a72a",
+              "date": "2026-07-28T11:16:14.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "40c21f34cf67",
+          "label": "Qwen 3 – revision 2025-07-21",
+          "file": "templates/qwen3--40c21f34cf67.jinja",
+          "sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "3d2db25e0e076aabc0e35029940678544eab7134",
+              "date": "2025-07-21T10:27:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "fd5492ea24611e203da0b593be7916913e490362",
+              "date": "2025-07-29T12:11:03.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "1b4199c4f36b0cef378bfb12390c18780c18af4c",
+              "date": "2025-08-05T11:00:32.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-235B-A22B-Instruct-2507-GGUF",
+              "path": "Qwen3-235B-A22B-Instruct-2507-Q8_0-00001-of-00007.gguf",
+              "commit": "d22081242bac813dbb290c51964f4f1d1b04bf85",
+              "date": "2025-07-21T20:02:07.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF",
+              "path": "Q4_K_M/Qwen3-235B-A22B-Instruct-2507-Q4_K_M-00001-of-00003.gguf",
+              "commit": "3dab6d982f417264e3c28031fbe48d6a7454cf0a",
+              "date": "2025-07-22T01:25:53.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
+              "path": "Qwen3-30B-A3B-Instruct-2507-UD-TQ1_0.gguf",
+              "commit": "69ce7738fd72c30e64b97323999d080deec21c6b",
+              "date": "2025-07-29T11:26:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-30B-A3B-Instruct-2507-GGUF",
+              "path": "Qwen3-30B-A3B-Instruct-2507-Q3_K_L.gguf",
+              "commit": "65e38ba153bdf2ee624a75fd662bf11c8950bb10",
+              "date": "2025-07-29T13:52:53.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-30B-A3B-Thinking-2507-GGUF",
+              "path": "Qwen3-30B-A3B-Thinking-2507-Q3_K_L.gguf",
+              "commit": "7d75f48b814d252ba8cd142affe5833dd431aea4",
+              "date": "2025-07-30T19:44:14.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+              "path": "Qwen3-4B-Instruct-2507-Q8_0.gguf",
+              "commit": "91e487b47c6a2645579398697ebd3cd5b9942d38",
+              "date": "2025-08-06T15:37:46.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "672e747c77e9",
+          "label": "Qwen 3 – revision 2025-07-22",
+          "file": "templates/qwen3--672e747c77e9.jinja",
+          "sha256": "672e747c77e990320152343b0a4951222e40de5645297905d89afba05586d827",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "71e6659b91ca1ed7e41b01ff5ed5131e9612486a",
+              "date": "2025-07-22T15:27:33.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "703eb35446d63a053064b2812c37c385b41f269f",
+              "date": "2025-07-31T07:17:24.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-Coder-480B-A35B-Instruct-GGUF",
+              "path": "Qwen3-Coder-480B-A35B-Instruct-Q8_0-00001-of-00014.gguf",
+              "commit": "e29af0df18f2a593e97a64106177a180828d2dac",
+              "date": "2025-07-23T02:39:40.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+              "path": "Qwen3-Coder-30B-A3B-Instruct-Q8_0.gguf",
+              "commit": "e9eb3e611bdcd5842e021c014b392c70746da574",
+              "date": "2025-07-31T12:27:27.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "3802169b2a02",
+          "label": "Qwen 3 – revision 2025-07-25",
+          "file": "templates/qwen3--3802169b2a02.jinja",
+          "sha256": "3802169b2a02b81e6adb7ab4f64f91ff02db753c8c3a64a01c35192d3a61d8d7",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+              "path": "tokenizer_config.json",
+              "commit": "bff620f77716fd37e4fdc048bccb3eeb407c819b",
+              "date": "2025-07-25T07:13:57.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+              "path": "tokenizer_config.json",
+              "commit": "077728b78564c6d28bb34ef8d53dc1e5ddbdbc19",
+              "date": "2025-07-29T11:17:13.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B-Thinking-2507",
+              "path": "tokenizer_config.json",
+              "commit": "a847ed9e9f50a0cdd07e38aba12f9e6755e3c141",
+              "date": "2025-08-05T11:04:36.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-235B-A22B-Thinking-2507-GGUF",
+              "path": "Qwen3-235B-A22B-Thinking-2507-Q8_0-00001-of-00007.gguf",
+              "commit": "e7c154be3011d86f1d16bd8fc1f572ed9e0bd75b",
+              "date": "2025-07-25T16:57:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3-4B-Thinking-2507-GGUF",
+              "path": "Qwen3-4B-Thinking-2507-Q8_0.gguf",
+              "commit": "dc86c6f932bcb842b7dd2be71d430cd687a5dfb4",
+              "date": "2025-08-06T15:39:36.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "b988b9412541",
+          "label": "Qwen 3 – revision 2025-07-25 via unsloth",
+          "file": "templates/qwen3--b988b9412541.jinja",
+          "sha256": "b988b9412541bc21aae0ee65ec1b8d5999940d6deb295265e7ac6cbff38f63bd",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-235B-A22B-Thinking-2507-GGUF",
+              "path": "UD-Q2_K_XL/Qwen3-235B-A22B-Thinking-2507-UD-Q2_K_XL-00001-of-00002.gguf",
+              "commit": "56af305dc5d9624200a8ff32674ca3e07ebbee9a",
+              "date": "2025-07-25T14:32:33.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-4B-Thinking-2507-GGUF",
+              "path": "Qwen3-4B-Thinking-2507-UD-IQ1_S.gguf",
+              "commit": "156198ea38aca5364a4bb386852dfa9debf12760",
+              "date": "2025-08-06T19:41:49.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "c851aacf5f5c",
+          "label": "Qwen 3 – revision 2025-07-30 via unsloth",
+          "file": "templates/qwen3--c851aacf5f5c.jinja",
+          "sha256": "c851aacf5f5c405a4bd7ff093ef3500570deed0ee3a3e2d3991a717180b60d09",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-Coder-480B-A35B-Instruct-GGUF",
+              "path": "UD-Q3_K_XL/Qwen3-Coder-480B-A35B-Instruct-UD-Q3_K_XL-00001-of-00005.gguf",
+              "commit": "86ac5ef91402cf4a955f055c161bdaba58c05655",
+              "date": "2025-07-30T14:31:04.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "c979e0e71a3e",
+          "label": "Qwen 3 – revision 2025-07-31 via unsloth",
+          "file": "templates/qwen3--c979e0e71a3e.jinja",
+          "sha256": "c979e0e71a3e21b8f208e6ab120d5cb29327885f29d2a8b18fda67a723798e18",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-30B-A3B-Thinking-2507-GGUF",
+              "path": "Qwen3-30B-A3B-Thinking-2507-UD-TQ1_0.gguf",
+              "commit": "f671bbeb87e15ccfa8ddf2a0fbc4a028eaf314d8",
+              "date": "2025-07-31T04:58:18.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+              "path": "Qwen3-4B-Instruct-2507-UD-IQ1_S.gguf",
+              "commit": "f6b1c82e0821db5f1db0aa37fbd2db4c13916e3d",
+              "date": "2025-08-06T19:49:11.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "7e0648e7a298",
+          "label": "Qwen 3 – revision 2025-08-07",
+          "file": "templates/qwen3--7e0648e7a298.jinja",
+          "sha256": "7e0648e7a298d820992b258648406f1e563c7067e55be5ac31fa5c24538735d4",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "fecb5934aa52b3c8f59ffcbadc23e709e23549c5",
+              "date": "2025-08-07T07:05:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "8110d98ad896c995124f3bc44b2f8dd695a4d252",
+              "date": "2025-08-07T07:08:04.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "5a38bfa05833",
+          "label": "Qwen 3 – revision 2025-08-21",
+          "file": "templates/qwen3--5a38bfa05833.jinja",
+          "sha256": "5a38bfa05833266240066aedc497decc9b00cc0d3e3b8cceea98cf530196ab06",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "9d90cf8fca1bf7b7acca42d3fc9ae694a2194069",
+              "date": "2025-08-21T10:18:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "9d90cf8fca1bf7b7acca42d3fc9ae694a2194069",
+              "date": "2025-08-21T10:18:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "573fa3901e5799703b1e60825b0ec024a4c0f1d3",
+              "date": "2025-08-21T10:18:32.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "573fa3901e5799703b1e60825b0ec024a4c0f1d3",
+              "date": "2025-08-21T10:18:32.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+              "path": "Qwen3-Coder-30B-A3B-Instruct-BF16.gguf",
+              "commit": "0ca51122012fe4a20dc82988ee58780b008ce4e3",
+              "date": "2026-10-22T12:17:35.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "64f85b198065",
+          "label": "Qwen 3 – revision 2025-09",
+          "file": "templates/qwen3--64f85b198065.jinja",
+          "sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "ac9c66cc9b46af7306746a9250f23d47083d689e",
+              "date": "2025-09-17T06:52:55.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "0d7cf23991f47feeb3a57ecb4c9cee8ea4a17bfe",
+              "date": "2025-09-17T06:56:43.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3-4B-Instruct-2507",
+              "path": "tokenizer_config.json",
+              "commit": "cdbee75f17c01a7cc42f958dc650907174af0554",
+              "date": "2025-09-17T06:56:53.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "87710339d25b",
+          "label": "Qwen 3 – revision 2026-01 via unsloth",
+          "file": "templates/qwen3--87710339d25b.jinja",
+          "sha256": "87710339d25b4e789c1d723f93c91ee861a86d305bb3d20a845536f251d6ea8a",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+              "path": "BF16/Qwen3-Coder-30B-A3B-Instruct-BF16-00001-of-00002.gguf",
+              "commit": "b17cb02dd882d5b6ab62fc777ad2995f19668350",
+              "date": "2026-01-30T06:29:38.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "3aac5ae38213",
+          "label": "Qwen 3 – revision 2026-03 via lmstudio-community",
+          "file": "templates/qwen3--3aac5ae38213.jinja",
+          "sha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Qwen3-0.6B-GGUF",
+              "path": "Qwen3-0.6B-Q4_K_M.gguf",
+              "commit": "3334d820ab76652cf6e242d7c6302b10f0951f23",
+              "date": "2026-03-10T17:31:53.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -117,7 +1308,6 @@
           "top_k": 20,
           "top_p": 0.95
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
       }
     },
@@ -138,29 +1328,374 @@
       },
       "variants": [
         {
-          "id": "0.8b",
-          "label": "Qwen3.5 0.8B",
-          "file": "templates/qwen3.5--0.8b.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3.5-0.8B",
-            "path": "chat_template.jinja",
-            "commit": "2fc06364715b967f1860aea9cf38778875588b17",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
+          "id": "04b007131663",
+          "label": "Qwen 3.5 – original release (2026-02)",
+          "file": "templates/qwen3.5--04b007131663.jinja",
+          "sha256": "04b007131663760bf3e581e5a953be77044014e87efe1d2a6ca4b72ec0eac978",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3.5-397B-A17B",
+              "path": "chat_template.jinja",
+              "commit": "556af785fedb4908b43648afdc0fb5a19138edf7",
+              "date": "2026-02-16T06:25:03.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-35B-A3B",
+              "path": "chat_template.jinja",
+              "commit": "41adbc1e50345066ac5153217957e9910204e632",
+              "date": "2026-02-24T10:37:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-122B-A10B",
+              "path": "chat_template.jinja",
+              "commit": "61d8f3995641fe672ca198c6a73cacd741addfa4",
+              "date": "2026-02-24T13:43:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-27B",
+              "path": "chat_template.jinja",
+              "commit": "af65380a20d418eeb0a2bcb784dd43e9b76c4a2e",
+              "date": "2026-02-24T13:55:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-9B",
+              "path": "chat_template.jinja",
+              "commit": "21eca8a083a2121a92fba681f4a7c72cf20ff1a7",
+              "date": "2026-02-27T13:09:26.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-4B",
+              "path": "chat_template.jinja",
+              "commit": "1eef1f4e0bc57dec8f814d1e4c714c8e0065d261",
+              "date": "2026-02-27T14:47:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "chat_template.jinja",
+              "commit": "999a2ddafcec60286030230c4f65362d5ed736d9",
+              "date": "2026-03-01T00:00:23.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-0.8B",
+              "path": "chat_template.jinja",
+              "commit": "2b48083dfa97c3cbf0220cf1a5e6cffe0a511157",
+              "date": "2026-03-01T00:03:43.000Z",
+              "type": "vendor"
+            }
+          ]
         },
         {
-          "id": "9b",
-          "label": "Qwen3.5 9B = Qwen3.5 35B-A3B = Qwen3.5 397B-A17B",
-          "file": "templates/qwen3.5--9b.jinja",
-          "source": {
-            "repo": "Qwen/Qwen3.5-9B",
-            "path": "chat_template.jinja",
-            "commit": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: Qwen/Qwen3.5-35B-A3B | identisch: Qwen/Qwen3.5-397B-A17B"
-          },
-          "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+          "id": "a4aee8afcf2e",
+          "label": "Qwen 3.5 – revision 2026-02-16",
+          "file": "templates/qwen3.5--a4aee8afcf2e.jinja",
+          "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3.5-397B-A17B",
+              "path": "chat_template.jinja",
+              "commit": "65e34c68bec701a344f59d9b2c00775bd5b28c12",
+              "date": "2026-02-16T06:51:04.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-35B-A3B",
+              "path": "chat_template.jinja",
+              "commit": "ce53c848c56d8b8264b69ed33255c8871a00d56e",
+              "date": "2026-02-24T11:20:36.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-122B-A10B",
+              "path": "chat_template.jinja",
+              "commit": "bd651018d848f718f8b9e1b596345ce591b4fdc2",
+              "date": "2026-02-24T13:44:11.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-122B-A10B",
+              "path": "tokenizer_config.json",
+              "commit": "398515dd73653903f4e2a35c0175bd9b32b2d596",
+              "date": "2026-02-24T13:46:36.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-27B",
+              "path": "chat_template.jinja",
+              "commit": "feea018b31f89dc0950e61da42577a7a4ab09169",
+              "date": "2026-02-24T13:58:15.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-27B",
+              "path": "tokenizer_config.json",
+              "commit": "5b7fa443bfe9ce691e9e3309eaef4355f251820d",
+              "date": "2026-02-24T13:59:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-4B",
+              "path": "chat_template.jinja",
+              "commit": "bbaaae1f57d79c7bf696d619ffbbb0c2c8e5ef98",
+              "date": "2026-03-01T14:56:56.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-4B",
+              "path": "tokenizer_config.json",
+              "commit": "bbaaae1f57d79c7bf696d619ffbbb0c2c8e5ef98",
+              "date": "2026-03-01T14:56:56.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-9B",
+              "path": "chat_template.jinja",
+              "commit": "ef3d031a90d340a92d71f83ec17d054e100ce713",
+              "date": "2026-03-01T14:58:17.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "chat_template.jinja",
+              "commit": "45d9965135a01c150160613080c4c3ec95fae9d5",
+              "date": "2026-03-01T15:00:25.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "tokenizer_config.json",
+              "commit": "45d9965135a01c150160613080c4c3ec95fae9d5",
+              "date": "2026-03-01T15:00:25.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-0.8B",
+              "path": "chat_template.jinja",
+              "commit": "23eda19ab0239bc12350efba411911b8eb89f486",
+              "date": "2026-03-01T15:01:41.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-397B-A17B-GGUF",
+              "path": "Qwen3.5-397B-A17B-Q6_K-00001-of-00009.gguf",
+              "commit": "fbc07933c7381da35d505af5c2cf7a824156e0f3",
+              "date": "2026-02-18T00:29:37.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-27B-GGUF",
+              "path": "Qwen3.5-27B-Q4_K_M.gguf",
+              "commit": "0795422a8249b29a593dac4936b2f4cfe268fa57",
+              "date": "2026-02-24T17:32:03.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-35B-A3B-GGUF",
+              "path": "Qwen3.5-35B-A3B-Q6_K.gguf",
+              "commit": "f5d34f7549e39333b42bc05e183b7231c25ebb53",
+              "date": "2026-02-24T17:41:52.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-122B-A10B-GGUF",
+              "path": "Qwen3.5-122B-A10B-Q6_K-00001-of-00003.gguf",
+              "commit": "1d44771da6eead0807c97e658328f4b8e8bf8534",
+              "date": "2026-02-24T18:28:04.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-4B-GGUF",
+              "path": "Qwen3.5-4B-Q4_K_M.gguf",
+              "commit": "e52a809eba94f740f51bdd80a73f189d06ac9347",
+              "date": "2026-03-02T13:35:48.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-9B-GGUF",
+              "path": "Qwen3.5-9B-Q4_K_M.gguf",
+              "commit": "d9006465af6fc714af653e381fbfa55ead5af84b",
+              "date": "2026-03-02T13:36:52.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3.5-35B-A3B-GGUF",
+              "path": "Qwen3.5-35B-A3B-Q8_0.gguf",
+              "commit": "4457e52aac9f88e8800eb0d006f5c839ea238191",
+              "date": "2026-03-19T17:55:39.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3.5-4B-GGUF",
+              "path": "Qwen3.5-4B-BF16.gguf",
+              "commit": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+              "date": "2026-11-12T09:06:25.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "7738ebd6d0a3",
+          "label": "Qwen 3.5 – revision 2026-02-24",
+          "file": "templates/qwen3.5--7738ebd6d0a3.jinja",
+          "sha256": "7738ebd6d0a355161b3e4a80f9d1913a12f8c39e2ff0a89775be0c86a02e85a7",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3.5-122B-A10B",
+              "path": "tokenizer_config.json",
+              "commit": "61d8f3995641fe672ca198c6a73cacd741addfa4",
+              "date": "2026-02-24T13:43:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-27B",
+              "path": "tokenizer_config.json",
+              "commit": "af65380a20d418eeb0a2bcb784dd43e9b76c4a2e",
+              "date": "2026-02-24T13:55:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-4B",
+              "path": "tokenizer_config.json",
+              "commit": "1eef1f4e0bc57dec8f814d1e4c714c8e0065d261",
+              "date": "2026-02-27T14:47:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "tokenizer_config.json",
+              "commit": "999a2ddafcec60286030230c4f65362d5ed736d9",
+              "date": "2026-03-01T00:00:23.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "e60df41481b6",
+          "label": "Qwen 3.5 – revision 2026-02 via unsloth",
+          "file": "templates/qwen3.5--e60df41481b6.jinja",
+          "sha256": "e60df41481b6ad20571cda7e2e1290cfee25670f1b50973f74576c9354c66336",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+              "path": "Qwen3.5-35B-A3B-UD-Q4_K_L.gguf",
+              "commit": "2f668bac3136168a10e0a1052accb4f7a7d28101",
+              "date": "2026-02-27T18:22:13.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-27B-GGUF",
+              "path": "Qwen3.5-27B-UD-Q2_K_XL.gguf",
+              "commit": "b79361a64582e7a1cdeef191c47c70fd376979c5",
+              "date": "2026-03-02T14:47:14.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-122B-A10B-GGUF",
+              "path": "UD-Q8_K_XL/Qwen3.5-122B-A10B-UD-Q8_K_XL-00001-of-00005.gguf",
+              "commit": "42687fee79818470d886c6d95411b4c7e4b71580",
+              "date": "2026-03-05T08:57:05.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-397B-A17B-GGUF",
+              "path": "BF16/Qwen3.5-397B-A17B-BF16-00001-of-00017.gguf",
+              "commit": "0b7386368898883d58d445525ba8fa45e3f7289f",
+              "date": "2026-03-07T04:18:35.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "273d8e0e683b",
+          "label": "Qwen 3.5 – revision 2026-03",
+          "file": "templates/qwen3.5--273d8e0e683b.jinja",
+          "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+          "sources": [
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "chat_template.jinja",
+              "commit": "eea2971ae253207980dd37d8f06de9839397f8ac",
+              "date": "2026-03-01T15:08:31.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-2B",
+              "path": "tokenizer_config.json",
+              "commit": "5bf1871105527bed0f47e8fa941d2fc5170f7b1d",
+              "date": "2026-03-01T15:09:29.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "Qwen/Qwen3.5-0.8B",
+              "path": "chat_template.jinja",
+              "commit": "f35bff78516d5b109092c941393bb6b124723ab1",
+              "date": "2026-03-01T16:00:49.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-0.8B-GGUF",
+              "path": "Qwen3.5-0.8B-Q4_K_M.gguf",
+              "commit": "7925ccdc665d4efdb1034791e6b553e11128e6f8",
+              "date": "2026-03-02T13:34:44.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Qwen3.5-2B-GGUF",
+              "path": "Qwen3.5-2B-Q4_K_M.gguf",
+              "commit": "56333c501c47bc68882166afadf207cb14b2275e",
+              "date": "2026-03-02T13:35:32.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/Qwen3.5-0.8B-GGUF",
+              "path": "Qwen3.5-0.8B-Q4_0.gguf",
+              "commit": "9447f74101aeb4e93621884dfa36ee8effb8831b",
+              "date": "2026-04-28T06:24:16.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "7f0e529032c2",
+          "label": "Qwen 3.5 – revision 2026-03 via unsloth",
+          "file": "templates/qwen3.5--7f0e529032c2.jinja",
+          "sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+          "sources": [
+            {
+              "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+              "path": "Qwen3.5-0.8B-Q4_K_M.gguf",
+              "commit": "ed4bdcdbcce9f095bb49e8759176c64e45fa294b",
+              "date": "2026-03-02T13:11:27.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-4B-GGUF",
+              "path": "Qwen3.5-4B-Q4_K_M.gguf",
+              "commit": "720bb031aae5488eae5d6a78768e6d826662b2ae",
+              "date": "2026-03-02T13:13:06.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-2B-GGUF",
+              "path": "Qwen3.5-2B-UD-IQ3_XXS.gguf",
+              "commit": "2d7622ca89e452a5e705013c41e696dfe833920d",
+              "date": "2026-03-02T13:44:46.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Qwen3.5-9B-GGUF",
+              "path": "Qwen3.5-9B-UD-Q2_K_XL.gguf",
+              "commit": "828f45ab8a8e4c0f09d80d340626ec0a4b31a516",
+              "date": "2026-03-02T13:47:30.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -174,7 +1709,6 @@
           "top_k": 20,
           "top_p": 0.95
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
       }
     },
@@ -193,30 +1727,148 @@
       },
       "variants": [
         {
-          "id": "3.1-8b-instruct",
-          "label": "Llama 3.1 8B Instruct = Llama 3.3 70B Instruct",
-          "file": "templates/llama3--3.1-8b-instruct.jinja",
-          "source": {
-            "repo": "unsloth/Llama-3.1-8B-Instruct",
-            "path": "tokenizer_config.json",
-            "commit": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel. | identisch: unsloth/Llama-3.3-70B-Instruct"
-          },
-          "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65"
+          "id": "5816fce10444",
+          "label": "Llama 3.1 / 3.2 / 3.3 – original release (2024-09)",
+          "file": "templates/llama3--5816fce10444.jinja",
+          "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+          "sources": [
+            {
+              "repo": "unsloth/Llama-3.2-1B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "4e20426873bde3b9bae9ed89fc2f95ed9638d23b",
+              "date": "2024-09-25T18:41:01.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.2-3B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "d374946d800359110f88446ef37fb111cc4269d4",
+              "date": "2024-09-25T18:45:31.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.2-1B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "5a8abab4a5d6f164389b1079fb721cfab8d7126c",
+              "date": "2025-05-09T20:24:41.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.2-3B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "d357c00005cb6bfd5f65302f7f9f0f224385b5cb",
+              "date": "2025-05-09T20:43:04.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.2-1B-Instruct-GGUF",
+              "path": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+              "commit": "a4336547c9686424d262dd3997755859ed58b7da",
+              "date": "2024-09-26T01:43:51.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Llama-3.2-3B-Instruct-GGUF",
+              "path": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+              "commit": "07401d35a5725c81cd57bb56f892072f48a4ee96",
+              "date": "2024-09-26T02:07:35.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/Llama-3.2-3B-Instruct-GGUF",
+              "path": "Llama-3.2-3B-Instruct-Q3_K_L.gguf",
+              "commit": "56a0daa50be7dde75f407e0373bb2233027da02f",
+              "date": "2025-01-08T15:03:58.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "3.2-3b-instruct",
-          "label": "Llama 3.2 3B Instruct",
-          "file": "templates/llama3--3.2-3b-instruct.jinja",
-          "source": {
-            "repo": "unsloth/Llama-3.2-3B-Instruct",
-            "path": "tokenizer_config.json",
-            "commit": "006f5dcd1393c3add266de40994ba96225e9689d",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
-          },
-          "sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4"
+          "id": "18f3fd186f23",
+          "label": "Llama 3.1 / 3.2 / 3.3 – revision 2024-09 via lmstudio-community",
+          "file": "templates/llama3--18f3fd186f23.jinja",
+          "sha256": "18f3fd186f23cd66740f77a845acf28c22daebfdafcf87d25346c1c53991ef89",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Llama-3.2-1B-Instruct-GGUF",
+              "path": "Llama-3.2-1B-Instruct-Q3_K_L.gguf",
+              "commit": "199151125cf15a129ab3b548b26afeed976df066",
+              "date": "2024-09-25T20:09:46.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "e10ca381b1cc",
+          "label": "Llama 3.1 / 3.2 / 3.3 – revision 2024-12",
+          "file": "templates/llama3--e10ca381b1cc.jinja",
+          "sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+          "sources": [
+            {
+              "repo": "unsloth/Llama-3.3-70B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "b6284849f6901630c95ed3a4f3345a2b4f2bc759",
+              "date": "2024-12-06T21:41:58.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.1-8B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "ccc57965f7c2ed00b2da65967d67a5a5d1411b7b",
+              "date": "2025-02-15T10:52:40.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.1-8B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "8b670fb826817e4d47b946ba0ce21bd8921d0215",
+              "date": "2025-04-24T19:02:41.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Llama-3.3-70B-Instruct",
+              "path": "chat_template.jinja",
+              "commit": "9bac09282bdfd3c874100575c15e21d987c41e0c",
+              "date": "2025-05-09T23:13:19.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Llama-3.3-70B-Instruct-GGUF",
+              "path": "Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+              "commit": "8243395a04fd25acb51d434eea7fa6794fc50562",
+              "date": "2024-12-06T17:46:49.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Llama-3.3-70B-Instruct-GGUF",
+              "path": "Llama-3.3-70B-Instruct-F16/Llama-3.3-70B-Instruct-F16-00001-of-00004.gguf",
+              "commit": "c912868c5ee846326fa0ce93564a80431d034be4",
+              "date": "2024-12-06T22:54:48.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Llama-3.1-8B-Instruct-GGUF",
+              "path": "Llama-3.1-8B-Instruct-BF16.gguf",
+              "commit": "cb3332eeff36eee759ce3033b35b105649907137",
+              "date": "2025-04-26T07:33:18.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "053402b579e5",
+          "label": "Llama 3.1 / 3.2 / 3.3 – revision 2025-01",
+          "file": "templates/llama3--053402b579e5.jinja",
+          "sha256": "053402b579e589c07bd50b85b2bad5688b59301885270df5268eb43702e5fd23",
+          "sources": [
+            {
+              "repo": "unsloth/Llama-3.2-1B-Instruct",
+              "path": "tokenizer_config.json",
+              "commit": "0430e7102ae7f4fad2b056a4d5064abd985588fc",
+              "date": "2025-01-22T09:38:08.000Z",
+              "type": "vendor"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -231,7 +1883,6 @@
             "<|eot_id|>"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "948af2743fc78a328dcb3b0f5a31b3d75f415840fdb699e8b1235978392ecf85"
       }
     },
@@ -249,17 +1900,240 @@
       },
       "variants": [
         {
-          "id": "4b-it",
-          "label": "Gemma 3 4B IT = Gemma 3 1B IT = Gemma 3 27B IT",
-          "file": "templates/gemma3--4b-it.jinja",
-          "source": {
-            "repo": "unsloth/gemma-3-4b-it",
-            "path": "chat_template.jinja",
-            "commit": "bf46152c47f5dd20b896357cb51abc4c03b8ee8c",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel. | identisch: unsloth/gemma-3-1b-it | identisch: unsloth/gemma-3-27b-it"
-          },
-          "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4"
+          "id": "7de1c58e208e",
+          "label": "Gemma 3 – original release (2025-03)",
+          "file": "templates/gemma3--7de1c58e208e.jinja",
+          "sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-3-12b-it",
+              "path": "tokenizer_config.json",
+              "commit": "c00106fc2ea8197f6f0a359dc8b23cd46ada57a7",
+              "date": "2025-03-12T06:59:41.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-27b-it",
+              "path": "chat_template.jinja",
+              "commit": "87e980a4d1a52184755ef0205af20b9c9dc31604",
+              "date": "2025-04-21T05:12:43.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-12b-it",
+              "path": "chat_template.jinja",
+              "commit": "a1a26d1039aef88343f68d13e96cc4a736bfa168",
+              "date": "2025-04-21T10:35:49.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-4b-it",
+              "path": "chat_template.jinja",
+              "commit": "4873c9581b74926ac99093fdf08eefaeaf379111",
+              "date": "2025-04-21T12:09:24.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-1b-it",
+              "path": "chat_template.jinja",
+              "commit": "321838fb398b4f10d85bdc16fbf83aa6ccbffcd5",
+              "date": "2025-05-09T09:06:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/gemma-3-1b-it-GGUF",
+              "path": "gemma-3-1b-it-Q4_K_M.gguf",
+              "commit": "61333bac858461ec0c309b7baafdc408d7d2c381",
+              "date": "2025-03-12T08:44:25.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-3-4b-it-GGUF",
+              "path": "gemma-3-4b-it-Q4_K_M.gguf",
+              "commit": "ab31416aceb30cd095cb34cc27eea120940964e4",
+              "date": "2025-03-12T08:50:58.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-3-12b-it-GGUF",
+              "path": "gemma-3-12b-it-Q4_K_M.gguf",
+              "commit": "1f36e7e20445fa79c97638eddb29ebffd975ab2f",
+              "date": "2025-03-12T09:08:54.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-3-27b-it-GGUF",
+              "path": "gemma-3-27b-it-Q4_K_M.gguf",
+              "commit": "de494872bc2b88005ca44b93099e710db3991af0",
+              "date": "2025-03-12T09:43:53.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-3-1b-it-GGUF",
+              "path": "gemma-3-1b-it-Q8_0.gguf",
+              "commit": "9c3f05068617bf7f3b79e00e4d9e6999d9cae56f",
+              "date": "2025-03-12T13:12:08.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-3-4b-it-GGUF",
+              "path": "gemma-3-4b-it-Q8_0.gguf",
+              "commit": "c0948937d48f2b3bf76e9904481d738e9dce4781",
+              "date": "2025-03-12T13:13:58.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-3-12b-it-GGUF",
+              "path": "gemma-3-12b-it-Q8_0.gguf",
+              "commit": "a291621d6e5a60e278b525d607ca5894ae723f48",
+              "date": "2025-03-12T13:34:31.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-3-27b-it-GGUF",
+              "path": "gemma-3-27b-it-Q8_0.gguf",
+              "commit": "50936f8050ae4e624700c5f8c01e50ecd90ee6f6",
+              "date": "2025-03-12T14:04:32.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-3-12b-it-GGUF",
+              "path": "gemma-3-12b-it-BF16.gguf",
+              "commit": "c2cc84c0dad92292c84b7f29e7d965eeff622c4a",
+              "date": "2025-04-25T01:57:24.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-3-4b-it-GGUF",
+              "path": "gemma-3-4b-it-BF16.gguf",
+              "commit": "6c4f000f4b705923df4890fbbd39bc56d940073f",
+              "date": "2025-04-25T02:40:48.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-3-27b-it-GGUF",
+              "path": "BF16/gemma-3-27b-it-BF16-00001-of-00002.gguf",
+              "commit": "3801d91b712474573c77f59bcedf2e0c8d31b10c",
+              "date": "2025-04-25T10:11:46.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-3-1b-it-GGUF",
+              "path": "gemma-3-1b-it-UD-IQ1_M.gguf",
+              "commit": "fcabf35e5e079ecc0c182a8ff08bbe60a56c3594",
+              "date": "2025-05-09T09:28:00.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-3-270m-it-GGUF",
+              "path": "gemma-3-270m-it-F16.gguf",
+              "commit": "2a3f11cd1f383dc6fa7d34c34aef9e44d5bdedf2",
+              "date": "2025-08-14T14:53:42.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-3-270m-it-GGUF",
+              "path": "gemma-3-270m-it-Q8_0.gguf",
+              "commit": "795e608e4e6c8cba79de3feba50364bf3b6d51c2",
+              "date": "2025-08-15T19:24:59.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "9ddb64d17535",
+          "label": "Gemma 3 – revision 2025-08-13 [9ddb64]",
+          "file": "templates/gemma3--9ddb64d17535.jinja",
+          "sha256": "9ddb64d17535729afb41c424781f271d941ca3fdce29eaba4ae08d5257967fe1",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "chat_template.jinja",
+              "commit": "a4f93333a67d86f47697bf340563f4b92fd7e4cb",
+              "date": "2025-08-13T00:40:48.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "tokenizer_config.json",
+              "commit": "a4f93333a67d86f47697bf340563f4b92fd7e4cb",
+              "date": "2025-08-13T00:40:48.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "fe31126a2bb2",
+          "label": "Gemma 3 – revision 2025-08-13 [fe3112]",
+          "file": "templates/gemma3--fe31126a2bb2.jinja",
+          "sha256": "fe31126a2bb26080220644c97dc7d4948bda978e1c1d92347af70e03de72a603",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "chat_template.jinja",
+              "commit": "8fa55d4f87aa371cd44f504379cbbced8642849b",
+              "date": "2025-08-13T02:05:11.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "tokenizer_config.json",
+              "commit": "8fa55d4f87aa371cd44f504379cbbced8642849b",
+              "date": "2025-08-13T02:05:11.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "18fe9ca0b42a",
+          "label": "Gemma 3 – revision 2025-08-14 [18fe9c]",
+          "file": "templates/gemma3--18fe9ca0b42a.jinja",
+          "sha256": "18fe9ca0b42a2fee243f6d21d60c5d935ea45c140131d1f6f0c92778c7f8bb63",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "chat_template.jinja",
+              "commit": "cc16a803f3f5ac0c842f3e45ea511fab8fa449cb",
+              "date": "2025-08-14T10:11:32.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "tokenizer_config.json",
+              "commit": "cc16a803f3f5ac0c842f3e45ea511fab8fa449cb",
+              "date": "2025-08-14T10:11:32.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "af95fbef33b7",
+          "label": "Gemma 3 – revision 2025-08-14 [af95fb]",
+          "file": "templates/gemma3--af95fbef33b7.jinja",
+          "sha256": "af95fbef33b76a50e5f463ff9766f85ce84f5849d915c4bd6c1619d852ac3231",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "chat_template.jinja",
+              "commit": "8021fa4d666f75d5ec13038a4d63b141a0b43e11",
+              "date": "2025-08-14T11:25:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-270m-it",
+              "path": "tokenizer_config.json",
+              "commit": "8021fa4d666f75d5ec13038a4d63b141a0b43e11",
+              "date": "2025-08-14T11:25:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/gemma-3-270m-it-GGUF",
+              "path": "gemma-3-270m-it-UD-Q5_K_XL.gguf",
+              "commit": "7682d18a90c2c80ceb9933d8df25c185c14733b8",
+              "date": "2025-08-14T11:38:52.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -275,7 +2149,6 @@
           "top_k": 64,
           "top_p": 0.95
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348"
       }
     },
@@ -293,30 +2166,411 @@
       },
       "variants": [
         {
-          "id": "e2b-it",
-          "label": "Gemma 4 E2B IT = Gemma 4 E4B IT",
-          "file": "templates/gemma4--e2b-it.jinja",
-          "source": {
-            "repo": "google/gemma-4-E2B-it",
-            "path": "chat_template.jinja",
-            "commit": "4adf15748de9e1a0097b6274cee9c15836c41c37",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: google/gemma-4-E4B-it"
-          },
-          "sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5"
+          "id": "2dfbfc7d5389",
+          "label": "Gemma 4 – original release (2026-04)",
+          "file": "templates/gemma4--2dfbfc7d5389.jinja",
+          "sha256": "2dfbfc7d538912f4ea11d29d85b4e25d7bc26386e53f57529f1d707c28b5828c",
+          "sources": [
+            {
+              "repo": "google/gemma-4-26B-A4B-it",
+              "path": "chat_template.jinja",
+              "commit": "47b6801b24d15ff9bcd8c96dfaea0be9ed3a0301",
+              "date": "2026-04-02T10:52:44.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-31B-it",
+              "path": "chat_template.jinja",
+              "commit": "419b2efe421994fdfd3394e621983d4cc511cd4f",
+              "date": "2026-04-02T10:52:51.000Z",
+              "type": "vendor"
+            }
+          ]
         },
         {
-          "id": "31b-it",
-          "label": "Gemma 4 31B IT = Gemma 4 26B-A4B IT",
-          "file": "templates/gemma4--31b-it.jinja",
-          "source": {
-            "repo": "google/gemma-4-31B-it",
-            "path": "chat_template.jinja",
-            "commit": "842da3794eaa0b77d5f08bae87a17459d91ff475",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: google/gemma-4-26B-A4B-it"
-          },
-          "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+          "id": "55572b8d3c83",
+          "label": "Gemma 4 – revision 2026-04-02",
+          "file": "templates/gemma4--55572b8d3c83.jinja",
+          "sha256": "55572b8d3c8342044e25874c73fe5234b661fa0a57a57f6ef75b58e03d7d959a",
+          "sources": [
+            {
+              "repo": "google/gemma-4-E2B-it",
+              "path": "chat_template.jinja",
+              "commit": "4742fe843cc01b9aed62122f6e0ddd13ea48b3d3",
+              "date": "2026-04-02T10:53:02.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-E4B-it",
+              "path": "chat_template.jinja",
+              "commit": "292a7e278a400932df35f9fd4b1501edd04133a5",
+              "date": "2026-04-02T10:53:06.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "781d10940fbc",
+          "label": "Gemma 4 – revision 2026-04-10 [781d10]",
+          "file": "templates/gemma4--781d10940fbc.jinja",
+          "sha256": "781d10940fbc44be40064b5d43a056fc486c84ceaa55538226368b57314132bf",
+          "sources": [
+            {
+              "repo": "google/gemma-4-E2B-it",
+              "path": "chat_template.jinja",
+              "commit": "b446025c61ecea876162774ee247706056963aba",
+              "date": "2026-04-10T02:02:00.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-E4B-it",
+              "path": "chat_template.jinja",
+              "commit": "ab4d2025e9fbb0b0dbbf5dbde081d3e546155586",
+              "date": "2026-04-10T02:02:03.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-E4B-it-GGUF",
+              "path": "gemma-4-E4B-it-Q6_K.gguf",
+              "commit": "537c6f17f52b9ee62960010d0e9543ba543d9805",
+              "date": "2026-04-13T14:55:25.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "85a08664d16d",
+          "label": "Gemma 4 – revision 2026-04-10 [85a086]",
+          "file": "templates/gemma4--85a08664d16d.jinja",
+          "sha256": "85a08664d16d8f3be4416c92427b3ac10df1024ac566cc0b4bc3bab409393f98",
+          "sources": [
+            {
+              "repo": "google/gemma-4-26B-A4B-it",
+              "path": "chat_template.jinja",
+              "commit": "1db3cff1840c2ae59759d8e842ff37831cf8cb63",
+              "date": "2026-04-10T02:02:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-31B-it",
+              "path": "chat_template.jinja",
+              "commit": "e51e7dcdb6febd74c182fe0cb41c236363ae2ac5",
+              "date": "2026-04-10T02:02:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-26B-A4B-it-GGUF",
+              "path": "gemma-4-26B-A4B-it-Q6_K.gguf",
+              "commit": "b7f9ff8adec0b10384964d7c75cdb2e5ea9040c4",
+              "date": "2026-04-13T15:03:10.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-31B-it-GGUF",
+              "path": "gemma-4-31B-it-Q6_K.gguf",
+              "commit": "ee3d3771b445cddb452bfe862e90016476b7a153",
+              "date": "2026-04-13T15:03:30.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "33204f1acb5b",
+          "label": "Gemma 4 – revision 2026-04-28 [33204f]",
+          "file": "templates/gemma4--33204f1acb5b.jinja",
+          "sha256": "33204f1acb5bd0002713e16a593847f24ceeafe711ed88bda2a352dc996a3373",
+          "sources": [
+            {
+              "repo": "google/gemma-4-E2B-it",
+              "path": "chat_template.jinja",
+              "commit": "6b7e72c67d3c4556f42b56d5a68b4b8e864c63b4",
+              "date": "2026-04-28T17:32:39.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-E4B-it",
+              "path": "chat_template.jinja",
+              "commit": "c53e9d33178b12afbad4a48334d21e19b8c29761",
+              "date": "2026-04-28T17:33:01.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "94899c0f917d",
+          "label": "Gemma 4 – revision 2026-04-28 [94899c]",
+          "file": "templates/gemma4--94899c0f917d.jinja",
+          "sha256": "94899c0f917d93f6fe81c95744d1e8ddab2d21d39228d2e4aec1fb2a25bff413",
+          "sources": [
+            {
+              "repo": "google/gemma-4-26B-A4B-it",
+              "path": "chat_template.jinja",
+              "commit": "4c55b528bdc40b4e79ed7fd4e2f8e46fa5aaed5a",
+              "date": "2026-04-28T17:33:25.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-31B-it",
+              "path": "chat_template.jinja",
+              "commit": "145dc2508c480a64b47242f160d286cff94a2343",
+              "date": "2026-04-28T17:33:42.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "2f1b4d75d067",
+          "label": "Gemma 4 – revision 2026-05-18 [2f1b4d]",
+          "file": "templates/gemma4--2f1b4d75d067.jinja",
+          "sha256": "2f1b4d75d067bae3fe44e676721c7f077d243bc007156cb9c2f8b5836613d082",
+          "sources": [
+            {
+              "repo": "google/gemma-4-E2B-it",
+              "path": "chat_template.jinja",
+              "commit": "905e84b50c4d2a365ebde34e685027578e6728db",
+              "date": "2026-05-18T16:24:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-E4B-it",
+              "path": "chat_template.jinja",
+              "commit": "d6436b3d62967e1af08bbb046c6300b2a9ae8e85",
+              "date": "2026-05-18T16:24:57.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "36e3a42e5cf1",
+          "label": "Gemma 4 – revision 2026-05-18 [36e3a4]",
+          "file": "templates/gemma4--36e3a42e5cf1.jinja",
+          "sha256": "36e3a42e5cf14cd0020e72d92e1fdd9970f59b82170e421f0cbe1bb42bead3f0",
+          "sources": [
+            {
+              "repo": "google/gemma-4-26B-A4B-it",
+              "path": "chat_template.jinja",
+              "commit": "b2a81a03d25f927590a91d84ba43f96e8ef7349f",
+              "date": "2026-05-18T16:25:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-31B-it",
+              "path": "chat_template.jinja",
+              "commit": "fcf2302760ae9c6e528a8dbba9dd636e56848237",
+              "date": "2026-05-18T16:25:18.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-12B-it",
+              "path": "chat_template.jinja",
+              "commit": "657684fef0b5ac5d6bff39284ceb6ec3710b700e",
+              "date": "2026-06-03T21:14:23.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "031f45711a26",
+          "label": "Gemma 4 – revision 2026-06 via lmstudio-community",
+          "file": "templates/gemma4--031f45711a26.jinja",
+          "sha256": "031f45711a263bdb0b9642fdba78e2cdf6990d6d965a0873aae05da49682d0ec",
+          "sources": [
+            {
+              "repo": "lmstudio-community/gemma-4-12B-it-GGUF",
+              "path": "gemma-4-12B-it-Q6_K.gguf",
+              "commit": "5c219edf6640246e3f034a00ea96e382288aa1c4",
+              "date": "2026-06-04T15:23:21.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "0a2c8073c878",
+          "label": "Gemma 4 – revision 2026-07-15 [0a2c80]",
+          "file": "templates/gemma4--0a2c8073c878.jinja",
+          "sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+          "sources": [
+            {
+              "repo": "google/gemma-4-E2B-it",
+              "path": "chat_template.jinja",
+              "commit": "899537982545a3e55ce64d34462b2efa5af85232",
+              "date": "2026-07-15T16:34:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-E4B-it",
+              "path": "chat_template.jinja",
+              "commit": "6ea8ce9dfc868b201e9c6eba6d85d2d78a752f83",
+              "date": "2026-07-15T16:34:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/gemma-4-E2B-it-GGUF",
+              "path": "gemma-4-E2B-it-Q4_0.gguf",
+              "commit": "64ef033dc9f85a88f88e70cceb0a7457366bea64",
+              "date": "2026-07-16T16:32:19.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-4-E4B-it-GGUF",
+              "path": "gemma-4-E4B-it-Q4_0.gguf",
+              "commit": "1288d42c1f05addc1e3d947f29c8a5669c25182f",
+              "date": "2026-07-16T16:37:15.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "ae53464bf3be",
+          "label": "Gemma 4 – revision 2026-07-15 [ae5346]",
+          "file": "templates/gemma4--ae53464bf3be.jinja",
+          "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+          "sources": [
+            {
+              "repo": "google/gemma-4-12B-it",
+              "path": "chat_template.jinja",
+              "commit": "711c1368e39f1712f48ff0eb7bcdbbb760d52db0",
+              "date": "2026-07-15T16:35:05.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-26B-A4B-it",
+              "path": "chat_template.jinja",
+              "commit": "35b4173cf6211bf5ee1f4c3c8d97cf2a0d89c122",
+              "date": "2026-07-15T16:35:17.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "google/gemma-4-31B-it",
+              "path": "chat_template.jinja",
+              "commit": "68abe48010cbe15293462fa11e901a60639a44e5",
+              "date": "2026-07-15T16:35:25.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/gemma-4-12B-it-GGUF",
+              "path": "gemma-4-12B-it-Q4_0.gguf",
+              "commit": "40f93e48293c7a12c1608d2a8959d2084641f5fb",
+              "date": "2026-07-16T15:19:07.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-4-26B-A4B-it-GGUF",
+              "path": "dflash-gemma-4-26B-A4B-it-BF16.gguf",
+              "commit": "f319dc913071d7fb998262c42dd2c058aa7dffab",
+              "date": "2026-07-16T15:53:23.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gemma-4-31B-it-GGUF",
+              "path": "dflash-gemma-4-31B-it-BF16.gguf",
+              "commit": "ab18c068ff3f4c7448cfdd71b05200b41d5a47c7",
+              "date": "2026-07-16T16:19:12.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "241c50d86bdf",
+          "label": "Gemma 4 – revision 2026-07-17 via unsloth [241c50]",
+          "file": "templates/gemma4--241c50d86bdf.jinja",
+          "sha256": "241c50d86bdfe5e43307da87f559cd2416aacd67a8de46c15acc0105ef2200b7",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-4-E2B-it-GGUF",
+              "path": "gemma-4-E2B-it-BF16.gguf",
+              "commit": "0314792d7f1f7e229411f620751375812bb9faf2",
+              "date": "2026-07-17T12:46:32.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-4-E4B-it-GGUF",
+              "path": "gemma-4-E4B-it-BF16.gguf",
+              "commit": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+              "date": "2026-07-17T12:49:21.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "845f1ee48e39",
+          "label": "Gemma 4 – revision 2026-07-17 via unsloth [845f1e]",
+          "file": "templates/gemma4--845f1ee48e39.jinja",
+          "sha256": "845f1ee48e39fc942fe190da9df6a1c5db229e17a96ea08966ad1c9274e73d1b",
+          "sources": [
+            {
+              "repo": "unsloth/gemma-4-12B-it-GGUF",
+              "path": "gemma-4-12b-it-BF16.gguf",
+              "commit": "fc034cfff751157913579611efad8462ac1be606",
+              "date": "2026-07-17T12:52:56.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
+              "path": "BF16/gemma-4-26B-A4B-it-BF16-00001-of-00002.gguf",
+              "commit": "c099eb48e663fd284577b04978a94ffccb261841",
+              "date": "2026-07-17T13:00:49.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/gemma-4-31B-it-GGUF",
+              "path": "BF16/gemma-4-31B-it-BF16-00001-of-00002.gguf",
+              "commit": "c1ac76e99d5513b141e8adde7288b85c3f9c32ec",
+              "date": "2026-07-17T13:09:42.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "603a42db292c",
+          "label": "Gemma 4 – revision 2026-07-20 via lmstudio-community [603a42]",
+          "file": "templates/gemma4--603a42db292c.jinja",
+          "sha256": "603a42db292c25278e9b23d94c7abbe77453f13e26a053c43c5c2f900b4136f7",
+          "sources": [
+            {
+              "repo": "lmstudio-community/gemma-4-E4B-it-GGUF",
+              "path": "gemma-4-E4B-it-Q4_K_M.gguf",
+              "commit": "99210a71094c6aa8559f764e0cadedd7d89de94d",
+              "date": "2026-07-20T21:41:45.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-E2B-it-GGUF",
+              "path": "gemma-4-E2B-it-Q4_K_M.gguf",
+              "commit": "3d1d91fb148a495f70c9e36ae57bce21921fe8a3",
+              "date": "2026-07-21T16:14:37.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "6a1015c47ccf",
+          "label": "Gemma 4 – revision 2026-07-20 via lmstudio-community [6a1015]",
+          "file": "templates/gemma4--6a1015c47ccf.jinja",
+          "sha256": "6a1015c47ccfcfa67c3b772385bccee357a4d37c3cda37bd202e9047f391ab82",
+          "sources": [
+            {
+              "repo": "lmstudio-community/gemma-4-12B-it-GGUF",
+              "path": "gemma-4-12B-it-Q4_K_M.gguf",
+              "commit": "40b870babe39398ce917bbf4b4ff9b5a1f12710e",
+              "date": "2026-07-20T21:57:22.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-26B-A4B-it-GGUF",
+              "path": "gemma-4-26B-A4B-it-Q4_K_M.gguf",
+              "commit": "f6e6747823b2912661935db7e0009287c4838073",
+              "date": "2026-07-20T22:01:35.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gemma-4-31B-it-GGUF",
+              "path": "gemma-4-31B-it-Q4_K_M.gguf",
+              "commit": "67a72ce462184ca84e9531dfe657ee73b4ecc89d",
+              "date": "2026-07-20T22:01:59.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -330,7 +2584,6 @@
           "top_k": 64,
           "top_p": 0.95
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315"
       }
     },
@@ -351,16 +2604,101 @@
       },
       "variants": [
         {
-          "id": "7b-instruct-v0.3",
-          "label": "Mistral 7B Instruct v0.3",
-          "file": "templates/mistral--7b-instruct-v0.3.jinja",
-          "source": {
-            "repo": "mistralai/Mistral-7B-Instruct-v0.3",
-            "path": "tokenizer_config.json",
-            "commit": "c170c708c41dac9275d15a8fff4eca08d52bab71",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826"
+          "id": "26a59556925c",
+          "label": "Mistral Instruct – original release (2024-05)",
+          "file": "templates/mistral--26a59556925c.jinja",
+          "sha256": "26a59556925c987317ce5291811ba3b7f32ec4c647c400c6cc7e3a9993007ba7",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "bb73aaeea236d1bbe51e1f0d8acd2b96bb7793b3",
+              "date": "2024-05-22T15:54:33.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF",
+              "path": "Mistral-7B-Instruct-v0.3-IQ3_M.gguf",
+              "commit": "3e91e2305f652059f2d9984b1ff3204bd56181ef",
+              "date": "2024-05-22T19:28:44.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "673ba868dcee",
+          "label": "Mistral Instruct – revision 2024-06",
+          "file": "templates/mistral--673ba868dcee.jinja",
+          "sha256": "673ba868dceeb3c871f384131142c4a9adb1bb52a5e6383a7f1fa4cc724c2904",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "b85b5dd49773d14b12c9d8666044cb83df4e4086",
+              "date": "2024-06-20T15:54:14.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "6b1fd7807826",
+          "label": "Mistral Instruct – revision 2024-07",
+          "file": "templates/mistral--6b1fd7807826.jinja",
+          "sha256": "6b1fd7807826615a3befd86aa0a9fbfce6a98acb0f4dd66726be76b078011156",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "43ee8f4afb6fc9e4304a8ed87aaa3a36a0e06939",
+              "date": "2024-07-17T17:20:47.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "4b99ef822f3d",
+          "label": "Mistral Instruct – revision 2024-08-02",
+          "file": "templates/mistral--4b99ef822f3d.jinja",
+          "sha256": "4b99ef822f3d62b1e3e397de7c6c95e8301160a8fd39c6cbdc8ca3ccbd999b1a",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "b0693ea4ce84f1a6a70ee5ac7c8efb0df82875f6",
+              "date": "2024-08-02T08:08:00.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "6915a233b684",
+          "label": "Mistral Instruct – revision 2024-08-14",
+          "file": "templates/mistral--6915a233b684.jinja",
+          "sha256": "6915a233b68427506bfa4b5831b50ccc017b5fe7b30260740a069352298ff597",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "b8ef225287903940a8fcc1f6e1016b29c5cc01f3",
+              "date": "2024-08-14T07:57:09.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "e16746b40344",
+          "label": "Mistral Instruct – revision 2024-08-20",
+          "file": "templates/mistral--e16746b40344.jinja",
+          "sha256": "e16746b40344d6c5b5265988e0328a0bf7277be86f1c335156eae07e29c82826",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-7B-Instruct-v0.3",
+              "path": "tokenizer_config.json",
+              "commit": "f67d0f47df7707eddf3fb61000e3e8713074f45c",
+              "date": "2024-08-20T16:49:38.000Z",
+              "type": "vendor"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -374,7 +2712,6 @@
             "[/INST]"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "1ff5b64b61b9a63146475a24f70d3ca2fd6fdeec44247987163479968896fc0b"
       }
     },
@@ -393,17 +2730,85 @@
       },
       "variants": [
         {
-          "id": "nemo-instruct-2407",
-          "label": "Mistral Nemo Instruct 2407 = Ministral 8B Instruct 2410",
-          "file": "templates/mistral-nemo--nemo-instruct-2407.jinja",
-          "source": {
-            "repo": "mistralai/Mistral-Nemo-Instruct-2407",
-            "path": "tokenizer_config.json",
-            "commit": "04d8a90549d23fc6bd7f642064003592df51e9b3",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: mistralai/Ministral-8B-Instruct-2410"
-          },
-          "sha256": "e4676cb56dffea7782fd3e2b577cfaf1e123537e6ef49b3ec7caa6c095c62272"
+          "id": "6b1fd7807826",
+          "label": "Mistral Nemo / Ministral – original release (2024-07)",
+          "file": "templates/mistral-nemo--6b1fd7807826.jinja",
+          "sha256": "6b1fd7807826615a3befd86aa0a9fbfce6a98acb0f4dd66726be76b078011156",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+              "path": "tokenizer_config.json",
+              "commit": "6d7c072f4ee36bd7218e16ae93dc2d7f8d21a212",
+              "date": "2024-07-18T12:58:28.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Mistral-Nemo-Instruct-2407-GGUF",
+              "path": "Mistral-Nemo-Instruct-2407.f16.gguf",
+              "commit": "2cbd949553e75f284690f804c986cb511879fc53",
+              "date": "2024-07-20T17:44:57.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "bb095f81685e",
+          "label": "Mistral Nemo / Ministral – revision 2024-07",
+          "file": "templates/mistral-nemo--bb095f81685e.jinja",
+          "sha256": "bb095f81685e78bb619c88dc8613068b3bc0db7a56eb7ebee2ee7cdf96085625",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+              "path": "tokenizer_config.json",
+              "commit": "16bd7875cfcddb94d3bd5af433110e9b892b76e4",
+              "date": "2024-07-31T09:43:48.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "7a29791b46bd",
+          "label": "Mistral Nemo / Ministral – revision 2024-08-02",
+          "file": "templates/mistral-nemo--7a29791b46bd.jinja",
+          "sha256": "7a29791b46bd731f43fbe4994f23c7b689daaa36c4d0294485fab19825a2ec5d",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+              "path": "tokenizer_config.json",
+              "commit": "2036c14c32da982c71784315d4785195343fc639",
+              "date": "2024-08-02T08:07:26.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "e4676cb56dff",
+          "label": "Mistral Nemo / Ministral – revision 2024-08-14",
+          "file": "templates/mistral-nemo--e4676cb56dff.jinja",
+          "sha256": "e4676cb56dffea7782fd3e2b577cfaf1e123537e6ef49b3ec7caa6c095c62272",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+              "path": "tokenizer_config.json",
+              "commit": "1e460658ee9d39dd535655a9bdc2f716f94db849",
+              "date": "2024-08-14T07:58:58.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "mistralai/Ministral-8B-Instruct-2410",
+              "path": "tokenizer_config.json",
+              "commit": "05894f4c1a269ccce053c854da977fe06cad2d17",
+              "date": "2024-10-21T09:36:52.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Mistral-Nemo-Instruct-2407-GGUF",
+              "path": "Mistral-Nemo-Instruct-2407-Q8_0.gguf",
+              "commit": "4121081b4c8d6c56a057363fd7434cf6b2a8819e",
+              "date": "2024-11-04T23:39:20.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -417,7 +2822,6 @@
             "[/INST]"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "438402ddac7513a63010a594fbd69a11d74b7843ee686e9dc4589c01241c075a"
       }
     },
@@ -436,41 +2840,236 @@
       },
       "variants": [
         {
-          "id": "24b-instruct-2501",
-          "label": "Mistral Small 24B Instruct 2501",
-          "file": "templates/mistral-small--24b-instruct-2501.jinja",
-          "source": {
-            "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
-            "path": "chat_template.jinja",
-            "commit": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "9d80bd7c509e91dc10b115eb11318e85ae2776f02130d4e1387df5581a2db8ce"
+          "id": "d99c0a28fd4e",
+          "label": "Mistral Small – revision 2025-01 via lmstudio-community",
+          "file": "templates/mistral-small--d99c0a28fd4e.jinja",
+          "sha256": "d99c0a28fd4eebd7ba2cc0309651f6d7c5486024989bc42f6bb4cc558d553689",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Mistral-Small-24B-Instruct-2501-GGUF",
+              "path": "Mistral-Small-24B-Instruct-2501-Q8_0.gguf",
+              "commit": "1444e221ae3f99f55ceac2c9375ee165102203bd",
+              "date": "2025-01-30T15:03:04.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "3.1-24b-instruct-2503",
-          "label": "Mistral Small 3.1 24B Instruct 2503",
-          "file": "templates/mistral-small--3.1-24b-instruct-2503.jinja",
-          "source": {
-            "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
-            "path": "chat_template.jinja",
-            "commit": "6422280d08bb8453a133c022ef110d6fdef41559",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "cf12be1037dcb97b730227f70fb7a996c9b0ea5a153ae8d1b35472a8f2ef8fbd"
+          "id": "3934d199bfe5",
+          "label": "Mistral Small – revision 2025-01 via unsloth",
+          "file": "templates/mistral-small--3934d199bfe5.jinja",
+          "sha256": "3934d199bfe5b6fab5cba1b5f8ee475e8d5738ac315f21cb09545b4e665cc005",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-24B-Instruct-2501-GGUF",
+              "path": "Mistral-Small-24B-Instruct-2501-Q2_K.gguf",
+              "commit": "80ac7c87fafccc8cad7444e6c39ec62468a005bf",
+              "date": "2025-01-30T23:05:19.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "3.2-24b-instruct-2506",
-          "label": "Mistral Small 3.2 24B Instruct 2506",
-          "file": "templates/mistral-small--3.2-24b-instruct-2506.jinja",
-          "source": {
-            "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
-            "path": "chat_template.jinja",
-            "commit": "3ed8d341b53ea3d0e4194689905477688a6cf733",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "Offizielles mistralai-Repo enthält kein chat_template (404, nur mistral-common); unverändertes Template aus unsloth-Spiegel."
-          },
-          "sha256": "a126eea7996a0ac9540b2fc7fb4af1dad975d3b388c194c713921f2b4205aa19"
+          "id": "391b7940a419",
+          "label": "Mistral Small – revision 2025-03 via lmstudio-community",
+          "file": "templates/mistral-small--391b7940a419.jinja",
+          "sha256": "391b7940a4191b7667b3cb61a00afa18edf9f07541a30a042d836226e0782e1e",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Mistral-Small-3.1-24B-Instruct-2503-GGUF",
+              "path": "Mistral-Small-3.1-24B-Instruct-2503-Q8_0.gguf",
+              "commit": "d740ec7ec4b9d4947ffcae2a58d557d64f25cee5",
+              "date": "2025-03-18T15:35:51.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "5f42291cf1b7",
+          "label": "Mistral Small – revision 2025-05 via unsloth",
+          "file": "templates/mistral-small--5f42291cf1b7.jinja",
+          "sha256": "5f42291cf1b71a8eeae031eafd5bdc669586dbbbebba344a5d641322af152aa7",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.1-24B-Instruct-2503-GGUF",
+              "path": "Mistral-Small-3.1-24B-Instruct-2503-BF16.gguf",
+              "commit": "629ea3c7fd7db5d60b3443a6c7723fb5debde12e",
+              "date": "2025-05-08T11:40:16.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "8358c453540a",
+          "label": "Mistral Small – revision 2025-06 via lmstudio-community",
+          "file": "templates/mistral-small--8358c453540a.jinja",
+          "sha256": "8358c453540a682dce8224e798223f7a8de056e0c57bcdd06dce24ef513533db",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+              "path": "Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf",
+              "commit": "4e4989bf734782c5e63e940f3faa928708ef8d91",
+              "date": "2025-06-20T20:57:36.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "549da4695a8d",
+          "label": "Mistral Small – revision 2025-06-20 [549da4]",
+          "file": "templates/mistral-small--549da4695a8d.jinja",
+          "sha256": "549da4695a8df1437b7e9d0621f534c95490a8f5520e34309251ba45bad0a984",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "704c02944104924027cdd5b858da898c3dbbbe6c",
+              "date": "2025-06-20T21:03:32.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "8eb034e98dda",
+          "label": "Mistral Small – revision 2025-06-20 [8eb034]",
+          "file": "templates/mistral-small--8eb034e98dda.jinja",
+          "sha256": "8eb034e98dda3a406608aeb4ab4a49169785ce26f7c5b02bd672ca28e051b564",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "2c95c9729093007e95117c9d342fedd9d70fb62d",
+              "date": "2025-06-20T22:05:58.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "d65053f29a43",
+          "label": "Mistral Small – revision 2025-06-20 [d65053]",
+          "file": "templates/mistral-small--d65053f29a43.jinja",
+          "sha256": "d65053f29a436babc175b8339fccccfe91989002f01b29381b2e31b23dfa4723",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "2dda5a4661b5624c1d5e396b49578d25e946a1f5",
+              "date": "2025-06-20T22:07:18.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "36738ab325d3",
+          "label": "Mistral Small – original release (2025-06)",
+          "file": "templates/mistral-small--36738ab325d3.jinja",
+          "sha256": "36738ab325d3ed8aad544c75ff28aed38012b05621fbe85b186392564291f4ab",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "c5ff30cbf80d8885859a80fefb8d76b67570f448",
+              "date": "2025-06-20T22:09:57.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "b464303c05c8",
+          "label": "Mistral Small – revision 2025-06-21",
+          "file": "templates/mistral-small--b464303c05c8.jinja",
+          "sha256": "b464303c05c83d32a2778f052b041df59fcdd6f8e2bcdd2e0a292bbc3b9c64c4",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "ddc58a7306b0bfefba1ea6b08d4148d7cf019444",
+              "date": "2025-06-21T12:14:43.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "e87e37d3695a",
+          "label": "Mistral Small – revision 2025-06-22",
+          "file": "templates/mistral-small--e87e37d3695a.jinja",
+          "sha256": "e87e37d3695a24ff154c0fb0f4b34a56d55f8f98329462ee56ccf51e5c31eebf",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "dc8f72c23c6d9ab09b774ad4dc8da774825612c5",
+              "date": "2025-06-22T23:50:16.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "cafc16d39f41",
+          "label": "Mistral Small – revision 2025-06-23",
+          "file": "templates/mistral-small--cafc16d39f41.jinja",
+          "sha256": "cafc16d39f41333a645464fea4b5f6bef86924c541e3e96071bcb7ebf107a6e8",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "776efdbd98d287448f1f42d5a96893bd1b24137b",
+              "date": "2025-06-23T11:37:31.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "a126eea7996a",
+          "label": "Mistral Small – revision 2025-08",
+          "file": "templates/mistral-small--a126eea7996a.jinja",
+          "sha256": "a126eea7996a0ac9540b2fc7fb4af1dad975d3b388c194c713921f2b4205aa19",
+          "sources": [
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
+              "path": "chat_template.jinja",
+              "commit": "3ed8d341b53ea3d0e4194689905477688a6cf733",
+              "date": "2025-08-26T02:42:36.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+              "path": "Mistral-Small-3.2-24B-Instruct-2506-UD-IQ1_S.gguf",
+              "commit": "ee6ebddd0e071c9b7634d64c0e0f0314658b4c82",
+              "date": "2025-08-26T05:20:04.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "9d80bd7c509e",
+          "label": "Mistral Small – revision 2026-11-24 [9d80bd]",
+          "file": "templates/mistral-small--9d80bd7c509e.jinja",
+          "sha256": "9d80bd7c509e91dc10b115eb11318e85ae2776f02130d4e1387df5581a2db8ce",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
+              "path": "chat_template.jinja",
+              "commit": "8f4e4ef338fcc155464a42e15580e27a3bc91dd9",
+              "date": "2026-11-24T08:08:02.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "cf12be1037dc",
+          "label": "Mistral Small – revision 2026-11-24 [cf12be]",
+          "file": "templates/mistral-small--cf12be1037dc.jinja",
+          "sha256": "cf12be1037dcb97b730227f70fb7a996c9b0ea5a153ae8d1b35472a8f2ef8fbd",
+          "sources": [
+            {
+              "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+              "path": "chat_template.jinja",
+              "commit": "6422280d08bb8453a133c022ef110d6fdef41559",
+              "date": "2026-11-24T08:09:18.000Z",
+              "type": "vendor"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -481,7 +3080,6 @@
         "params": {
           "temperature": 0.15
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "6db27cd4e277c91264572b9c899c1980daa8dea11e902f0070a6f4763f3d13c8"
       }
     },
@@ -499,40 +3097,150 @@
       },
       "variants": [
         {
-          "id": "mini-4k-instruct",
-          "label": "Phi-3 mini 4k Instruct",
-          "file": "templates/phi3--mini-4k-instruct.jinja",
-          "source": {
-            "repo": "microsoft/Phi-3-mini-4k-instruct",
-            "path": "tokenizer_config.json",
-            "commit": "f39ac1d28e925b323eae81227eaba4464caced4e",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "dcaee66df77bfbb789ec541fe713218da30225a526f1db97138fc39ee6dc56aa"
+          "id": "68e5b97472ce",
+          "label": "Phi-3 – original release (2024-04)",
+          "file": "templates/phi3--68e5b97472ce.jinja",
+          "sha256": "68e5b97472ceec7523b68d3678958db46f568999a43221ae354a6ba0bcf0a611",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3-mini-4k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "65be4e00a56c16d036e9cbe96b0b35f8aa0f84b0",
+              "date": "2024-04-22T16:21:56.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-mini-128k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "7de6f02aba40116fb61e55e27603a4c9b078e60c",
+              "date": "2024-04-22T16:31:14.000Z",
+              "type": "vendor"
+            }
+          ]
         },
         {
-          "id": "medium-4k-instruct",
-          "label": "Phi-3 medium 4k Instruct",
-          "file": "templates/phi3--medium-4k-instruct.jinja",
-          "source": {
-            "repo": "microsoft/Phi-3-medium-4k-instruct",
-            "path": "tokenizer_config.json",
-            "commit": "48d87cd5e0523b430d77e93becd3655cd6897230",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "605841622bcb6572225608f09ec2afcdfb9fb50844ef52715a12689f7b9278b1"
+          "id": "268b6082ceb7",
+          "label": "Phi-3 – revision 2024-04",
+          "file": "templates/phi3--268b6082ceb7.jinja",
+          "sha256": "268b6082ceb7176dc6ed80557a2f7837f9f0339592fbee677d405a553af15f88",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3-mini-4k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "300945e90b6f55d3cb88261c8e5333fae696f672",
+              "date": "2024-04-29T11:50:51.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-mini-128k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "fc313b0514906a348a624cc9421e36f52c60e137",
+              "date": "2024-04-29T11:56:06.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-mini-4k-instruct-GGUF",
+              "path": "Phi-3-mini-4k-instruct-fp16.gguf",
+              "commit": "c80d904a71b99a3eaeb8d3dbf164166384c09dc3",
+              "date": "2024-04-22T17:27:11.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "3.5-mini-instruct",
-          "label": "Phi-3.5 mini Instruct",
-          "file": "templates/phi3--3.5-mini-instruct.jinja",
-          "source": {
-            "repo": "microsoft/Phi-3.5-mini-instruct",
-            "path": "tokenizer_config.json",
-            "commit": "2fe192450127e6a83f7441aef6e3ca586c338b77",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90"
+          "id": "b0e53f5e7bae",
+          "label": "Phi-3 – revision 2024-05-02 [b0e53f]",
+          "file": "templates/phi3--b0e53f5e7bae.jinja",
+          "sha256": "b0e53f5e7bae6fdb93013abeceef343e8841cce87def2601e7269a53439b5740",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3-small-8k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "47e359ffc1e03afa70098f094e436643637e5b38",
+              "date": "2024-05-02T14:50:29.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-small-128k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "bb053301d29eb7fca877f4e3339de7314670748d",
+              "date": "2024-05-06T17:59:55.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "605841622bcb",
+          "label": "Phi-3 – revision 2024-05-02 [605841]",
+          "file": "templates/phi3--605841622bcb.jinja",
+          "sha256": "605841622bcb6572225608f09ec2afcdfb9fb50844ef52715a12689f7b9278b1",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3-medium-4k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "3da3d15332f10c59cea141411e265df623628a2e",
+              "date": "2024-05-02T17:08:10.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-medium-128k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "80201076e624e87d160e84c03ed7dccde4713fbf",
+              "date": "2024-05-02T18:08:42.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "dcaee66df77b",
+          "label": "Phi-3 – revision 2024-07",
+          "file": "templates/phi3--dcaee66df77b.jinja",
+          "sha256": "dcaee66df77bfbb789ec541fe713218da30225a526f1db97138fc39ee6dc56aa",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3-mini-4k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "4f818b18e097c9ae8f93a29a57027cad54b75304",
+              "date": "2024-07-01T20:40:14.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3-mini-128k-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "10d25dfa1593265daf4a3bac573ab76ccf61d60f",
+              "date": "2024-07-01T20:40:25.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "78d976a442bc",
+          "label": "Phi-3 – revision 2024-08",
+          "file": "templates/phi3--78d976a442bc.jinja",
+          "sha256": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-3.5-mini-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "7a1ac0d6c45f7d48cada870b932a5749d587a7ea",
+              "date": "2024-08-17T16:58:24.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "microsoft/Phi-3.5-MoE-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "aa13f6cb4334da297c58f702f9f5273145caadba",
+              "date": "2024-08-17T22:29:58.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Phi-3.5-MoE-instruct-GGUF",
+              "path": "Phi-3.5-MoE-instruct-Q8_0.gguf",
+              "commit": "5d0a95050e676de5ec2dd83d8bb095e5bca54068",
+              "date": "2025-01-10T03:33:04.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -547,7 +3255,6 @@
             "<|assistant|>"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "542b217f179c7825eeb5bca3c77d2b75ed05bafbd3451d9188891a60a85337c6"
       }
     },
@@ -565,28 +3272,166 @@
       },
       "variants": [
         {
-          "id": "14b",
-          "label": "Phi-4 14B",
-          "file": "templates/phi4--14b.jinja",
-          "source": {
-            "repo": "microsoft/phi-4",
-            "path": "tokenizer_config.json",
-            "commit": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5"
+          "id": "a41fb8727c4f",
+          "label": "Phi-4 – original release (2024-12)",
+          "file": "templates/phi4--a41fb8727c4f.jinja",
+          "sha256": "a41fb8727c4f1e722e53cb1ea935038a1177b8bdf09387f3b048f9da5255ef3e",
+          "sources": [
+            {
+              "repo": "microsoft/phi-4",
+              "path": "tokenizer_config.json",
+              "commit": "8ee52dc636b27b99caf046e717a87fb37ad9f33e",
+              "date": "2024-12-11T11:53:55.000Z",
+              "type": "vendor"
+            }
+          ]
         },
         {
-          "id": "mini-instruct",
-          "label": "Phi-4 mini Instruct",
-          "file": "templates/phi4--mini-instruct.jinja",
-          "source": {
-            "repo": "microsoft/Phi-4-mini-instruct",
-            "path": "tokenizer_config.json",
-            "commit": "cfbefacb99257ffa30c83adab238a50856ac3083",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "febf589225c9728ab791f52e8897d7607a823d45368f0a4c92fa68997b40cce9"
+          "id": "fe4120415a38",
+          "label": "Phi-4 – revision 2025-02-04",
+          "file": "templates/phi4--fe4120415a38.jinja",
+          "sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+          "sources": [
+            {
+              "repo": "microsoft/phi-4",
+              "path": "tokenizer_config.json",
+              "commit": "6fbb3d3bbe726c99b4188087b4deeec1bceac5ae",
+              "date": "2025-02-04T11:51:00.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/phi-4-GGUF",
+              "path": "phi-4-F16.gguf",
+              "commit": "4d16ff2f79dbc2287abe79e48facf6a8f4001db2",
+              "date": "2025-01-08T23:01:02.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/phi-4-GGUF",
+              "path": "phi-4-Q8_0.gguf",
+              "commit": "a12c9bcb2ec7e6d484f0e0d3360c9bf78d525e2b",
+              "date": "2025-01-11T03:16:38.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "microsoft/phi-4-GGUF",
+              "path": "phi-4-IQ3_M.gguf",
+              "commit": "18ece485b98ae22388ffad82ad468cc2d774f6d4",
+              "date": "2025-05-08T14:05:08.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "febf589225c9",
+          "label": "Phi-4 – revision 2025-02-19",
+          "file": "templates/phi4--febf589225c9.jinja",
+          "sha256": "febf589225c9728ab791f52e8897d7607a823d45368f0a4c92fa68997b40cce9",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-4-mini-instruct",
+              "path": "tokenizer_config.json",
+              "commit": "618e63e60172e9efa181cbfeee9d7012e5b2ad66",
+              "date": "2025-02-19T18:33:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Phi-4-mini-instruct-GGUF",
+              "path": "Phi-4-mini-instruct-Q8_0.gguf",
+              "commit": "9271e59d9914348e891b46767091cc4bdb509a83",
+              "date": "2025-02-28T15:42:18.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "46bcd040271c",
+          "label": "Phi-4 – revision 2025-03 via unsloth",
+          "file": "templates/phi4--46bcd040271c.jinja",
+          "sha256": "46bcd040271c497ee454c7ff577615abf2853ba2971b472e417468ac2bf47f52",
+          "sources": [
+            {
+              "repo": "unsloth/Phi-4-mini-instruct-GGUF",
+              "path": "Phi-4-mini-instruct-Q2_K.gguf",
+              "commit": "78eb92a46fc37e6b524df991ed9aca9bc6aa7b80",
+              "date": "2025-03-03T00:53:59.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "5a4c7c0b12bd",
+          "label": "Phi-4 – revision 2025-04-15",
+          "file": "templates/phi4--5a4c7c0b12bd.jinja",
+          "sha256": "5a4c7c0b12bdbbc7110aebe80b15ac3d4dbabde85be466925dc2cf52d7698ceb",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-4-reasoning",
+              "path": "tokenizer_config.json",
+              "commit": "5c8c76599009c541a4b5a30756d4dfdb62473cc5",
+              "date": "2025-04-15T20:16:00.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "cbb504cb43fe",
+          "label": "Phi-4 – revision 2025-04-29",
+          "file": "templates/phi4--cbb504cb43fe.jinja",
+          "sha256": "cbb504cb43fec3f8877d709d9f7a729441e56f41cb4fddd382675fab35de7fe1",
+          "sources": [
+            {
+              "repo": "microsoft/Phi-4-mini-reasoning",
+              "path": "tokenizer_config.json",
+              "commit": "661e72224c678e7360429603fd898712ee0c74b9",
+              "date": "2025-04-29T20:26:17.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/Phi-4-mini-reasoning-GGUF",
+              "path": "Phi-4-mini-reasoning-Q8_0.gguf",
+              "commit": "ed35f7f2c7d319d794a55b8d43fe6c935784af36",
+              "date": "2025-05-01T00:56:10.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/Phi-4-mini-reasoning-GGUF",
+              "path": "Phi-4-mini-reasoning-UD-IQ1_M.gguf",
+              "commit": "632e8e4cde5b86aae64c70b952fa2246e21dbd0d",
+              "date": "2025-05-01T02:19:30.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "4e88dcaabb2b",
+          "label": "Phi-4 – revision 2025-05 via lmstudio-community",
+          "file": "templates/phi4--4e88dcaabb2b.jinja",
+          "sha256": "4e88dcaabb2b09ddb706f789a9ca66bc60dc4cb05fc142ae20b418b46198829e",
+          "sources": [
+            {
+              "repo": "lmstudio-community/Phi-4-reasoning-GGUF",
+              "path": "Phi-4-reasoning-Q8_0.gguf",
+              "commit": "ebe3ba44734030d429eba56ada0184a9431730fc",
+              "date": "2025-05-01T02:22:57.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "f713f8fb4254",
+          "label": "Phi-4 – revision 2025-05 via unsloth",
+          "file": "templates/phi4--f713f8fb4254.jinja",
+          "sha256": "f713f8fb425437f11bed1b4c25b3e4531a572ab6adb85e68d1f09669f4c2f2e9",
+          "sources": [
+            {
+              "repo": "unsloth/Phi-4-reasoning-GGUF",
+              "path": "phi-4-reasoning-UD-IQ1_M.gguf",
+              "commit": "22046ced9c5ac30073ad8b4a05945712a2317cfc",
+              "date": "2025-05-01T09:48:12.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -601,7 +3446,6 @@
             "<|im_sep|>"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "32695b892af87ef8fca6e13a1a31c67c1441d7398be037e366e2fc763857c06a"
       }
     },
@@ -621,64 +3465,173 @@
       },
       "variants": [
         {
-          "id": "v3",
-          "label": "DeepSeek V3",
-          "file": "templates/deepseek--v3.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-V3",
-            "path": "tokenizer_config.json",
-            "commit": "e815299b0bcbac849fa540c768ef21845365c9eb",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "3b8267e54b67df6500f231ffa969955cc9d26b3444a291ced4eb96ca7d3ca1ea"
+          "id": "3b8267e54b67",
+          "label": "DeepSeek V3 / R1 – original release (2024-12)",
+          "file": "templates/deepseek--3b8267e54b67.jinja",
+          "sha256": "3b8267e54b67df6500f231ffa969955cc9d26b3444a291ced4eb96ca7d3ca1ea",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-V3",
+              "path": "tokenizer_config.json",
+              "commit": "d990f047635ab4866b112caff006a18ce221605f",
+              "date": "2024-12-26T08:06:07.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/DeepSeek-V3-GGUF",
+              "path": "DeepSeek-V3-Q8_0/DeepSeek-V3-BF16-256x20B-Q8_0-00001-of-00016.gguf",
+              "commit": "2365d963d97d3d1701e8a89b37f985cc8fce5a52",
+              "date": "2025-01-07T02:59:42.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "v3-0324",
-          "label": "DeepSeek V3 0324",
-          "file": "templates/deepseek--v3-0324.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-V3-0324",
-            "path": "tokenizer_config.json",
-            "commit": "e9b33add76883f293d6bf61f6bd89b497e80e335",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "22e97ba043dacf9df1f071a9de9d2bb6b0757491f16e96e810834b86e1641286"
+          "id": "3a3036eeb96c",
+          "label": "DeepSeek V3 / R1 – revision 2025-01",
+          "file": "templates/deepseek--3a3036eeb96c.jinja",
+          "sha256": "3a3036eeb96ca0e48565fc1f19b4d7d3fa17ada32bb1b3d5ed539ae74cf22923",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-R1",
+              "path": "tokenizer_config.json",
+              "commit": "abf9bba58b8180037a228a50ed7ac547905e415d",
+              "date": "2025-01-20T06:55:26.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-0528",
+              "path": "tokenizer_config.json",
+              "commit": "11628360bdbb84a195bb216d98bc724f6af08d57",
+              "date": "2025-05-28T17:42:59.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-GGUF",
+              "path": "DeepSeek-R1-Q8_0-00001-of-00020.gguf",
+              "commit": "6b4e0128cef89204d52da0b3d2f98baf2711b513",
+              "date": "2025-01-21T07:51:07.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-GGUF",
+              "path": "DeepSeek-R1-Q2_K/DeepSeek-R1-Q2_K-00001-of-00005.gguf",
+              "commit": "903b67ea49c04be966da0c6cd7eb6829d112dc5d",
+              "date": "2025-01-25T09:08:38.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-0528-GGUF",
+              "path": "DeepSeek-R1-0528-Q8_0-00001-of-00020.gguf",
+              "commit": "303d1334fa95d8922ee0c01bd1930384d90c5f4b",
+              "date": "2025-05-29T22:44:23.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "v3.1",
-          "label": "DeepSeek V3.1",
-          "file": "templates/deepseek--v3.1.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-V3.1",
-            "path": "tokenizer_config.json",
-            "commit": "c0781d039fb7a1ba2abc4add0bdc293e92d2b8db",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "45690185067ea25c073bff2d3e425a45ee2564d2bbf6cdf7d885e139d460b8e0"
+          "id": "563b1ce7d61d",
+          "label": "DeepSeek V3 / R1 – revision 2025-02",
+          "file": "templates/deepseek--563b1ce7d61d.jinja",
+          "sha256": "563b1ce7d61d50a9b4c7439a912a1116f095b712df5b5e4d3e1116049874eb64",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-R1",
+              "path": "tokenizer_config.json",
+              "commit": "8a58a132790c9935686eb97f042afa8013451c9f",
+              "date": "2025-02-09T06:34:11.000Z",
+              "type": "vendor"
+            }
+          ]
         },
         {
-          "id": "r1",
-          "label": "DeepSeek R1",
-          "file": "templates/deepseek--r1.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-R1",
-            "path": "tokenizer_config.json",
-            "commit": "56d4cbbb4d29f4355bab4b9a39ccb717a14ad5ad",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "563b1ce7d61d50a9b4c7439a912a1116f095b712df5b5e4d3e1116049874eb64"
+          "id": "22e97ba043da",
+          "label": "DeepSeek V3 / R1 – revision 2025-03",
+          "file": "templates/deepseek--22e97ba043da.jinja",
+          "sha256": "22e97ba043dacf9df1f071a9de9d2bb6b0757491f16e96e810834b86e1641286",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-V3-0324",
+              "path": "tokenizer_config.json",
+              "commit": "b9763d9f816806a33157f05ea655c818ddce85aa",
+              "date": "2025-03-24T11:51:19.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-V3-0324-GGUF",
+              "path": "DeepSeek-V3-0324-Q8_0-00001-of-00020.gguf",
+              "commit": "bd597eec7a0fe4a0c7595deec8d068c39c1024aa",
+              "date": "2025-03-24T23:18:24.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-V3-0324-GGUF",
+              "path": "Q8_0/DeepSeek-V3-0324-Q8_0-00001-of-00015.gguf",
+              "commit": "c15fb9ed0031317c781ed8a5e6a27e051978cc5e",
+              "date": "2025-03-25T08:05:54.000Z",
+              "type": "converter"
+            }
+          ]
         },
         {
-          "id": "r1-0528",
-          "label": "DeepSeek R1 0528",
-          "file": "templates/deepseek--r1-0528.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-R1-0528",
-            "path": "tokenizer_config.json",
-            "commit": "4236a6af538feda4548eca9ab308586007567f52",
-            "fetchedAt": "2026-12-01T09:36:07.990Z"
-          },
-          "sha256": "53671bac29bcb3e1f95f51b8c77d85a6011b66dc38bd23dce64eef04384a976b"
+          "id": "53671bac29bc",
+          "label": "DeepSeek V3 / R1 – revision 2025-05",
+          "file": "templates/deepseek--53671bac29bc.jinja",
+          "sha256": "53671bac29bcb3e1f95f51b8c77d85a6011b66dc38bd23dce64eef04384a976b",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-0528",
+              "path": "tokenizer_config.json",
+              "commit": "4236a6af538feda4548eca9ab308586007567f52",
+              "date": "2025-05-29T11:37:44.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "97ee3167ef70",
+          "label": "DeepSeek V3 / R1 – revision 2025-06 via unsloth",
+          "file": "templates/deepseek--97ee3167ef70.jinja",
+          "sha256": "97ee3167ef705d0e9e5dc1610dd019322c60b51dd3823ad51eb5562092e320bc",
+          "sources": [
+            {
+              "repo": "unsloth/DeepSeek-R1-0528-GGUF",
+              "path": "UD-Q4_K_XL/DeepSeek-R1-0528-UD-Q4_K_XL-00001-of-00008.gguf",
+              "commit": "e7b4e7980f23ddf1e7f458880494ccc61c54082e",
+              "date": "2025-06-10T10:33:37.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "45690185067e",
+          "label": "DeepSeek V3 / R1 – revision 2025-08",
+          "file": "templates/deepseek--45690185067e.jinja",
+          "sha256": "45690185067ea25c073bff2d3e425a45ee2564d2bbf6cdf7d885e139d460b8e0",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-V3.1",
+              "path": "tokenizer_config.json",
+              "commit": "c7fe4623a4fd23debe09bb40e04e46f88f4b2ddc",
+              "date": "2025-08-21T06:17:38.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "eccaf95e65e9",
+          "label": "DeepSeek V3 / R1 – revision 2025-08 via unsloth",
+          "file": "templates/deepseek--eccaf95e65e9.jinja",
+          "sha256": "eccaf95e65e90df3890fc2a48dea6f287c725a7385a9a0cdb0749a8fba8ce0b2",
+          "sources": [
+            {
+              "repo": "unsloth/DeepSeek-V3.1-GGUF",
+              "path": "BF16/DeepSeek-V3.1-BF16-00001-of-00030.gguf",
+              "commit": "3494fb1b9d15f8ae5cd993854e37e2c78a591b89",
+              "date": "2025-08-23T03:01:58.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -694,7 +3647,6 @@
             "<｜Assistant｜>"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "c5ce92dfece191ff732e0a40245acac9a09ad23ab418875c1ba3bb2e8ce6e97d"
       }
     },
@@ -713,17 +3665,146 @@
       },
       "variants": [
         {
-          "id": "qwen-7b",
-          "label": "R1-Distill-Qwen 7B = R1-Distill-Qwen 32B = R1-Distill-Llama 8B = R1-Distill-Llama 70B",
-          "file": "templates/deepseek-r1-distill--qwen-7b.jinja",
-          "source": {
-            "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
-            "path": "tokenizer_config.json",
-            "commit": "916b56a44061fd5cd7d6a8fb632557ed4f724f60",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: deepseek-ai/DeepSeek-R1-Distill-Qwen-32B | identisch: deepseek-ai/DeepSeek-R1-Distill-Llama-8B | identisch: deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
-          },
-          "sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f"
+          "id": "b6835114b730",
+          "label": "DeepSeek R1 Distill – original release (2025-01)",
+          "file": "templates/deepseek-r1-distill--b6835114b730.jinja",
+          "sha256": "b6835114b7303ddd78919a82e4d9f7d8c26ed0d7dfc36beeb12d524f6144eab1",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+              "path": "tokenizer_config.json",
+              "commit": "3c896db5da4a990d5d9a6a501cc07ca22e9c3a96",
+              "date": "2025-01-20T09:12:31.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+              "path": "tokenizer_config.json",
+              "commit": "a7468adba1c2052d08880ddbe200de71bde7a527",
+              "date": "2025-01-20T09:19:04.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+              "path": "tokenizer_config.json",
+              "commit": "22b62e0c62bf91c28f2628f8f974338fe0d1d66b",
+              "date": "2025-01-20T09:38:27.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+              "path": "tokenizer_config.json",
+              "commit": "288e64a6ddb4467a0d802b2a3ea00e2888e5eb84",
+              "date": "2025-01-20T09:51:54.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+              "commit": "fb73759e0ff57e9492d4a85322fbb87c3433a829",
+              "date": "2025-01-20T13:12:16.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+              "path": "DeepSeek-R1-Distill-Qwen-7B-Q6_K.gguf",
+              "commit": "3181f1a98e396ef6812c9fe8e5e6c8f62029f0eb",
+              "date": "2025-01-20T14:23:08.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-Distill-Llama-8B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-8B-Q8_0.gguf",
+              "commit": "764cb3021e3d0fa6ddd97d8caa9647159507e86c",
+              "date": "2025-01-20T15:04:46.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+              "path": "DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf",
+              "commit": "1dac8a73489a607c3d14d2e5fc5e9a4edc2b6dbc",
+              "date": "2025-01-20T15:07:11.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-70B-Q8_0/DeepSeek-R1-Distill-Llama-70B-Q8_0-00001-of-00002.gguf",
+              "commit": "08c754f71eccdabf4b63fc4e59cabb9f051dad1b",
+              "date": "2025-01-20T15:57:38.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+              "path": "DeepSeek-R1-Distill-Qwen-32B-Q8_0.gguf",
+              "commit": "6059c4b90ae7a3cac9aa3c3954b9065c10906688",
+              "date": "2025-01-20T16:35:44.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+              "path": "DeepSeek-R1-Distill-Qwen-32B-Q8_0.gguf",
+              "commit": "6e4ca953706df0556f6ceaeb5afa0b476f8b959f",
+              "date": "2025-01-20T17:50:35.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/DeepSeek-R1-Distill-Llama-70B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-70B-Q8_0-00001-of-00002.gguf",
+              "commit": "1d1ef9c69c22a460b13e020f0ae3c65255022e8f",
+              "date": "2025-01-20T18:09:35.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "56a1447ad319",
+          "label": "DeepSeek R1 Distill – revision 2025-02",
+          "file": "templates/deepseek-r1-distill--56a1447ad319.jinja",
+          "sha256": "56a1447ad31926fdc21fb07e56e5642bd9c850c4f52d8c8af7bbe5f079a84f5f",
+          "sources": [
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+              "path": "tokenizer_config.json",
+              "commit": "0d6d11a6ea1187363aa7b78543f824fc02e06b14",
+              "date": "2025-02-09T06:34:20.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+              "path": "tokenizer_config.json",
+              "commit": "74fbf131a939963dd1e244389bb61ad0d0440a4d",
+              "date": "2025-02-09T06:34:24.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+              "path": "tokenizer_config.json",
+              "commit": "3865e12a1eb7cbd641ab3f9dfc28c588c6b0c1e9",
+              "date": "2025-02-09T06:34:35.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+              "path": "tokenizer_config.json",
+              "commit": "6602cadec947dbb53e64f3d8d6425320b2197247",
+              "date": "2025-02-09T06:34:39.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-8B-UD-IQ1_M.gguf",
+              "commit": "32a6e130bef72630fa07fb0dc637bb3ac09ca75d",
+              "date": "2025-05-10T12:58:17.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF",
+              "path": "DeepSeek-R1-Distill-Llama-70B-UD-IQ1_M.gguf",
+              "commit": "fd59c409c94b76a777dee0d1891e8f4464437684",
+              "date": "2025-05-10T19:32:12.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -739,7 +3820,6 @@
             "<｜Assistant｜>"
           ]
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "c5ad996bda6eed4df6e3b605a9869647624851ac248209d22fd5e2c0cc1121d3"
       }
     },
@@ -757,17 +3837,150 @@
       },
       "variants": [
         {
-          "id": "20b",
-          "label": "gpt-oss-20b = gpt-oss-120b",
-          "file": "templates/gpt-oss--20b.jinja",
-          "source": {
-            "repo": "openai/gpt-oss-20b",
-            "path": "chat_template.jinja",
-            "commit": "6cee5e81ee83917806bbde320786a8fb61efebee",
-            "fetchedAt": "2026-12-01T09:36:07.990Z",
-            "note": "identisch: openai/gpt-oss-120b"
-          },
-          "sha256": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146"
+          "id": "3aff18eca7ee",
+          "label": "GPT-OSS – original release (2025-08)",
+          "file": "templates/gpt-oss--3aff18eca7ee.jinja",
+          "sha256": "3aff18eca7ee88d43372b19f7e3784fb15d1acd014f31fa2e71614d9453576fa",
+          "sources": [
+            {
+              "repo": "openai/gpt-oss-120b",
+              "path": "chat_template.jinja",
+              "commit": "8c0580383cb1e6a9157669336ade6797a024cd9a",
+              "date": "2025-08-04T23:36:56.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "openai/gpt-oss-20b",
+              "path": "chat_template.jinja",
+              "commit": "f81fef1ddd90d214968e951a76834f1ded130a18",
+              "date": "2025-08-04T23:37:24.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "f8d925577761",
+          "label": "GPT-OSS – revision 2025-08-05",
+          "file": "templates/gpt-oss--f8d925577761.jinja",
+          "sha256": "f8d9255777615591a7cc1a7c932f5a69e181128902295e1b81221d20d983cac7",
+          "sources": [
+            {
+              "repo": "openai/gpt-oss-20b",
+              "path": "chat_template.jinja",
+              "commit": "ec854da5735f125fe36f080d8013482590f9ad7d",
+              "date": "2025-08-05T15:40:37.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "openai/gpt-oss-120b",
+              "path": "chat_template.jinja",
+              "commit": "f39accdb091b6c5710dbbf02674c27064e35019b",
+              "date": "2025-08-05T15:45:04.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "lmstudio-community/gpt-oss-20b-GGUF",
+              "path": "gpt-oss-20b-MXFP4.gguf",
+              "commit": "21f8a86825e36be34d24601e6d5ab45e2d366f4b",
+              "date": "2025-08-05T17:24:50.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "lmstudio-community/gpt-oss-120b-GGUF",
+              "path": "gpt-oss-120b-MXFP4-00001-of-00002.gguf",
+              "commit": "4c8dc5819a3fb06a77a6c6fc5a263249bcbb93ca",
+              "date": "2025-08-05T17:39:58.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "b474759b33c2",
+          "label": "GPT-OSS – revision 2025-08-07",
+          "file": "templates/gpt-oss--b474759b33c2.jinja",
+          "sha256": "b474759b33c21342e73abceae7fe3789f062e289f69749801f722a508f92180a",
+          "sources": [
+            {
+              "repo": "openai/gpt-oss-20b",
+              "path": "chat_template.jinja",
+              "commit": "10e9d713f8e4a9281c59c40be6c58537480635ea",
+              "date": "2025-08-07T17:43:45.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "openai/gpt-oss-120b",
+              "path": "chat_template.jinja",
+              "commit": "988e56b6fc3c723ad30aa7f18db742f54f921567",
+              "date": "2025-08-07T17:43:56.000Z",
+              "type": "vendor"
+            }
+          ]
+        },
+        {
+          "id": "acaa726974da",
+          "label": "GPT-OSS – revision 2025-08-08 via unsloth [acaa72]",
+          "file": "templates/gpt-oss--acaa726974da.jinja",
+          "sha256": "acaa726974dadda7844c6607c59554bca390645b94705cfdc2e78bb34895717c",
+          "sources": [
+            {
+              "repo": "unsloth/gpt-oss-120b-GGUF",
+              "path": "Q4_K_M/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf",
+              "commit": "d84414d56f1cef698f8c426adb7dec21bf003b8e",
+              "date": "2025-08-08T15:57:28.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "70da0d2348e4",
+          "label": "GPT-OSS – revision 2025-08-08 via unsloth [70da0d]",
+          "file": "templates/gpt-oss--70da0d2348e4.jinja",
+          "sha256": "70da0d2348e40aaf8dad05f04a316835fd10547bd7e3392ce337e4c79ba91c01",
+          "sources": [
+            {
+              "repo": "unsloth/gpt-oss-20b-GGUF",
+              "path": "gpt-oss-20b-Q3_K_M.gguf",
+              "commit": "c33050ef3ab019de6589af0fdcc3b7d99c73c4f2",
+              "date": "2025-08-08T17:16:48.000Z",
+              "type": "converter"
+            }
+          ]
+        },
+        {
+          "id": "a4c9919cbbd4",
+          "label": "GPT-OSS – revision 2025-08-08",
+          "file": "templates/gpt-oss--a4c9919cbbd4.jinja",
+          "sha256": "a4c9919cbbd4acdd51ccffe22da049264b1b73e59055fa58811a99efbd7c8146",
+          "sources": [
+            {
+              "repo": "openai/gpt-oss-120b",
+              "path": "chat_template.jinja",
+              "commit": "bc75b44b8a2a116a0e4c6659bcd1b7969885f423",
+              "date": "2025-08-08T22:46:29.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "openai/gpt-oss-20b",
+              "path": "chat_template.jinja",
+              "commit": "cbf31f62664d4b1360b3a78427f7b3c3ed8f0fa8",
+              "date": "2025-08-08T22:46:37.000Z",
+              "type": "vendor"
+            },
+            {
+              "repo": "ggml-org/gpt-oss-20b-GGUF",
+              "path": "gpt-oss-20b-MXFP4.gguf",
+              "commit": "b97cbb20d1995efd41dce8c4dd1ddf86e8db375b",
+              "date": "2026-07-16T15:08:00.000Z",
+              "type": "converter"
+            },
+            {
+              "repo": "ggml-org/gpt-oss-120b-GGUF",
+              "path": "gpt-oss-120b-MXFP4.gguf",
+              "commit": "3d7350377faa21d0dabec097ac8bf7b8801e2279",
+              "date": "2026-07-16T16:52:06.000Z",
+              "type": "converter"
+            }
+          ]
         }
       ],
       "ollama": {
@@ -778,7 +3991,6 @@
         "params": {
           "temperature": 1
         },
-        "fetchedAt": "2026-12-01T09:36:07.990Z",
         "sha256": "fa6710a93d78da62641e192361344be7a8c0a1c3737f139cf89f20ce1626b99c"
       }
     }
