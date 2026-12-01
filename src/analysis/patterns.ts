@@ -9,6 +9,7 @@ import {
 } from '../rules';
 import { check, type CheckResult } from './types';
 import type { TemplateEntry } from './keys';
+import { structureOf } from '../jinja/lexer';
 
 /** Treffer einer Regel im Template-Text (Zeichenindizes, [start, end)). */
 export interface Finding {
@@ -29,9 +30,23 @@ export interface Finding {
   converter?: string;
 }
 
-/** Ersetzt Jinja-Kommentare `{# … #}` durch Leerzeichen (Zeilenumbrüche bleiben, Indizes bleiben gleich). */
-export function maskComments(text: string): string {
-  return text.replace(/\{#[\s\S]*?#\}/g, (m) => m.replace(/[^\n]/g, ' '));
+/**
+ * Ersetzt echte Jinja-Kommentare (vom Lexer erkannt, ADR 0015) durch Leerzeichen; Zeilenumbrüche und
+ * Indizes bleiben gleich. `{#` in String-Literalen oder Text beginnt keinen Kommentar.
+ */
+export function maskComments(
+  text: string,
+  comments: readonly [number, number][] = structureOf(text).comments,
+): string {
+  if (comments.length === 0) return text;
+  const parts: string[] = [];
+  let at = 0;
+  for (const [s, e] of comments) {
+    parts.push(text.slice(at, s), text.slice(s, e).replace(/[^\n]/g, ' '));
+    at = e;
+  }
+  parts.push(text.slice(at));
+  return parts.join('');
 }
 
 const keywordRules = RULES.filter((r) => KEYWORD_GROUPS.has(r.group));
@@ -96,7 +111,18 @@ function scanUnsafe(text: string): Finding[] {
       return [];
     }
   };
-  const masked = maskComments(text);
+  const { comments, unknownAt } = structureOf(text);
+  const masked = maskComments(text, comments);
+  if (unknownAt !== null) {
+    // Ein nicht zerlegbares Template ist selbst ein Warnsignal (Spec A3): Regeln laufen trotzdem über alles.
+    findings.push({
+      ruleId: DERIVED_RULES.unparsed.id,
+      level: DERIVED_RULES.unparsed.level,
+      start: unknownAt,
+      end: Math.min(text.length, unknownAt + 80),
+      text: text.slice(unknownAt, unknownAt + 80),
+    });
+  }
   for (const rule of RULES) {
     for (const m of safe(rule, rule.ignoreComments ? masked : text)) {
       findings.push({

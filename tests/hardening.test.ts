@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { analyzeFile } from '../src/analysis/analyze';
+import { structureOf } from '../src/jinja/lexer';
 import { buildModelfile } from '../src/analysis/export';
 import { MAX_FINDINGS_PER_RULE, scanTemplate } from '../src/analysis/patterns';
 import {
@@ -14,6 +15,21 @@ describe('Härtung gegen präparierte Templates', () => {
   it('30-MB-Base64-Block bringt die Musterprüfung nicht zum Absturz', () => {
     const f = scanTemplate('a'.repeat(30_000_000));
     expect(f.length).toBeGreaterThan(0);
+  });
+
+  it('30-MB-Template wird in unter 2 s zerlegt und geprüft', () => {
+    const big = "{{ 'x' }}a{# c #}{% if y %}{ b } ".repeat(1_200_000);
+    expect(big.length).toBeGreaterThan(30_000_000);
+    const t0 = performance.now();
+    const toks = structureOf(big);
+    expect(performance.now() - t0).toBeLessThan(2000);
+    expect(toks.unknownAt).toBeNull();
+    const t1 = performance.now();
+    scanTemplate(big);
+    expect(performance.now() - t1).toBeLessThan(20_000);
+    const t2 = performance.now();
+    expect(structureOf('{{ '.repeat(10_000_000)).unknownAt).toBe(0);
+    expect(performance.now() - t2).toBeLessThan(2000);
   });
 
   it('Treffer je Regel sind begrenzt', () => {

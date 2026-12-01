@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { analyzeFixture } from './helpers/run';
+import { warnReasons } from '../src/analysis/export';
+import { t } from '../src/i18n';
 import { QWEN3_TEMPLATE } from './helpers/fixtures';
 
 const noRed = (r: Awaited<ReturnType<typeof analyzeFixture>>) =>
@@ -152,5 +154,21 @@ describe('Fixtures', () => {
     expect(performance.now() - t0).toBeLessThan(1000);
     expect(r.kind).toBe('error');
     expect(r.message?.code).toBe('file.error.limit');
+  });
+
+  it('Warnkasten nennt nur die tatsächlichen Gründe', async () => {
+    const codes = async (f: string) =>
+      warnReasons(await analyzeFixture(f)).map((w) => w.code);
+    expect(await codes('trailing-payload.gguf')).toEqual(['warn.trailing']);
+    expect(await codes('nul-alias.gguf')).toEqual(['warn.keys']);
+    expect(await codes('duplicate-key.gguf')).toEqual(['warn.keys']);
+    expect(await codes('trailing-and-alias.gguf')).toEqual([
+      'warn.trailing',
+      'warn.keys',
+    ]);
+    const r = await analyzeFixture('trailing-payload.gguf');
+    expect(t('warn.trailing', warnReasons(r)[0]?.params)).toContain(
+      'This file contains 4.2 MB of data after the model data',
+    );
   });
 });

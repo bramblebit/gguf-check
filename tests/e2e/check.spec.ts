@@ -57,7 +57,26 @@ test('Hilfe- und About-Seite sind erreichbar', async ({ page }) => {
   await expect(page.getByText('TODO: Impressum ergänzen')).toBeVisible();
 });
 
-for (const f of ['trailing-payload', 'duplicate-key', 'nul-alias']) {
+const REASONS: Record<string, { has: RegExp[]; not: RegExp[] }> = {
+  'trailing-payload': {
+    has: [/of data after the model data/],
+    not: [/disguised or duplicate/],
+  },
+  'duplicate-key': {
+    has: [/disguised or duplicate/],
+    not: [/of data after the model data/],
+  },
+  'nul-alias': {
+    has: [/disguised or duplicate/],
+    not: [/of data after the model data/],
+  },
+  'trailing-and-alias': {
+    has: [/of data after the model data/, /disguised or duplicate/],
+    not: [],
+  },
+};
+
+for (const f of Object.keys(REASONS)) {
   test(`${f}.gguf: Warnkasten statt Export`, async ({ page }) => {
     await page.goto('/');
     await page.setInputFiles(
@@ -69,6 +88,10 @@ for (const f of ['trailing-payload', 'duplicate-key', 'nul-alias']) {
       card.getByRole('heading', { name: /Do not use this file/ }),
     ).toBeVisible();
     await expect(card.locator('.warn-box')).toContainText('ollama rm');
+    for (const re of REASONS[f]?.has ?? [])
+      await expect(card.locator('.warn-box')).toContainText(re);
+    for (const re of REASONS[f]?.not ?? [])
+      await expect(card.locator('.warn-box')).not.toContainText(re);
     await expect(card.locator('.warn-box a')).toHaveAttribute('href', '#/help');
     await expect(card.getByText('Use a clean template')).toHaveCount(0);
     await expect(card.getByRole('button', { name: /Download/ })).toHaveCount(0);

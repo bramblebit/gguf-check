@@ -32,3 +32,6 @@
 - **Prüfbericht**: `reports/konvertierer-treffer.md`, vom Update-Skript erzeugt; alle Treffer aus Konvertierer-Fassungen mit Zeile und Kontext.
 - **Veraltete Freigabe**: Eintrag der Freigabeliste, zu dem es keinen Treffer mehr gibt.
 - **Treffer-ID**: 8 Zeichen eines SHA-256 aus Familie, Regel und Zeilen-SHA; steht im Prüfbericht und in der Update-Ausgabe, wird von `npm run approve-hit` verwendet.
+- **Jinja-Lexer**: `src/jinja/lexer.ts`; zerlegt ein Template in Tokens, ohne etwas auszuwerten (ADR 0015).
+- **Token**: Abschnitt des Templates mit Art (`text`, `comment`, `string`, …) und Start/Ende (Offset, Zeile, Spalte).
+- **`unknown`-Token**: Rest ab der Stelle, an der sich das Template nicht mehr zerlegen lässt; führt zu gelb „Template could not be fully parsed“.

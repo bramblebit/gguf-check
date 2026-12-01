@@ -127,3 +127,21 @@ export function exportPlan(r: {
     ? 'export-suspicious'
     : 'export';
 }
+
+/** Gründe für den roten Warnkasten: nur die tatsächlich vorliegenden (i18n-Schlüssel + Parameter). */
+export function warnReasons(r: {
+  checks: {
+    trailing?: { level: string; params: Record<string, string | number> };
+    keys?: { level: string };
+  };
+}): { code: string; params: Record<string, string> }[] {
+  const out: { code: string; params: Record<string, string> }[] = [];
+  if (r.checks.trailing?.level === 'suspicious')
+    out.push({
+      code: 'warn.trailing',
+      params: { size: String(r.checks.trailing.params.size ?? '') },
+    });
+  if (r.checks.keys?.level === 'suspicious')
+    out.push({ code: 'warn.keys', params: {} });
+  return out;
+}

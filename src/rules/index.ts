@@ -27,7 +27,7 @@ export interface Rule {
   pattern: RegExp;
   /** Alternativ zum Muster: eigener linearer Suchlauf (für Muster, die als RegExp auf riesigen Eingaben abstürzen würden). */
   find?: (text: string) => { start: number; end: number }[];
-  /** Kommentare (`{# … #}`) vor der Suche ausblenden. */
+  /** Echte Jinja-Kommentare (`{# … #}`, vom Lexer erkannt) vor der Suche ausblenden. */
   ignoreComments?: boolean;
 }
 
@@ -288,6 +288,13 @@ export const DERIVED_RULES = {
       'A pattern rule could not be applied to this template (it is probably extremely large or crafted). Read the template yourself.',
     example: '',
   },
+  unparsed: {
+    id: 'template-unparsed',
+    level: 'review' as RuleLevel,
+    explanation:
+      'Template could not be fully parsed (unclosed tag, comment or string). A broken template can be built to slip past checks. Read it yourself from the marked place on.',
+    example: "{{ 'abc",
+  },
   length: {
     id: 'length',
     level: 'review' as RuleLevel,
@@ -304,6 +311,7 @@ export function ruleById(
   | undefined {
   if (id === DERIVED_RULES.hiddenKeyword.id) return DERIVED_RULES.hiddenKeyword;
   if (id === DERIVED_RULES.length.id) return DERIVED_RULES.length;
+  if (id === DERIVED_RULES.unparsed.id) return DERIVED_RULES.unparsed;
   if (id === DERIVED_RULES.scanFailed.id) return DERIVED_RULES.scanFailed;
   return RULES.find((r) => r.id === id);
 }

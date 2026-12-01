@@ -1,6 +1,6 @@
 import type { FileResult } from '../analysis/analyze';
 import type { CheckResult, Level } from '../analysis/types';
-import { exportPlan } from '../analysis/export';
+import { exportPlan, warnReasons } from '../analysis/export';
 import { humanBytes } from '../analysis/trailing';
 import { t } from '../i18n';
 import { download, h } from './dom';
@@ -132,7 +132,7 @@ function diffSection(r: FileResult): HTMLElement | null {
 }
 
 /** Roter Warnkasten statt Export, wenn die Datei selbst rot ist (kein Download-Knopf). */
-function warnBox(): HTMLElement {
+function warnBox(r: FileResult): HTMLElement {
   return h(
     'div',
     { class: 'section warn-box', role: 'alert' },
@@ -143,6 +143,7 @@ function warnBox(): HTMLElement {
       ' ',
       t('warn.heading'),
     ),
+    ...warnReasons(r).map((w) => h('p', {}, t(w.code, w.params))),
     h('p', {}, t('warn.body')),
     h('p', {}, t('warn.remove')),
     h('p', {}, h('a', { href: '#/help' }, t('warn.helpLink'))),
@@ -151,7 +152,7 @@ function warnBox(): HTMLElement {
 
 function exportSection(r: FileResult): HTMLElement | null {
   const plan = exportPlan(r);
-  if (plan === 'warn') return warnBox();
+  if (plan === 'warn') return warnBox(r);
   const ex = r.exports;
   if (!ex || plan === 'none') return null;
   const box = h(

@@ -10,3 +10,5 @@ Entscheidung:
 - Freigaben nur mit Begründung: `npm run approve-hit -- <id> --note "…"`; ohne Notiz Abbruch, rote Treffer nie freigebbar. Die ID ist ein 8-stelliger Hash aus Familie, Regel und Zeilen-SHA.
 
 Bekannte Grenze: Die Kommentar-Maskierung ist textbasiert. Ein Kommentar-Start in einem String-Literal (`'{#'` … `'#}'`) kann eine URL dazwischen für `net-url` (und `net-domain`) verdecken. Rote Regeln sind davon nicht betroffen, da sie Kommentare nicht maskieren.
+
+Hinweis: Die bekannte Grenze der textbasierten Maskierung ist mit ADR 0015 (Lexer) behoben.

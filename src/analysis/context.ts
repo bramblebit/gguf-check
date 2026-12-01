@@ -149,7 +149,12 @@ export function applyOfficialContext(
   }
   const origin = makeOrigin(ref.family, ref.variant);
   const findings = scan.findings.map((f): Finding => {
-    if (f.level !== 'review' || f.ruleId === 'scan-failed' || !unchanged(f))
+    if (
+      f.level !== 'review' ||
+      f.ruleId === 'scan-failed' ||
+      f.ruleId === 'template-unparsed' ||
+      !unchanged(f)
+    )
       return f;
     const [a, b] = range(f);
     const span = lines.slice(a, b + 1).join('\n');
