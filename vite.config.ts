@@ -28,6 +28,15 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     assetsInlineLimit: 0,
   },
-  worker: { format: 'es' },
+  worker: {
+    format: 'es',
+    rollupOptions: {
+      output: {
+        // Referenzsammlung als eigener, lazy geladener Chunk (ADR 0009).
+        manualChunks: (id: string) =>
+          id.includes('/src/reference/') ? 'reference' : undefined,
+      },
+    },
+  },
   test: { include: ['tests/**/*.test.ts'], testTimeout: 30000 },
 });

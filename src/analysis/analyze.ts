@@ -3,6 +3,7 @@ import { decodeUtf8, parseHeader, sniffMagic } from '../gguf/parser';
 import { checkKeys, type TemplateEntry } from './keys';
 import { scanEntry, summarizePatterns, type TemplateScan } from './patterns';
 import { checkTrailing } from './trailing';
+import { applyOfficialContext } from './context';
 import {
   compareTemplate,
   detectFamilies,
@@ -90,11 +91,17 @@ function base(name: string, size: number, kind: FileKind): FileResult {
 /** Obergrenze für Template-Dateien (reiner Text); größere Dateien sind keine Templates. */
 export const MAX_TEMPLATE_FILE_BYTES = 1 << 20;
 
+export interface AnalyzeOptions {
+  /** Prüfung B (Daten hinter dem letzten Tensor) auslassen, z. B. bei Dateiköpfen aus Range-Requests. */
+  skipTrailing?: boolean;
+}
+
 export async function analyzeFile(
   name: string,
   blob: BlobLike,
   reference: Reference,
   progress: Progress = () => {},
+  options: AnalyzeOptions = {},
 ): Promise<FileResult> {
   progress('sniff');
   const magic = await sniffMagic(blob);
@@ -154,8 +161,10 @@ export async function analyzeFile(
   };
 
   progress('trailing');
-  const trailing = await checkTrailing(blob, header);
-  res.checks.trailing = trailing.result;
+  if (!options.skipTrailing) {
+    const trailing = await checkTrailing(blob, header);
+    res.checks.trailing = trailing.result;
+  }
 
   progress('templates');
   const { result: keyResult, templates } = checkKeys(header.metadata);
@@ -168,7 +177,13 @@ export async function analyzeFile(
         ...families.flatMap((f) => f.variants.map((v) => v.template.length)),
       )
     : undefined;
-  const scans = templates.map((t) => scanEntry(t, maxLen));
+  const comparisons = families.length
+    ? templates.map((t) => compareTemplate(t.text, families))
+    : [];
+  // Musterfunde im Kontext des Originals bewerten (Spec C); ohne bekannte Familie unverändert.
+  const scans = templates.map((t, i) =>
+    applyOfficialContext(scanEntry(t, maxLen), comparisons[i]),
+  );
   res.templates = scans.map((s, i) => ({
     ...s,
     clean: (templates[i] as TemplateEntry).clean,
@@ -177,6 +192,7 @@ export async function analyzeFile(
   res.checks.reference = compareAll(
     res,
     templates,
+    comparisons,
     families,
     id.architecture,
     name,
@@ -187,6 +203,7 @@ export async function analyzeFile(
 function compareAll(
   res: FileResult,
   templates: TemplateEntry[],
+  comparisons: Comparison[],
   families: RefFamily[],
   arch: string,
   fileName: string,
@@ -199,7 +216,7 @@ function compareAll(
     });
   // Der „reguläre“ Template-Schlüssel steht im Vordergrund; benannte Varianten werden ebenfalls verglichen.
   const results: { entry: TemplateEntry; cmp: Comparison }[] = templates.map(
-    (entry) => ({ entry, cmp: compareTemplate(entry.text, families) }),
+    (entry, i) => ({ entry, cmp: comparisons[i] as Comparison }),
   );
   const main =
     results.find(
@@ -214,10 +231,21 @@ function compareAll(
         code: 'check.reference.matchDetail',
         params: {
           template: entry.label,
-          family: cmp.match.family.name,
           variant: cmp.match.variant.label,
         },
       });
+      for (const src of cmp.match.variant.sources) {
+        details.push({
+          code: 'check.reference.sourceDetail',
+          params: {
+            repo: src.repo,
+            path: src.path,
+            commit: src.commit.slice(0, 10),
+            date: src.date.slice(0, 10),
+            type: src.type,
+          },
+        });
+      }
     } else if (cmp.closest) {
       level = 'review';
       const added = cmp.closest.diff.filter((d) => d.kind === 'added').length;
@@ -228,7 +256,6 @@ function compareAll(
         code: 'check.reference.diffDetail',
         params: {
           template: entry.label,
-          family: cmp.closest.family.name,
           variant: cmp.closest.variant.label,
           added,
           removed,
@@ -236,7 +263,7 @@ function compareAll(
       });
       res.diffs.push({
         label: entry.label,
-        against: `${cmp.closest.family.name} / ${cmp.closest.variant.label}`,
+        against: cmp.closest.variant.label,
         ops: cmp.closest.diff,
       });
     }
@@ -252,7 +279,7 @@ function compareAll(
     res.exports = {
       ...files,
       family: { id: exportSource.family.id, name: exportSource.family.name },
-      exportLabel: `${exportSource.family.name} / ${exportSource.variant.label}`,
+      exportLabel: exportSource.variant.label,
     };
   }
   if (level === 'none') {
@@ -260,7 +287,7 @@ function compareAll(
     return check(
       'none',
       'check.reference.match',
-      { family: m?.family.name ?? '', variant: m?.variant.label ?? '' },
+      { variant: m?.variant.label ?? '' },
       details,
     );
   }

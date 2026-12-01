@@ -14,7 +14,8 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "fixtures": "tsx scripts/make-fixtures.ts",
-    "update-templates": "node scripts/update-templates.mjs"
+    "update-templates": "tsx scripts/update-templates.ts",
+    "test:real": "vitest run --config vitest.real.config.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

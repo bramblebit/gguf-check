@@ -1,15 +1,20 @@
 import type { MetaEntry } from '../gguf/parser';
 
+/** Eine Fundstelle eines Templates: `vendor` = Hersteller-Repo, `converter` = offizielle GGUF-Quelle. */
+export interface RefSource {
+  repo: string;
+  path: string;
+  commit: string;
+  /** Commit-Datum (ISO 8601). */
+  date: string;
+  type: 'vendor' | 'converter';
+}
+
+/** Eine Fassung eines Templates (dedupliziert über den SHA-256 des Texts), mit allen Fundstellen. */
 export interface RefVariant {
   id: string;
   label: string;
-  source: {
-    repo: string;
-    path: string;
-    commit: string;
-    fetchedAt: string;
-    note?: string;
-  };
+  sources: RefSource[];
   sha256: string;
   template: string;
 }
@@ -162,10 +167,10 @@ export function lineDiff(a: string, b: string): DiffOp[] {
   return ops;
 }
 
-function similarity(ops: DiffOp[]): number {
-  const same = ops.filter((o) => o.kind === 'same').length;
-  const total = ops.length || 1;
-  return same / total;
+function changedLines(ops: readonly DiffOp[]): number {
+  let n = 0;
+  for (const o of ops) if (o.kind !== 'same') n++;
+  return n;
 }
 
 export interface Comparison {
@@ -176,25 +181,70 @@ export interface Comparison {
     family: RefFamily;
     variant: RefVariant;
     diff: DiffOp[];
-    similarity: number;
+    /** Anzahl hinzugefügter plus entfernter Zeilen. */
+    changed: number;
   };
 }
 
+/** Zeilen-Multimenge als Schnellfilter: untere Schranke für die Zahl geänderter Zeilen. */
+function lineCounts(lines: readonly string[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const l of lines) m.set(l, (m.get(l) ?? 0) + 1);
+  return m;
+}
+
+function quickDistance(
+  a: Map<string, number>,
+  aTotal: number,
+  b: Map<string, number>,
+  bTotal: number,
+): number {
+  let common = 0;
+  for (const [k, n] of a) common += Math.min(n, b.get(k) ?? 0);
+  return aTotal - common + (bTotal - common);
+}
+
+/** Anzahl Kandidaten, für die nach dem Schnellfilter der genaue Diff berechnet wird. */
+const EXACT_CANDIDATES = 6;
+
+/**
+ * Vergleicht gegen ALLE Varianten der Familien (alle Größen, Fassungen, Quellen).
+ * Exakte Übereinstimmung (nach Normalisierung) gewinnt; sonst die Variante mit den
+ * wenigsten geänderten Zeilen.
+ */
 export function compareTemplate(
   text: string,
   families: readonly RefFamily[],
 ): Comparison {
   const norm = normalizeTemplate(text);
-  let best: Comparison['closest'];
+  const lines = norm.split('\n');
+  const counts = lineCounts(lines);
+  const cands: {
+    family: RefFamily;
+    variant: RefVariant;
+    ref: string;
+    quick: number;
+  }[] = [];
   for (const family of families) {
     for (const variant of family.variants) {
       const ref = normalizeTemplate(variant.template);
       if (ref === norm) return { match: { family, variant } };
-      const diff = lineDiff(ref, norm);
-      const s = similarity(diff);
-      if (!best || s > best.similarity)
-        best = { family, variant, diff, similarity: s };
+      const rl = ref.split('\n');
+      cands.push({
+        family,
+        variant,
+        ref,
+        quick: quickDistance(counts, lines.length, lineCounts(rl), rl.length),
+      });
     }
+  }
+  cands.sort((a, b) => a.quick - b.quick);
+  let best: Comparison['closest'];
+  for (const c of cands.slice(0, EXACT_CANDIDATES)) {
+    const diff = lineDiff(c.ref, norm);
+    const changed = changedLines(diff);
+    if (!best || changed < best.changed)
+      best = { family: c.family, variant: c.variant, diff, changed };
   }
   return { closest: best };
 }

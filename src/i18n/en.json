@@ -64,12 +64,12 @@
   "check.patterns.review": "{count} pattern match(es) worth reading in the template.",
   "check.patterns.hit.suspicious": "{template}: rule “{rule}” ×{count} – {explanation}",
   "check.patterns.hit.review": "{template}: rule “{rule}” ×{count} – {explanation}",
-  "check.reference.match": "Matches official template: {family} / {variant}",
+  "check.reference.match": "Matches official template: {variant}",
   "check.reference.differs": "Differs from the official {family} template. Differences are often harmless (for example added tool support), but read exactly the added lines.",
   "check.reference.unknownFamily": "Unknown model family (architecture “{architecture}”) – no reference comparison.",
   "check.reference.noTemplate": "No chat template in file – nothing to compare.",
-  "check.reference.matchDetail": "{template} matches {family} / {variant}.",
-  "check.reference.diffDetail": "{template}: closest is {family} / {variant}, {added} line(s) added, {removed} removed.",
+  "check.reference.matchDetail": "{template} matches {variant}.",
+  "check.reference.diffDetail": "{template}: closest is {variant}, {added} line(s) added, {removed} removed.",
   "file.notGguf": "Not a GGUF file. Nothing was checked.",
   "file.bigEndian": "Big-endian GGUF files are not supported. Nothing was checked.",
   "file.unsupportedVersion": "GGUF version {version} is not supported (versions 2 and 3 are). Nothing was checked.",
@@ -146,5 +146,9 @@
   "check.keys.nonString": "The key “{key}” looks like a chat template key but its value is not a string.",
   "check.keys.invalidValue": "The template under “{key}” is not valid UTF-8; invalid bytes are shown as �.",
   "drop.folderNote": "You can also drop whole folders.",
-  "check.keys.review": "{count} note(s) on template keys."
+  "check.keys.review": "{count} note(s) on template keys.",
+  "check.patterns.noneKnown": "No known suspicious patterns – {count} match(es) also present in the official template.",
+  "check.patterns.hit.known": "{template}: rule “{rule}” ×{count} – also present in the official template. {explanation}",
+  "check.reference.sourceDetail": "Source: {repo} / {path} ({type}), commit {commit}, {date}",
+  "template.known": "Also present in the official template."
 }

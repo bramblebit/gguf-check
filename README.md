@@ -45,7 +45,15 @@ npm run update-templates              # fetch templates from the sources in scri
 npm run update-templates -- --dry-run # only show what would change
 ```
 
-The script downloads `tokenizer_config.json` / `chat_template.jinja` from the official Hugging Face repositories (with a documented fallback for gated repos) and the Ollama templates from `registry.ollama.ai`. Source repo, file path, commit hash, fetch date and SHA-256 are stored in `src/reference/index.json`. To add a family, add an entry to `scripts/sources.json` – no code change needed.
+For every vendor repo the script walks the **commit history** of `tokenizer_config.json` / `chat_template.jinja` and keeps every distinct template version (old releases and later revisions, all model sizes). It also reads the **head** of GGUF files from official GGUF sources (`ggml-org`, the vendor's own `*-GGUF`, `lmstudio-community`, `unsloth`) with HTTP range requests – never the whole file. Entries are de-duplicated by SHA-256 and carry all their sources (repo, path, commit, date, `vendor`/`converter`) plus a generated label such as "Qwen 3 – original release (2025-04)". Ollama templates come from `registry.ollama.ai`. The script aborts if a reference template triggers a red rule. Sources are listed in `scripts/sources.json` – no code change needed to add a family. The collection is shipped as a separate chunk that the worker loads on first use (ADR 0009).
+
+Tests that need the internet (real files from official sources, header only):
+
+```bash
+npm run test:real
+```
+
+Findings that also appear unchanged in the official template are shown as grey information instead of "Review"; red findings are never downgraded (ADR 0010).
 
 ## Adding rules or languages
 

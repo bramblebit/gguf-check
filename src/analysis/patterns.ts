@@ -17,6 +17,11 @@ export interface Finding {
   start: number;
   end: number;
   text: string;
+  /**
+   * Gelber Treffer, der unverändert auch im offiziellen Template steht (nur Info, grau).
+   * Wird von `applyOfficialContext` gesetzt; rote Treffer bekommen das nie.
+   */
+  known?: boolean;
 }
 
 /** Ersetzt Jinja-Kommentare `{# … #}` durch Leerzeichen (Zeilenumbrüche bleiben, Indizes bleiben gleich). */
@@ -167,23 +172,33 @@ export interface TemplateScan {
   level: 'none' | 'review' | 'suspicious';
 }
 
+/** Stufe aus den Treffern; als „bekannt“ markierte (herabgestufte) Treffer zählen nicht. */
+export function levelOf(
+  findings: readonly Finding[],
+  tooLong?: TemplateScan['tooLong'],
+): TemplateScan['level'] {
+  let level: TemplateScan['level'] = 'none';
+  for (const f of findings) {
+    if (f.known && f.level === 'review') continue;
+    if (f.level === 'suspicious') level = 'suspicious';
+    else if (level === 'none') level = 'review';
+  }
+  if (tooLong && level === 'none') level = 'review';
+  return level;
+}
+
 export function scanEntry(
   entry: Pick<TemplateEntry, 'label' | 'text'>,
   referenceMaxLength?: number,
 ): TemplateScan {
   const findings = scanTemplate(entry.text);
-  let level: TemplateScan['level'] = 'none';
-  for (const f of findings) {
-    if (f.level === 'suspicious') level = 'suspicious';
-    else if (level === 'none') level = 'review';
-  }
   let tooLong: TemplateScan['tooLong'];
   if (referenceMaxLength && entry.text.length > referenceMaxLength * 1.5) {
     tooLong = {
       ratio: Math.round((entry.text.length / referenceMaxLength) * 10) / 10,
     };
-    if (level === 'none') level = 'review';
   }
+  const level = levelOf(findings, tooLong);
   return { label: entry.label, text: entry.text, findings, tooLong, level };
 }
 
@@ -198,18 +213,26 @@ export function summarizePatterns(
     : scans.some((s) => s.level === 'review')
       ? 'review'
       : 'none';
-  if (level === 'none')
-    return check('none', 'check.patterns.none', { count: scans.length });
+  const known = scans.reduce(
+    (n, s) => n + s.findings.filter((f) => f.known).length,
+    0,
+  );
   const details: CheckResult['details'] = [];
   for (const s of scans) {
-    const byRule = new Map<string, number>();
-    for (const f of s.findings)
-      byRule.set(f.ruleId, (byRule.get(f.ruleId) ?? 0) + 1);
-    for (const [id, count] of byRule) {
+    const byRule = new Map<string, { count: number; known: boolean }>();
+    for (const f of s.findings) {
+      const key = `${f.known ? 'k' : 'n'}:${f.ruleId}`;
+      const e = byRule.get(key) ?? { count: 0, known: !!f.known };
+      e.count++;
+      byRule.set(key, e);
+    }
+    for (const [key, { count, known: isKnown }] of byRule) {
+      const id = key.slice(2);
       const rule = ruleById(id);
       details.push({
-        code:
-          rule?.level === 'suspicious'
+        code: isKnown
+          ? 'check.patterns.hit.known'
+          : rule?.level === 'suspicious'
             ? 'check.patterns.hit.suspicious'
             : 'check.patterns.hit.review',
         params: {
@@ -231,8 +254,14 @@ export function summarizePatterns(
         },
       });
   }
+  if (level === 'none') {
+    if (known === 0)
+      return check('none', 'check.patterns.none', { count: scans.length });
+    return check('none', 'check.patterns.noneKnown', { count: known }, details);
+  }
   const total = scans.reduce(
-    (n, s) => n + s.findings.length + (s.tooLong ? 1 : 0),
+    (n, s) =>
+      n + s.findings.filter((f) => !f.known).length + (s.tooLong ? 1 : 0),
     0,
   );
   return check(

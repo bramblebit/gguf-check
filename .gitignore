@@ -6,3 +6,4 @@ tests/fixtures/*.txt
 test-results
 playwright-report
 .factory
+.cache

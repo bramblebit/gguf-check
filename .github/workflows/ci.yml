@@ -22,6 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Tests mit Netzwerk (nur Dateiköpfe per Range-Request)
+        run: npm run test:real
       - name: End-to-end tests
         run: |
           npx playwright install --with-deps chromium

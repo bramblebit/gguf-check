@@ -9,7 +9,7 @@ export const MAX_LINES = 5000;
 interface Span {
   start: number;
   end: number;
-  level: 'suspicious' | 'review';
+  level: 'suspicious' | 'review' | 'known';
   tips: string[];
 }
 
@@ -21,14 +21,17 @@ export function mergeFindings(findings: readonly Finding[]): Span[] {
   const spans: Span[] = [];
   for (const f of sorted) {
     const rule = ruleById(f.ruleId);
-    const tip = `${f.ruleId}: ${rule?.explanation ?? ''}`;
+    const tip = `${f.known ? `${t('template.known')} ` : ''}${f.ruleId}: ${rule?.explanation ?? ''}`;
+    const level = f.known ? 'known' : f.level;
     const last = spans[spans.length - 1];
     if (last && f.start < last.end) {
       last.end = Math.max(last.end, f.end);
-      if (f.level === 'suspicious') last.level = 'suspicious';
+      if (level === 'suspicious') last.level = 'suspicious';
+      else if (level === 'review' && last.level === 'known')
+        last.level = 'review';
       if (!last.tips.includes(tip)) last.tips.push(tip);
     } else {
-      spans.push({ start: f.start, end: f.end, level: f.level, tips: [tip] });
+      spans.push({ start: f.start, end: f.end, level, tips: [tip] });
     }
   }
   return spans;

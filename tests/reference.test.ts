@@ -1,7 +1,14 @@
 import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { reference } from './helpers/run';
+import { analyzeFile } from '../src/analysis/analyze';
 import { scanTemplate } from '../src/analysis/patterns';
+import {
+  baseMeta,
+  buildGguf,
+  oneTensorPerType,
+  str,
+} from './helpers/gguf-builder';
+import { blobOf, reference } from './helpers/run';
 
 const REQUIRED = [
   'qwen2.5',
@@ -24,20 +31,33 @@ describe('Referenzsammlung', () => {
     for (const id of REQUIRED) expect(ids, id).toContain(id);
   });
 
+  it('Etiketten sind je Familie eindeutig', () => {
+    for (const f of reference.families) {
+      const labels = f.variants.map((v) => v.label);
+      expect(new Set(labels).size, f.id).toBe(labels.length);
+    }
+  });
+
   for (const family of reference.families) {
     describe(family.name, () => {
-      it('hat Varianten mit Quelle, Commit-Hash und passender SHA-256', () => {
+      it('hat Varianten mit Quellen, Commit-Hash und passender SHA-256', () => {
         expect(family.variants.length).toBeGreaterThan(0);
+        const seen = new Set<string>();
         for (const v of family.variants) {
-          expect(v.source.repo).toMatch(/\//);
-          expect(v.source.commit).toMatch(/^[0-9a-f]{40}$/);
+          expect(v.sources.length).toBeGreaterThan(0);
+          for (const s of v.sources) {
+            expect(s.repo).toMatch(/\//);
+            expect(s.commit).toMatch(/^[0-9a-f]{40}$/);
+            expect(['vendor', 'converter']).toContain(s.type);
+          }
           expect(v.template.length).toBeGreaterThan(10);
-          expect(
-            crypto
-              .createHash('sha256')
-              .update(v.template, 'utf8')
-              .digest('hex'),
-          ).toBe(v.sha256);
+          const sha = crypto
+            .createHash('sha256')
+            .update(v.template, 'utf8')
+            .digest('hex');
+          expect(sha).toBe(v.sha256);
+          expect(seen.has(sha), `doppelte Fassung ${v.label}`).toBe(false);
+          seen.add(sha);
         }
       });
       it('hat ein Ollama-Template', () => {
@@ -49,6 +69,25 @@ describe('Referenzsammlung', () => {
             (f) => f.level === 'suspicious',
           );
           expect(red.map((f) => `${v.id}:${f.ruleId}:${f.text}`)).toEqual([]);
+        }
+      });
+      it('jede Fassung, durch die ganze Prüfung geschickt, ist in allen Template-Prüfungen grau', async () => {
+        for (const v of family.variants) {
+          const bytes = buildGguf({
+            kv: baseMeta(
+              family.match.architectures[0] ?? 'llama',
+              family.name,
+              [str('tokenizer.chat_template', v.template)],
+            ),
+            tensors: oneTensorPerType(),
+          });
+          const r = await analyzeFile('ref.gguf', blobOf(bytes), reference);
+          const tag = `${family.id}/${v.label}`;
+          expect(r.checks.keys?.level, tag).toBe('none');
+          expect(r.checks.patterns?.level, tag).toBe('none');
+          expect(r.checks.reference?.level, tag).toBe('none');
+          expect(r.checks.reference?.code, tag).toBe('check.reference.match');
+          expect(r.templates[0]?.level, tag).toBe('none');
         }
       });
     });

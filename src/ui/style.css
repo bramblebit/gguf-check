@@ -331,6 +331,10 @@ mark.hit-review {
   background: var(--yellow-bg);
   border-bottom: 2px dashed var(--yellow);
 }
+mark.hit-known {
+  background: var(--grey-bg);
+  border-bottom: 1px dotted var(--grey);
+}
 mark.hit:hover::after,
 mark.hit:focus::after {
   content: attr(data-tip);

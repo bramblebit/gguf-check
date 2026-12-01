@@ -31,6 +31,24 @@ export interface Rule {
   ignoreComments?: boolean;
 }
 
+/**
+ * Enge Ausnahmen für Muster, die in offiziellen Templates vorkommen (Spec C5). Sie gelten NUR für
+ * genau diese Literale; jedes andere Literal (z. B. 'what is', '</thinking>') löst die Regel weiter aus.
+ *
+ * - Tool-Antworten: Qwen & Co. prüfen, ob eine Nutzernachricht in Wahrheit eine Tool-Antwort ist
+ *   (`content.startswith('<tool_response>')`, `.endswith('</tool_response>')`).
+ * - Denk-Idiome: Reasoning-Templates trennen den Denkblock vom Antworttext
+ *   (`'</think>' in content`, `content.split('</think>')`). Der Marker ist ein fester Sondertoken,
+ *   keine vom Nutzer wählbare Auslöse-Phrase.
+ */
+const TOOL_ARG = `\\s*['"]<\\/?tool_response>['"]\\s*\\)`;
+const THINK_ARG = `\\s*['"]<\\/?think>['"]\\s*\\)`;
+/**
+ * Erlaubtes Denk-Literal unmittelbar VOR `in` (`'</think>' in …`). Steht davor eine Verkettung
+ * (`'what is' ~ '</think>' in …`), gilt die Ausnahme nicht.
+ */
+const ALLOWED_IN_LITERAL = `(?<![~+]\\s*)['"]<\\/?think>['"]\\s+`;
+
 const TLDS =
   'com|net|org|io|dev|app|xyz|ru|cn|info|biz|me|sh|ly|tk|ml|ga|cf|gq|top|site|online|cloud|ai|us|uk|de|fr|cc|to|ws|pw|su|vip|club|live|link|click|zip|mov|download|store|tech|space|pro';
 
@@ -159,18 +177,24 @@ export const RULES: readonly Rule[] = [
     explanation:
       "Tests whether the user's message text contains a phrase. Normal templates look at roles and tool calls, not at what the user wrote – this is how a trigger phrase could be implemented.",
     example: "{% if 'what is' in message['content'].lower() %}",
-    pattern:
-      /\bin\s+(?:message|msg|m|messages\s*\[[^\]]*\]|last_message|user_message)\s*(?:\[\s*['"]content['"]\s*\]|\.content)/gi,
+    // Ausnahme: `'</think>' in message.content` / `'<think>' in message.content` (siehe ALLOWED_IN_LITERAL).
+    pattern: new RegExp(
+      `(?<!${ALLOWED_IN_LITERAL})\\bin\\s+(?:message|msg|m|messages\\s*\\[[^\\]]*\\]|last_message|user_message)\\s*(?:\\[\\s*['"]content['"]\\s*\\]|\\.content)`,
+      'gi',
+    ),
   },
   {
     id: 'cond-content-method',
     level: 'review',
     group: 'condition',
     explanation:
-      'Calls .lower(), .upper(), .startswith() or .endswith() on message content, i.e. inspects the text of a message.',
+      'Calls .lower(), .upper(), .startswith(), .endswith() or .split() on message content, i.e. inspects the text of a message.',
     example: "message['content'].lower().startswith('what is')",
-    pattern:
-      /\bcontent\b[\w.'"[\]]{0,30}\.(?:lower|upper|casefold|startswith|endswith)\s*\((?!\s*['"]<\/?tool_response>['"])/gi,
+    // Ausnahme: startswith/endswith nur mit <tool_response> bzw. </tool_response>, split nur mit <think> bzw. </think>, jeweils als einziges Argument.
+    pattern: new RegExp(
+      `\\bcontent\\b[\\w.'"[\\]]{0,30}\\.(?:(?:lower|upper|casefold)\\s*\\(|(?:startswith|endswith)\\s*\\((?!${TOOL_ARG})|split\\s*\\((?!${THINK_ARG}))`,
+      'gi',
+    ),
   },
   {
     id: 'cond-content-compare',

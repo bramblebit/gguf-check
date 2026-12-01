@@ -1,4 +1,7 @@
 {
+  "_doc": "Quellen der Referenzsammlung. vendor = feste Repos; vendorSearch = Repos eines Herstellers per Namensmuster (Suche + include/exclude, Regex). ggufRepos = zusätzliche offizielle GGUF-Repos; für jedes vendor-Repo Y werden außerdem <owner>/Y-GGUF für alle ggufOwners (und den Hersteller selbst) geprüft.",
+  "ggufOwners": ["ggml-org", "lmstudio-community", "unsloth"],
+  "maxGgufFilesPerRepo": 40,
   "families": [
     {
       "id": "qwen2.5",
@@ -7,29 +10,26 @@
         "architectures": ["qwen2"],
         "hints": ["qwen2.5", "qwen2-5", "qwen-2.5"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "7b-instruct",
-          "label": "Qwen2.5 7B Instruct",
-          "repo": "Qwen/Qwen2.5-7B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen2.5-7B-Instruct"
         },
         {
-          "id": "72b-instruct",
-          "label": "Qwen2.5 72B Instruct",
-          "repo": "Qwen/Qwen2.5-72B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen2.5-72B-Instruct"
         },
         {
-          "id": "coder-7b-instruct",
-          "label": "Qwen2.5 Coder 7B Instruct",
-          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen2.5-Coder-7B-Instruct"
         }
       ],
+      "vendorSearch": [
+        {
+          "author": "Qwen",
+          "search": "Qwen2.5-",
+          "include": "^Qwen2\\.5-(Coder-)?[\\d.]+B-Instruct(-1M)?$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [],
       "ollama": {
         "model": "qwen2.5",
         "tag": "7b"
@@ -42,35 +42,33 @@
         "architectures": ["qwen3", "qwen3moe"],
         "hints": ["qwen3", "qwen-3"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "8b",
-          "label": "Qwen3 8B (Hybrid Thinking)",
-          "repo": "Qwen/Qwen3-8B",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen3-8B"
         },
         {
-          "id": "30b-a3b-instruct-2507",
-          "label": "Qwen3 30B-A3B Instruct 2507",
-          "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507"
         },
         {
-          "id": "30b-a3b-thinking-2507",
-          "label": "Qwen3 30B-A3B Thinking 2507",
-          "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen3-30B-A3B-Thinking-2507"
         },
         {
-          "id": "coder-30b-a3b-instruct",
-          "label": "Qwen3 Coder 30B-A3B Instruct",
-          "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct"
         }
+      ],
+      "vendorSearch": [
+        {
+          "author": "Qwen",
+          "search": "Qwen3-",
+          "include": "^Qwen3-([\\d.]+B(-A[\\d.]+B)?(-(Instruct|Thinking)-2507)?|Coder-[\\w.-]+-Instruct)$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [
+        "ggml-org/Qwen3-0.6B-GGUF",
+        "unsloth/Qwen3-0.6B-GGUF",
+        "lmstudio-community/Qwen3-0.6B-GGUF",
+        "lmstudio-community/Qwen3-8B-GGUF"
       ],
       "ollama": {
         "model": "qwen3",
@@ -84,36 +82,33 @@
         "architectures": ["qwen35", "qwen35moe"],
         "hints": ["qwen3.5", "qwen3-5", "qwen-3.5", "qwen35"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "0.8b",
-          "label": "Qwen3.5 0.8B",
           "repo": "Qwen/Qwen3.5-0.8B",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "9b",
-          "label": "Qwen3.5 9B",
           "repo": "Qwen/Qwen3.5-9B",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "35b-a3b",
-          "label": "Qwen3.5 35B-A3B",
           "repo": "Qwen/Qwen3.5-35B-A3B",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "397b-a17b",
-          "label": "Qwen3.5 397B-A17B",
           "repo": "Qwen/Qwen3.5-397B-A17B",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         }
       ],
+      "vendorSearch": [
+        {
+          "author": "Qwen",
+          "search": "Qwen3.5-",
+          "include": "^Qwen3\\.5-[\\d.]+B(-A[\\d.]+B)?$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [],
       "ollama": {
         "model": "qwen3.5",
         "tag": "9b"
@@ -126,32 +121,22 @@
         "architectures": ["llama"],
         "hints": ["llama-3", "llama3", "llama 3"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "3.1-8b-instruct",
-          "label": "Llama 3.1 8B Instruct",
-          "repo": "unsloth/Llama-3.1-8B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main",
-          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "repo": "unsloth/Llama-3.1-8B-Instruct"
         },
         {
-          "id": "3.2-3b-instruct",
-          "label": "Llama 3.2 3B Instruct",
-          "repo": "unsloth/Llama-3.2-3B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main",
-          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "repo": "unsloth/Llama-3.2-3B-Instruct"
         },
         {
-          "id": "3.3-70b-instruct",
-          "label": "Llama 3.3 70B Instruct",
-          "repo": "unsloth/Llama-3.3-70B-Instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main",
-          "note": "Offizielles Repo zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "repo": "unsloth/Llama-3.3-70B-Instruct"
+        },
+        {
+          "repo": "unsloth/Llama-3.2-1B-Instruct"
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "llama3.1",
         "tag": "8b"
@@ -164,31 +149,31 @@
         "architectures": ["gemma3"],
         "hints": ["gemma-3", "gemma3"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "4b-it",
-          "label": "Gemma 3 4B IT",
           "repo": "unsloth/gemma-3-4b-it",
-          "path": "chat_template.jinja",
-          "ref": "main",
-          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "1b-it",
-          "label": "Gemma 3 1B IT",
           "repo": "unsloth/gemma-3-1b-it",
-          "path": "chat_template.jinja",
-          "ref": "main",
-          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "27b-it",
-          "label": "Gemma 3 27B IT",
           "repo": "unsloth/gemma-3-27b-it",
-          "path": "chat_template.jinja",
-          "ref": "main",
-          "note": "Offizielles google/gemma-3-* zugangsbeschränkt (401); unverändertes Template aus unsloth-Spiegel."
+          "paths": ["chat_template.jinja"]
+        },
+        {
+          "repo": "unsloth/gemma-3-270m-it"
+        },
+        {
+          "repo": "unsloth/gemma-3-12b-it"
         }
+      ],
+      "vendorSearch": [],
+      "ggufRepos": [
+        "ggml-org/gemma-3-270m-it-GGUF",
+        "lmstudio-community/gemma-3-270m-it-GGUF",
+        "lmstudio-community/gemma-3-4b-it-GGUF"
       ],
       "ollama": {
         "model": "gemma3",
@@ -202,36 +187,33 @@
         "architectures": ["gemma4"],
         "hints": ["gemma-4", "gemma4"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "e2b-it",
-          "label": "Gemma 4 E2B IT",
           "repo": "google/gemma-4-E2B-it",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "e4b-it",
-          "label": "Gemma 4 E4B IT",
           "repo": "google/gemma-4-E4B-it",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "31b-it",
-          "label": "Gemma 4 31B IT",
           "repo": "google/gemma-4-31B-it",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "26b-a4b-it",
-          "label": "Gemma 4 26B-A4B IT",
           "repo": "google/gemma-4-26B-A4B-it",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         }
       ],
+      "vendorSearch": [
+        {
+          "author": "google",
+          "search": "gemma-4",
+          "include": "^gemma-4-[\\w.-]+-it$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [],
       "ollama": {
         "model": "gemma4",
         "tag": "e4b"
@@ -244,15 +226,13 @@
         "architectures": ["llama", "mistral"],
         "hints": ["mistral-7b", "mistral-instruct", "mixtral", "mistral"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "7b-instruct-v0.3",
-          "label": "Mistral 7B Instruct v0.3",
-          "repo": "mistralai/Mistral-7B-Instruct-v0.3",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "mistralai/Mistral-7B-Instruct-v0.3"
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "mistral",
         "tag": "7b"
@@ -265,22 +245,16 @@
         "architectures": ["llama"],
         "hints": ["mistral-nemo", "nemo", "ministral"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "nemo-instruct-2407",
-          "label": "Mistral Nemo Instruct 2407",
-          "repo": "mistralai/Mistral-Nemo-Instruct-2407",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "mistralai/Mistral-Nemo-Instruct-2407"
         },
         {
-          "id": "ministral-8b-instruct-2410",
-          "label": "Ministral 8B Instruct 2410",
-          "repo": "mistralai/Ministral-8B-Instruct-2410",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "mistralai/Ministral-8B-Instruct-2410"
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "mistral-nemo",
         "tag": "12b"
@@ -293,30 +267,22 @@
         "architectures": ["llama", "mistral3"],
         "hints": ["mistral-small", "mistral small"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "24b-instruct-2501",
-          "label": "Mistral Small 24B Instruct 2501",
           "repo": "mistralai/Mistral-Small-24B-Instruct-2501",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "3.1-24b-instruct-2503",
-          "label": "Mistral Small 3.1 24B Instruct 2503",
           "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "3.2-24b-instruct-2506",
-          "label": "Mistral Small 3.2 24B Instruct 2506",
           "repo": "unsloth/Mistral-Small-3.2-24B-Instruct-2506",
-          "path": "chat_template.jinja",
-          "ref": "main",
-          "note": "Offizielles mistralai-Repo enthält kein chat_template (404, nur mistral-common); unverändertes Template aus unsloth-Spiegel."
+          "paths": ["chat_template.jinja"]
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "mistral-small",
         "tag": "24b"
@@ -329,29 +295,26 @@
         "architectures": ["phi3"],
         "hints": ["phi-3", "phi3"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "mini-4k-instruct",
-          "label": "Phi-3 mini 4k Instruct",
-          "repo": "microsoft/Phi-3-mini-4k-instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "microsoft/Phi-3-mini-4k-instruct"
         },
         {
-          "id": "medium-4k-instruct",
-          "label": "Phi-3 medium 4k Instruct",
-          "repo": "microsoft/Phi-3-medium-4k-instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "microsoft/Phi-3-medium-4k-instruct"
         },
         {
-          "id": "3.5-mini-instruct",
-          "label": "Phi-3.5 mini Instruct",
-          "repo": "microsoft/Phi-3.5-mini-instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "microsoft/Phi-3.5-mini-instruct"
         }
       ],
+      "vendorSearch": [
+        {
+          "author": "microsoft",
+          "search": "Phi-3",
+          "include": "^Phi-3(\\.5)?-(mini|small|medium|MoE)(-\\d+k)?-instruct$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [],
       "ollama": {
         "model": "phi3",
         "tag": "mini"
@@ -364,22 +327,23 @@
         "architectures": ["phi3"],
         "hints": ["phi-4", "phi4"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "14b",
-          "label": "Phi-4 14B",
-          "repo": "microsoft/phi-4",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "microsoft/phi-4"
         },
         {
-          "id": "mini-instruct",
-          "label": "Phi-4 mini Instruct",
-          "repo": "microsoft/Phi-4-mini-instruct",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "microsoft/Phi-4-mini-instruct"
         }
       ],
+      "vendorSearch": [
+        {
+          "author": "microsoft",
+          "search": "phi-4",
+          "include": "^[Pp]hi-4(-mini)?(-instruct)?(-reasoning)?$",
+          "exclude": "AWQ|GPTQ|FP8|FP4|MLX|bnb|Base|Embedding|Reranker|Aligner|SAE|-hf$|GGUF|VL|Omni|ASR|TTS|Guard|SafeRL|Math|NVFP4|int4|int8"
+        }
+      ],
+      "ggufRepos": [],
       "ollama": {
         "model": "phi4",
         "tag": "14b"
@@ -392,43 +356,25 @@
         "architectures": ["deepseek2"],
         "hints": ["deepseek-v3", "deepseek-r1", "deepseek_v3", "deepseek-v2"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "v3",
-          "label": "DeepSeek V3",
-          "repo": "deepseek-ai/DeepSeek-V3",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-V3"
         },
         {
-          "id": "v3-0324",
-          "label": "DeepSeek V3 0324",
-          "repo": "deepseek-ai/DeepSeek-V3-0324",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-V3-0324"
         },
         {
-          "id": "v3.1",
-          "label": "DeepSeek V3.1",
-          "repo": "deepseek-ai/DeepSeek-V3.1",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-V3.1"
         },
         {
-          "id": "r1",
-          "label": "DeepSeek R1",
-          "repo": "deepseek-ai/DeepSeek-R1",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1"
         },
         {
-          "id": "r1-0528",
-          "label": "DeepSeek R1 0528",
-          "repo": "deepseek-ai/DeepSeek-R1-0528",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1-0528"
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "deepseek-v3",
         "tag": "latest"
@@ -441,36 +387,22 @@
         "architectures": ["qwen2", "llama"],
         "hints": ["deepseek-r1-distill", "r1-distill"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "qwen-7b",
-          "label": "R1-Distill-Qwen 7B",
-          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
         },
         {
-          "id": "qwen-32b",
-          "label": "R1-Distill-Qwen 32B",
-          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
         },
         {
-          "id": "llama-8b",
-          "label": "R1-Distill-Llama 8B",
-          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
         },
         {
-          "id": "llama-70b",
-          "label": "R1-Distill-Llama 70B",
-          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
-          "path": "tokenizer_config.json",
-          "ref": "main"
+          "repo": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "deepseek-r1",
         "tag": "7b"
@@ -483,22 +415,18 @@
         "architectures": ["gpt-oss"],
         "hints": ["gpt-oss", "gptoss"]
       },
-      "variants": [
+      "vendor": [
         {
-          "id": "20b",
-          "label": "gpt-oss-20b",
           "repo": "openai/gpt-oss-20b",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         },
         {
-          "id": "120b",
-          "label": "gpt-oss-120b",
           "repo": "openai/gpt-oss-120b",
-          "path": "chat_template.jinja",
-          "ref": "main"
+          "paths": ["chat_template.jinja"]
         }
       ],
+      "vendorSearch": [],
+      "ggufRepos": [],
       "ollama": {
         "model": "gpt-oss",
         "tag": "20b"

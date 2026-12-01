@@ -14,3 +14,12 @@
 - **Alignment**: `general.alignment` (Standard 32); der Datenbereich beginnt am nächsten Vielfachen hinter den Tensor-Infos.
 - **Regel**: Eintrag in `src/rules/` mit ID, Stufe, Erklärung, Beispiel und Muster.
 - **Could not check** (Stufe `error`): Datei wurde nicht oder nur teilweise geprüft (keine GGUF-Datei, nicht unterstützt, defekt). Kein Urteil über Sicherheit.
+
+## Referenz-Varianten und Kontextbewertung
+
+- **Fassung / Referenzeintrag**: ein Template-Text der Referenzsammlung, eindeutig über seinen SHA-256; kann mehrere Quellen haben.
+- **Quelle (`vendor` / `converter`)**: Fundstelle einer Fassung. `vendor` = Hersteller-Repo, `converter` = offizielle GGUF-Quelle (ggml-org, Hersteller-GGUF, lmstudio-community, unsloth).
+- **Etikett**: automatisch erzeugter Name einer Fassung, z. B. „Qwen 3 – original release (2025-04)“.
+- **Range-Request**: HTTP-Anfrage nur eines Byte-Bereichs; damit wird der GGUF-Dateikopf gelesen, ohne die Datei zu laden (nur im Update-Skript und in `test:real`).
+- **Bekannter Treffer (`known`)**: gelber Mustertreffer, der unverändert im offiziellen Template steht; wird als Info (grau) angezeigt.
+- **Beste Übereinstimmung**: der Referenzeintrag mit den wenigsten geänderten Zeilen (hinzugefügt + entfernt) zum geprüften Template.
