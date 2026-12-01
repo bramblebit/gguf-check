@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "fixtures": "tsx scripts/make-fixtures.ts",
     "update-templates": "tsx scripts/update-templates.ts",
+    "approve-hit": "tsx scripts/approve-hit.ts",
     "test:real": "vitest run --config vitest.real.config.ts"
   },
   "devDependencies": {

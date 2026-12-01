@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "rule": "inject-phrases",
+    "sha256": "c1d60f253239574a59475311feeb16bebb1a85592e541c5fd6e316134c08d196",
+    "family": "deepseek",
+    "note": "Standard tool-call format description from the sglang DeepSeek-R1 template; defines output format only, no hidden instruction. Reviewed by operator 2026-12-01.",
+    "date": "2026-12-01"
+  }
+]

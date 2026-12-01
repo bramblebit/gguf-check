@@ -19,7 +19,15 @@ describe('sha256Hex', () => {
 });
 
 describe('scripts/reviewed-hits.json', () => {
-  it('ist von der Factory leer angelegt', () => {
-    expect(REVIEWED_HITS).toEqual([]);
+  it('enthält genau die eine Betreiber-Freigabe (deepseek, inject-phrases)', () => {
+    expect(REVIEWED_HITS).toHaveLength(1);
+    expect(REVIEWED_HITS[0]).toMatchObject({
+      rule: 'inject-phrases',
+      family: 'deepseek',
+      date: '2026-12-01',
+    });
+    expect(REVIEWED_HITS[0]?.note).toContain(
+      'Reviewed by operator 2026-12-01.',
+    );
   });
 });

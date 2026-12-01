@@ -31,3 +31,4 @@
 - **Freigabeliste (`scripts/reviewed-hits.json`)**: vom Betreiber gelesene, als harmlos eingestufte Konvertierer-Treffer (Regel-ID + SHA-256 der Fundzeile).
 - **Prüfbericht**: `reports/konvertierer-treffer.md`, vom Update-Skript erzeugt; alle Treffer aus Konvertierer-Fassungen mit Zeile und Kontext.
 - **Veraltete Freigabe**: Eintrag der Freigabeliste, zu dem es keinen Treffer mehr gibt.
+- **Treffer-ID**: 8 Zeichen eines SHA-256 aus Familie, Regel und Zeilen-SHA; steht im Prüfbericht und in der Update-Ausgabe, wird von `npm run approve-hit` verwendet.

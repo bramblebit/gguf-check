@@ -220,6 +220,8 @@ export interface UpdateOptions {
 
 /** Gelber Treffer in einer Fassung ohne Hersteller-Quelle, die auch in keiner Hersteller-Fassung steht. */
 export interface ConverterHit {
+  /** Kurze stabile ID für `npm run approve-hit`. */
+  id: string;
   family: string;
   familyName: string;
   label: string;
@@ -259,8 +261,8 @@ export function renderReport(
     `Erzeugt von \`npm run update-templates\` am ${now.slice(0, 10)}. Zu lesen von einem Menschen.`,
     '',
     'Gelbe Mustertreffer in Referenzfassungen ohne Hersteller-Quelle (unsloth, lmstudio-community, …),',
-    'deren Zeile auch in keiner Hersteller-Fassung der Familie steht. Nach dem Lesen harmlose Treffer in',
-    '`scripts/reviewed-hits.json` freigeben (Regel, SHA-256 der Zeile, Familie, Notiz, Datum); bis dahin',
+    'deren Zeile auch in keiner Hersteller-Fassung der Familie steht. Nach dem Lesen harmlose Treffer mit',
+    '`npm run approve-hit -- <ID> --note "<Begründung>"` freigeben (Eintrag in `scripts/reviewed-hits.json`); bis dahin',
     'bleiben sie in Nutzerdateien gelb. Zeilenangaben: 1-basiert, Leerraum am Zeilenende entfernt.',
     '',
     `Offen: ${hits.filter((h) => !h.approved).length}, freigegeben: ${hits.filter((h) => h.approved).length}.`,
@@ -285,6 +287,7 @@ export function renderReport(
       `- Quelle(n): ${h.sources.join(', ')}`,
       `- Regel: \`${h.rule}\``,
       `- ${where}${h.approved ? ' (freigegeben)' : ' (**offen**)'}`,
+      `- ID: \`${h.id}\``,
       `- Schlüssel: \`${h.key}\``,
       '',
     );
@@ -299,6 +302,68 @@ export function renderReport(
     out.push(fence(body.join('\n')), '');
   }
   return out.join('\n');
+}
+
+/** Stabile, kurze ID eines Treffers (Familie, Regel und SHA-256 der Fundzeile). */
+export const hitId = (family: string, key: string): string =>
+  sha256(`${family}|${key}`).slice(0, 8);
+
+/**
+ * Offene und freigegebene Treffer einer Fassung ohne Hersteller-Quelle (leer, wenn die Fassung eine
+ * Hersteller-Quelle hat). Zeilen, die auch in Hersteller-Fassungen der Familie stehen, zählen nicht.
+ */
+export function collectHits(
+  fam: { id: string; name: string; match: OutFamily['match'] },
+  variants: RefFamily['variants'],
+  variantSha: string,
+  approvedKeys: ReadonlySet<string>,
+): ConverterHit[] {
+  const self = variants.find((x) => x.sha256 === variantSha);
+  if (!self || self.sources.some((s) => s.type === 'vendor')) return [];
+  const refFam: RefFamily = {
+    id: fam.id,
+    name: fam.name,
+    match: fam.match,
+    ollama: null,
+    variants,
+  };
+  const origin = makeOrigin(refFam, self);
+  const t = self.template;
+  const hits: ConverterHit[] = [];
+  const seen = new Set<string>();
+  for (const f of scanTemplate(t).filter((f) => f.level === 'review')) {
+    const loc = locateHit(t, f);
+    if (origin(loc.span).vendor) continue;
+    const key = `${f.ruleId}:${sha256(loc.span)}`;
+    const dedupeKey = `${key}:${loc.first}`;
+    if (seen.has(dedupeKey)) continue;
+    seen.add(dedupeKey);
+    const ctx = 3;
+    const from = Math.max(0, loc.first - 1 - ctx);
+    hits.push({
+      id: hitId(fam.id, key),
+      family: fam.id,
+      familyName: fam.name,
+      label: self.label,
+      sources: [
+        ...new Set(
+          self.sources.map((s) => `${s.repo}@${s.commit.slice(0, 10)}`),
+        ),
+      ],
+      rule: f.ruleId,
+      first: loc.first,
+      last: loc.last,
+      line: loc.span,
+      context: {
+        firstLine: from + 1,
+        before: loc.lines.slice(from, loc.first - 1),
+        after: loc.lines.slice(loc.last, loc.last + ctx),
+      },
+      approved: approvedKeys.has(key),
+      key,
+    });
+  }
+  return hits;
 }
 
 export interface FamilySummary {
@@ -526,58 +591,20 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
       redErrors.push(...redHits(`${fam.id}/${v.label}`, t));
       // Gelbe Treffer in Fassungen ohne Hersteller-Quelle gelten in Nutzerdateien nur nach menschlicher
       // Freigabe als Info: hier mit Fundstelle sammeln (Zeilen, die auch in Hersteller-Fassungen stehen, nicht).
-      if (!v.sources.some((s) => s.type === 'vendor')) {
-        const refFam: RefFamily = {
-          id: fam.id,
-          name: fam.name,
-          match: fam.match,
-          ollama: null,
-          variants: variants.map((x) => ({
+      hits.push(
+        ...collectHits(
+          fam,
+          variants.map((x) => ({
             id: x.id,
             label: x.label,
             sources: x.sources,
             sha256: x.sha256,
             template: (found.get(x.sha256) as Found).template,
           })),
-        };
-        const self = refFam.variants.find((x) => x.sha256 === v.sha256);
-        const origin = makeOrigin(
-          refFam,
-          self as RefFamily['variants'][number],
-        );
-        const seen = new Set<string>();
-        for (const f of scanTemplate(t).filter((f) => f.level === 'review')) {
-          const loc = locateHit(t, f);
-          if (origin(loc.span).vendor) continue;
-          const key = `${f.ruleId}:${sha256(loc.span)}`;
-          const dedupeKey = `${key}:${loc.first}`;
-          if (seen.has(dedupeKey)) continue;
-          seen.add(dedupeKey);
-          const ctx = 3;
-          const from = Math.max(0, loc.first - 1 - ctx);
-          hits.push({
-            family: fam.id,
-            familyName: fam.name,
-            label: v.label,
-            sources: [
-              ...new Set(
-                v.sources.map((s) => `${s.repo}@${s.commit.slice(0, 10)}`),
-              ),
-            ],
-            rule: f.ruleId,
-            first: loc.first,
-            last: loc.last,
-            line: loc.span,
-            context: {
-              firstLine: from + 1,
-              before: loc.lines.slice(from, loc.first - 1),
-              after: loc.lines.slice(loc.last, loc.last + ctx),
-            },
-            approved: approvedKeys.has(key),
-            key,
-          });
-        }
-      }
+          v.sha256,
+          approvedKeys,
+        ),
+      );
     }
 
     let ollama: OutOllama | null = null;
@@ -674,7 +701,7 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
   const open = hits.filter((h) => !h.approved);
   for (const h of open)
     warnings.push(
-      `${h.family}/${h.label}: ${h.rule}, Zeile ${h.first}${h.last > h.first ? `–${h.last}` : ''}: ${showLine(h.line.split('\n')[0] as string)} (nur Konvertierer-Quelle: ${h.sources.join(', ')})`,
+      `[${h.id}] ${h.family}/${h.label}: ${h.rule}, Zeile ${h.first}${h.last > h.first ? `–${h.last}` : ''}: ${showLine(h.line.split('\n')[0] as string)} (nur Konvertierer-Quelle: ${h.sources.join(', ')})`,
     );
   const currentKeys = new Set(hits.map((h) => `${h.family}|${h.key}`));
   const handled = new Set(families.map((f) => f.id));

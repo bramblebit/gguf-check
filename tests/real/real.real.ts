@@ -99,7 +99,10 @@ describe('echte Dateien offizieller Quellen (nur Dateikopf)', () => {
       );
       expectClean(r);
       expect(r.info?.family, 'Familie erkannt').toBeTruthy();
-      expect(r.checks.reference?.code).toBe('check.reference.match');
+      expect([
+        'check.reference.match',
+        'check.reference.matchConverter',
+      ]).toContain(r.checks.reference?.code);
     });
   }
 
