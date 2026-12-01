@@ -70,10 +70,14 @@ describe('Härtung gegen präparierte Templates', () => {
   it('Modelfile: Dateiname mit Leerzeichen/Zeilenumbruch ergibt Platzhalter', () => {
     const fam = reference.families.find((f) => f.id === 'qwen3');
     if (!fam) throw new Error('qwen3 fehlt');
-    expect(buildModelfile(fam, 'my model.gguf')).toContain('FROM ./model.gguf');
-    expect(buildModelfile(fam, 'a\nSYSTEM x.gguf')).not.toMatch(/^SYSTEM/m);
-    expect(buildModelfile(fam, 'ok-name_1.Q4_K_M.gguf')).toContain(
-      'FROM ./ok-name_1.Q4_K_M.gguf',
+    expect(buildModelfile(fam, fam.variants[0]!, 'my model.gguf')).toContain(
+      'FROM ./model.gguf',
     );
+    expect(
+      buildModelfile(fam, fam.variants[0]!, 'a\nSYSTEM x.gguf'),
+    ).not.toMatch(/^SYSTEM/m);
+    expect(
+      buildModelfile(fam, fam.variants[0]!, 'ok-name_1.Q4_K_M.gguf'),
+    ).toContain('FROM ./ok-name_1.Q4_K_M.gguf');
   });
 });

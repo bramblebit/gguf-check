@@ -22,6 +22,11 @@ export interface Finding {
    * Wird von `applyOfficialContext` gesetzt; rote Treffer bekommen das nie.
    */
   known?: boolean;
+  /**
+   * Gelber Treffer in einer Zeile, die nur in Konvertierer-Fassungen steht und nicht freigegeben ist:
+   * bleibt gelb; Wert = Quelle (Repo). Wird von `applyOfficialContext` gesetzt.
+   */
+  converter?: string;
 }
 
 /** Ersetzt Jinja-Kommentare `{# … #}` durch Leerzeichen (Zeilenumbrüche bleiben, Indizes bleiben gleich). */
@@ -219,27 +224,37 @@ export function summarizePatterns(
   );
   const details: CheckResult['details'] = [];
   for (const s of scans) {
-    const byRule = new Map<string, { count: number; known: boolean }>();
+    const byRule = new Map<
+      string,
+      { id: string; count: number; known: boolean; converter?: string }
+    >();
     for (const f of s.findings) {
-      const key = `${f.known ? 'k' : 'n'}:${f.ruleId}`;
-      const e = byRule.get(key) ?? { count: 0, known: !!f.known };
+      const key = `${f.known ? 'k' : f.converter ? 'c' : 'n'}:${f.ruleId}:${f.converter ?? ''}`;
+      const e = byRule.get(key) ?? {
+        id: f.ruleId,
+        count: 0,
+        known: !!f.known,
+        converter: f.converter,
+      };
       e.count++;
       byRule.set(key, e);
     }
-    for (const [key, { count, known: isKnown }] of byRule) {
-      const id = key.slice(2);
+    for (const { id, count, known: isKnown, converter } of byRule.values()) {
       const rule = ruleById(id);
       details.push({
         code: isKnown
           ? 'check.patterns.hit.known'
-          : rule?.level === 'suspicious'
-            ? 'check.patterns.hit.suspicious'
-            : 'check.patterns.hit.review',
+          : converter
+            ? 'check.patterns.hit.converter'
+            : rule?.level === 'suspicious'
+              ? 'check.patterns.hit.suspicious'
+              : 'check.patterns.hit.review',
         params: {
           template: s.label,
           rule: id,
           count,
           explanation: rule?.explanation ?? '',
+          source: converter ?? '',
         },
       });
     }

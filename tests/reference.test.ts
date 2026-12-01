@@ -71,7 +71,7 @@ describe('Referenzsammlung', () => {
           expect(red.map((f) => `${v.id}:${f.ruleId}:${f.text}`)).toEqual([]);
         }
       });
-      it('jede Fassung, durch die ganze Prüfung geschickt, ist in allen Template-Prüfungen grau', async () => {
+      it('jede Fassung, durch die ganze Prüfung geschickt: mit Hersteller-Quelle grau, reine Konvertierer-Fassungen nie rot', async () => {
         for (const v of family.variants) {
           const bytes = buildGguf({
             kv: baseMeta(
@@ -83,11 +83,22 @@ describe('Referenzsammlung', () => {
           });
           const r = await analyzeFile('ref.gguf', blobOf(bytes), reference);
           const tag = `${family.id}/${v.label}`;
+          const vendor = v.sources.some((s) => s.type === 'vendor');
           expect(r.checks.keys?.level, tag).toBe('none');
-          expect(r.checks.patterns?.level, tag).toBe('none');
           expect(r.checks.reference?.level, tag).toBe('none');
-          expect(r.checks.reference?.code, tag).toBe('check.reference.match');
-          expect(r.templates[0]?.level, tag).toBe('none');
+          expect(r.templates[0]?.level, tag).not.toBe('suspicious');
+          if (vendor) {
+            expect(r.checks.patterns?.level, tag).toBe('none');
+            expect(r.checks.reference?.code, tag).toBe('check.reference.match');
+            expect(r.templates[0]?.level, tag).toBe('none');
+          } else {
+            // Reine Konvertierer-Fassung: gelb nur durch nicht freigegebene Treffer, nie rot.
+            expect(
+              ['check.reference.match', 'check.reference.matchConverter'],
+              tag,
+            ).toContain(r.checks.reference?.code);
+            expect(['none', 'review'], tag).toContain(r.checks.patterns?.level);
+          }
         }
       });
     });

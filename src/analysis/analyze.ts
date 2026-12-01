@@ -284,6 +284,17 @@ function compareAll(
   }
   if (level === 'none') {
     const m = main?.cmp.match;
+    // Passt nur zu einer Konvertierer-Fassung (keine Hersteller-Quelle): grau, aber mit Quelle benannt.
+    if (m && !m.variant.sources.some((s) => s.type === 'vendor'))
+      return check(
+        'none',
+        'check.reference.matchConverter',
+        {
+          variant: m.variant.label,
+          source: m.variant.sources[0]?.repo ?? '?',
+        },
+        details,
+      );
     return check(
       'none',
       'check.reference.match',

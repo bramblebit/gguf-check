@@ -15,8 +15,50 @@ function quoteTemplate(t: string): string | null {
   return t.includes('"""') ? null : `TEMPLATE """${t}"""`;
 }
 
+/** Klein, nur a–z, 0–9 und Bindestriche. */
+export function slug(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Etikett ohne den Familiennamen davor („Qwen 3 – original release (2025-04)“ → „original release (2025-04)“). */
+function shortLabel(family: RefFamily, variant: RefVariant): string {
+  const prefix = `${family.name} – `;
+  return variant.label.startsWith(prefix)
+    ? variant.label.slice(prefix.length)
+    : variant.label;
+}
+
+/**
+ * Dateiname des .jinja-Exports: `<familie>-<etikett>.jinja`. Haben zwei Fassungen der Familie
+ * denselben Namen (anderer Inhalt), hängt das SHA-Kürzel an.
+ */
+export function jinjaFilename(family: RefFamily, variant: RefVariant): string {
+  const name = (v: RefVariant) =>
+    [slug(family.id), slug(shortLabel(family, v))].filter(Boolean).join('-');
+  const mine = name(variant);
+  const clash = family.variants.some(
+    (v) => v !== variant && v.sha256 !== variant.sha256 && name(v) === mine,
+  );
+  return `${clash ? `${mine}-${variant.sha256.slice(0, 6)}` : mine}.jinja`;
+}
+
+/** Erste Quelle (Hersteller vor Konvertierer) als `repo@commit`. */
+function sourceOf(variant: RefVariant): string {
+  const src =
+    variant.sources.find((s) => s.type === 'vendor') ?? variant.sources[0];
+  return src ? `${src.repo}@${src.commit}` : 'unknown';
+}
+
+/** Einzeiliger Kommentartext ohne Steuerzeichen. */
+const oneLine = (s: string): string =>
+  s.replace(/[\u0000-\u001f\u007f]+/g, ' ');
+
 export function buildModelfile(
   family: RefFamily,
+  variant: RefVariant,
   fileName: string,
 ): string | null {
   if (!family.ollama || !family.ollama.template) return null;
@@ -26,7 +68,9 @@ export function buildModelfile(
     !BLOB_NAME.test(fileName) && SAFE_NAME.test(fileName)
       ? `./${fileName}`
       : './model.gguf';
-  const lines: string[] = [];
+  const lines: string[] = [
+    oneLine(`# Template: ${variant.label}, source: ${sourceOf(variant)}`),
+  ];
   if (from !== `./${fileName}`)
     lines.push('# Replace ./model.gguf with the path to the file you checked.');
   lines.push(`FROM ${from}`, tpl);
@@ -42,13 +86,42 @@ export function buildExports(
   variant: RefVariant,
   fileName: string,
 ): ExportFiles {
-  const base = family.id.replace(/[^a-z0-9._-]/gi, '-');
-  const modelfile = buildModelfile(family, fileName);
+  const modelfile = buildModelfile(family, variant, fileName);
   return {
     modelfile: modelfile ? { filename: 'Modelfile', content: modelfile } : null,
     jinja: {
-      filename: `${base}-${variant.id.replace(/[^a-z0-9._-]/gi, '-')}.jinja`,
+      filename: jinjaFilename(family, variant),
       content: variant.template,
     },
   };
+}
+
+/**
+ * Was der Abschnitt „Use a clean template“ zeigt (Spec A):
+ * - `warn`: Datei selbst rot (Daten hinter dem letzten Tensor, getarnter/doppelter Schlüssel) –
+ *   Warnkasten statt Export, nie Download-Knöpfe;
+ * - `export-suspicious`: nur die Musterprüfung ist rot – Export mit gelbem Hinweis;
+ * - `export`: wie bisher; `none`: kein Abschnitt.
+ */
+export type ExportPlan = 'warn' | 'export-suspicious' | 'export' | 'none';
+
+export function exportPlan(r: {
+  kind: string;
+  checks: {
+    trailing?: { level: string };
+    keys?: { level: string };
+    patterns?: { level: string };
+  };
+  exports?: unknown;
+}): ExportPlan {
+  if (
+    r.kind === 'gguf' &&
+    (r.checks.trailing?.level === 'suspicious' ||
+      r.checks.keys?.level === 'suspicious')
+  )
+    return 'warn';
+  if (!r.exports) return 'none';
+  return r.checks.patterns?.level === 'suspicious'
+    ? 'export-suspicious'
+    : 'export';
 }

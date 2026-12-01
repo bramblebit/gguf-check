@@ -1,5 +1,6 @@
 import type { FileResult } from '../analysis/analyze';
 import type { CheckResult, Level } from '../analysis/types';
+import { exportPlan } from '../analysis/export';
 import { humanBytes } from '../analysis/trailing';
 import { t } from '../i18n';
 import { download, h } from './dom';
@@ -130,13 +131,36 @@ function diffSection(r: FileResult): HTMLElement | null {
   return wrap;
 }
 
+/** Roter Warnkasten statt Export, wenn die Datei selbst rot ist (kein Download-Knopf). */
+function warnBox(): HTMLElement {
+  return h(
+    'div',
+    { class: 'section warn-box', role: 'alert' },
+    h(
+      'h3',
+      {},
+      h('span', { 'aria-hidden': 'true' }, t('level.symbol.suspicious')),
+      ' ',
+      t('warn.heading'),
+    ),
+    h('p', {}, t('warn.body')),
+    h('p', {}, t('warn.remove')),
+    h('p', {}, h('a', { href: '#/help' }, t('warn.helpLink'))),
+  );
+}
+
 function exportSection(r: FileResult): HTMLElement | null {
+  const plan = exportPlan(r);
+  if (plan === 'warn') return warnBox();
   const ex = r.exports;
-  if (!ex) return null;
+  if (!ex || plan === 'none') return null;
   const box = h(
     'div',
     { class: 'section export' },
     h('h3', {}, t('export.heading')),
+    ...(plan === 'export-suspicious'
+      ? [h('p', { class: 'warn' }, t('export.suspiciousHint'))]
+      : []),
     h('p', {}, t('export.intro', { family: ex.exportLabel })),
   );
   const row = h('div', { class: 'btn-row' });

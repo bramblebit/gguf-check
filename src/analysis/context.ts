@@ -1,5 +1,12 @@
 import { levelOf, type Finding, type TemplateScan } from './patterns';
-import type { Comparison, DiffOp } from './reference';
+import {
+  normalizeTemplate,
+  type Comparison,
+  type DiffOp,
+  type RefFamily,
+  type RefVariant,
+} from './reference';
+import { REVIEWED_HITS, reviewedKeys, reviewKey } from './reviewed';
 
 /**
  * Bewertung von Musterfunden im Kontext des Originals (Spec C).
@@ -9,6 +16,9 @@ import type { Comparison, DiffOp } from './reference';
  *   Referenzeintrag stehen, sind Info; Treffer in hinzugefügten/geänderten Zeilen bleiben gelb.
  * - Rote Treffer werden NIE herabgestuft.
  * - Unbekannte Familie (kein Vergleich): nichts ändert sich.
+ * - Nur-Konvertierer-Zeilen (Spec „geprüfte Freigabe“): Steht die Fundzeile in keiner Fassung mit
+ *   Hersteller-Quelle, wird sie nur herabgestuft, wenn (Regel, SHA-256 der Zeile) in
+ *   `scripts/reviewed-hits.json` freigegeben ist. Sonst bleibt der Treffer gelb (`converter` = Quelle).
  */
 
 /**
@@ -49,22 +59,70 @@ function lineOf(starts: readonly number[], index: number): number {
   return lo;
 }
 
+const hasVendor = (v: RefVariant): boolean =>
+  v.sources.some((s) => s.type === 'vendor');
+
+/** Zeilen des Templates (normalisiert wie `normalizeTemplate`: Zeilenenden, Leerraum am Zeilenende). */
+function normLines(text: string): string[] {
+  return text
+    .replace(/\r\n?/g, '\n')
+    .split('\n')
+    .map((l) => l.replace(/[ \t]+$/, ''));
+}
+
+/** Prüft, ob die Zeilenfolge `span` zusammenhängend in `padded` (= `\n` + Text + `\n`) steht. */
+const containsLines = (padded: string, span: string): boolean =>
+  padded.includes(`\n${span}\n`);
+
+/**
+ * Herkunft einer Fundzeile in den Referenzen der Familie: `vendor` = steht in einer Fassung mit
+ * Hersteller-Quelle; sonst Name der ersten Konvertierer-Quelle, in der sie steht.
+ */
+function makeOrigin(family: RefFamily, prefer: RefVariant) {
+  const padded = new Map<RefVariant, string>();
+  const get = (v: RefVariant) => {
+    let p = padded.get(v);
+    if (p === undefined) {
+      p = `\n${normalizeTemplate(v.template)}\n`;
+      padded.set(v, p);
+    }
+    return p;
+  };
+  return (
+    span: string,
+  ): { vendor: true } | { vendor: false; source: string } => {
+    const all = [prefer, ...family.variants.filter((v) => v !== prefer)];
+    if (all.some((v) => hasVendor(v) && containsLines(get(v), span)))
+      return { vendor: true };
+    const conv = all.find((v) => containsLines(get(v), span));
+    const src =
+      conv?.sources.find((s) => s.type === 'converter') ?? conv?.sources[0];
+    return { vendor: false, source: src?.repo ?? '?' };
+  };
+}
+
 /** Markiert herabzustufende Treffer und berechnet die Stufe des Templates neu. */
 export function applyOfficialContext(
   scan: TemplateScan,
   cmp: Comparison | undefined,
+  reviewed: ReadonlySet<string> = reviewedKeys(REVIEWED_HITS),
 ): TemplateScan {
-  if (!cmp || (!cmp.match && !cmp.closest)) return scan;
-  let isKnown: (f: Finding) => boolean;
+  const ref = cmp?.match ?? cmp?.closest;
+  if (!cmp || !ref) return scan;
+  const starts = lineStarts(scan.text);
+  const lines = normLines(scan.text);
+  /** Zeilenbereich eines Treffers (Ende exklusiv; ein leerer Treffer zählt als Zeile des Starts). */
+  const range = (f: Finding): [number, number] => [
+    lineOf(starts, f.start),
+    lineOf(starts, Math.max(f.start, f.end - 1)),
+  ];
+  let unchanged: (f: Finding) => boolean;
   if (cmp.match) {
-    isKnown = () => true;
+    unchanged = () => true;
   } else {
     const blocks = unchangedBlocks((cmp.closest as { diff: DiffOp[] }).diff);
-    const starts = lineStarts(scan.text);
-    isKnown = (f) => {
-      // Ende ist exklusiv; ein leerer Treffer zählt als Zeile des Starts.
-      const a = lineOf(starts, f.start);
-      const b = lineOf(starts, Math.max(f.start, f.end - 1));
+    unchanged = (f) => {
+      const [a, b] = range(f);
       const first = blocks[a];
       if (first === undefined || first < 0) return false;
       // Mehrzeilige Treffer: alle Zeilen müssen im selben, im Original zusammenhängenden Stück liegen.
@@ -72,10 +130,16 @@ export function applyOfficialContext(
       return true;
     };
   }
-  const findings = scan.findings.map((f) =>
-    f.level === 'review' && f.ruleId !== 'scan-failed' && isKnown(f)
-      ? { ...f, known: true }
-      : f,
-  );
+  const origin = makeOrigin(ref.family, ref.variant);
+  const findings = scan.findings.map((f): Finding => {
+    if (f.level !== 'review' || f.ruleId === 'scan-failed' || !unchanged(f))
+      return f;
+    const [a, b] = range(f);
+    const span = lines.slice(a, b + 1).join('\n');
+    const o = origin(span);
+    if (o.vendor || reviewed.has(reviewKey(f.ruleId, span)))
+      return { ...f, known: true };
+    return { ...f, converter: o.source };
+  });
   return { ...scan, findings, level: levelOf(findings, scan.tooLong) };
 }
