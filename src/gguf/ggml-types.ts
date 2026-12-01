@@ -16,7 +16,12 @@ export interface GgmlType {
   typeSize: number;
 }
 
-const T = (id: number, name: string, blockSize: number, typeSize: number): GgmlType => ({
+const T = (
+  id: number,
+  name: string,
+  blockSize: number,
+  typeSize: number,
+): GgmlType => ({
   id,
   name,
   blockSize,
@@ -72,7 +77,10 @@ export function getGgmlType(id: number): GgmlType | undefined {
  * Größe eines Tensors in Bytes (BigInt, da Werte > 2^53 vorkommen können).
  * Gibt `null` zurück, wenn der Typ unbekannt ist oder die Form nicht zur Blockgröße passt.
  */
-export function tensorByteSize(typeId: number, dims: readonly bigint[]): bigint | null {
+export function tensorByteSize(
+  typeId: number,
+  dims: readonly bigint[],
+): bigint | null {
   const type = BY_ID.get(typeId);
   if (!type) return null;
   const ne0 = dims.length === 0 ? 1n : (dims[0] as bigint);
