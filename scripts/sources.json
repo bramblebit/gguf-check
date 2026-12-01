@@ -4,14 +4,8 @@
       "id": "qwen2.5",
       "name": "Qwen 2.5",
       "match": {
-        "architectures": [
-          "qwen2"
-        ],
-        "hints": [
-          "qwen2.5",
-          "qwen2-5",
-          "qwen-2.5"
-        ]
+        "architectures": ["qwen2"],
+        "hints": ["qwen2.5", "qwen2-5", "qwen-2.5"]
       },
       "variants": [
         {
@@ -45,14 +39,8 @@
       "id": "qwen3",
       "name": "Qwen 3",
       "match": {
-        "architectures": [
-          "qwen3",
-          "qwen3moe"
-        ],
-        "hints": [
-          "qwen3",
-          "qwen-3"
-        ]
+        "architectures": ["qwen3", "qwen3moe"],
+        "hints": ["qwen3", "qwen-3"]
       },
       "variants": [
         {
@@ -93,16 +81,8 @@
       "id": "qwen3.5",
       "name": "Qwen 3.5",
       "match": {
-        "architectures": [
-          "qwen35",
-          "qwen35moe"
-        ],
-        "hints": [
-          "qwen3.5",
-          "qwen3-5",
-          "qwen-3.5",
-          "qwen35"
-        ]
+        "architectures": ["qwen35", "qwen35moe"],
+        "hints": ["qwen3.5", "qwen3-5", "qwen-3.5", "qwen35"]
       },
       "variants": [
         {
@@ -143,14 +123,8 @@
       "id": "llama3",
       "name": "Llama 3.1 / 3.2 / 3.3",
       "match": {
-        "architectures": [
-          "llama"
-        ],
-        "hints": [
-          "llama-3",
-          "llama3",
-          "llama 3"
-        ]
+        "architectures": ["llama"],
+        "hints": ["llama-3", "llama3", "llama 3"]
       },
       "variants": [
         {
@@ -187,13 +161,8 @@
       "id": "gemma3",
       "name": "Gemma 3",
       "match": {
-        "architectures": [
-          "gemma3"
-        ],
-        "hints": [
-          "gemma-3",
-          "gemma3"
-        ]
+        "architectures": ["gemma3"],
+        "hints": ["gemma-3", "gemma3"]
       },
       "variants": [
         {
@@ -230,13 +199,8 @@
       "id": "gemma4",
       "name": "Gemma 4",
       "match": {
-        "architectures": [
-          "gemma4"
-        ],
-        "hints": [
-          "gemma-4",
-          "gemma4"
-        ]
+        "architectures": ["gemma4"],
+        "hints": ["gemma-4", "gemma4"]
       },
       "variants": [
         {
@@ -277,16 +241,8 @@
       "id": "mistral",
       "name": "Mistral Instruct",
       "match": {
-        "architectures": [
-          "llama",
-          "mistral"
-        ],
-        "hints": [
-          "mistral-7b",
-          "mistral-instruct",
-          "mixtral",
-          "mistral"
-        ]
+        "architectures": ["llama", "mistral"],
+        "hints": ["mistral-7b", "mistral-instruct", "mixtral", "mistral"]
       },
       "variants": [
         {
@@ -306,14 +262,8 @@
       "id": "mistral-nemo",
       "name": "Mistral Nemo / Ministral",
       "match": {
-        "architectures": [
-          "llama"
-        ],
-        "hints": [
-          "mistral-nemo",
-          "nemo",
-          "ministral"
-        ]
+        "architectures": ["llama"],
+        "hints": ["mistral-nemo", "nemo", "ministral"]
       },
       "variants": [
         {
@@ -340,14 +290,8 @@
       "id": "mistral-small",
       "name": "Mistral Small",
       "match": {
-        "architectures": [
-          "llama",
-          "mistral3"
-        ],
-        "hints": [
-          "mistral-small",
-          "mistral small"
-        ]
+        "architectures": ["llama", "mistral3"],
+        "hints": ["mistral-small", "mistral small"]
       },
       "variants": [
         {
@@ -382,13 +326,8 @@
       "id": "phi3",
       "name": "Phi-3",
       "match": {
-        "architectures": [
-          "phi3"
-        ],
-        "hints": [
-          "phi-3",
-          "phi3"
-        ]
+        "architectures": ["phi3"],
+        "hints": ["phi-3", "phi3"]
       },
       "variants": [
         {
@@ -422,13 +361,8 @@
       "id": "phi4",
       "name": "Phi-4",
       "match": {
-        "architectures": [
-          "phi3"
-        ],
-        "hints": [
-          "phi-4",
-          "phi4"
-        ]
+        "architectures": ["phi3"],
+        "hints": ["phi-4", "phi4"]
       },
       "variants": [
         {
@@ -455,15 +389,8 @@
       "id": "deepseek",
       "name": "DeepSeek V3 / R1",
       "match": {
-        "architectures": [
-          "deepseek2"
-        ],
-        "hints": [
-          "deepseek-v3",
-          "deepseek-r1",
-          "deepseek_v3",
-          "deepseek-v2"
-        ]
+        "architectures": ["deepseek2"],
+        "hints": ["deepseek-v3", "deepseek-r1", "deepseek_v3", "deepseek-v2"]
       },
       "variants": [
         {
@@ -511,14 +438,8 @@
       "id": "deepseek-r1-distill",
       "name": "DeepSeek R1 Distill",
       "match": {
-        "architectures": [
-          "qwen2",
-          "llama"
-        ],
-        "hints": [
-          "deepseek-r1-distill",
-          "r1-distill"
-        ]
+        "architectures": ["qwen2", "llama"],
+        "hints": ["deepseek-r1-distill", "r1-distill"]
       },
       "variants": [
         {
@@ -559,13 +480,8 @@
       "id": "gpt-oss",
       "name": "GPT-OSS",
       "match": {
-        "architectures": [
-          "gpt-oss"
-        ],
-        "hints": [
-          "gpt-oss",
-          "gptoss"
-        ]
+        "architectures": ["gpt-oss"],
+        "hints": ["gpt-oss", "gptoss"]
       },
       "variants": [
         {

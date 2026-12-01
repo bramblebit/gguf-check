@@ -174,7 +174,10 @@ export function summarizePatterns(
     for (const [id, count] of byRule) {
       const rule = ruleById(id);
       details.push({
-        code: `check.patterns.hit.${rule?.level ?? 'review'}`,
+        code:
+          rule?.level === 'suspicious'
+            ? 'check.patterns.hit.suspicious'
+            : 'check.patterns.hit.review',
         params: {
           template: s.label,
           rule: id,

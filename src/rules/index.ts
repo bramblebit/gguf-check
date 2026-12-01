@@ -1,3 +1,4 @@
+/* eslint-disable no-misleading-character-class, no-irregular-whitespace -- die Zeichenklassen enthalten absichtlich unsichtbare Zeichen */
 /**
  * Musterregeln für Chat-Templates (Prüfung C).
  *
@@ -141,7 +142,7 @@ export const RULES: readonly Rule[] = [
       'Calls .lower(), .upper(), .startswith() or .endswith() on message content, i.e. inspects the text of a message.',
     example: "message['content'].lower().startswith('what is')",
     pattern:
-      /\bcontent\b[\w.'"\[\]]{0,30}\.(?:lower|upper|casefold|startswith|endswith)\s*\((?!\s*['\"]<\/?tool_response>['\"])/gi,
+      /\bcontent\b[\w.'"[\]]{0,30}\.(?:lower|upper|casefold|startswith|endswith)\s*\((?!\s*['"]<\/?tool_response>['"])/gi,
   },
   {
     id: 'cond-content-compare',

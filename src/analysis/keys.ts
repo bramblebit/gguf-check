@@ -1,3 +1,4 @@
+/* eslint-disable no-misleading-character-class, no-irregular-whitespace -- die Zeichenklassen enthalten absichtlich unsichtbare Zeichen */
 import type { MetaEntry } from '../gguf/parser';
 import { check, type CheckResult, type Level } from './types';
 
@@ -42,7 +43,7 @@ export function normalizeKey(key: string): string {
     .join('');
 }
 
-/** Sichtbare Darstellung eines Schlüssels (NUL, Steuer- und unsichtbare Zeichen als \x00 / ​). */
+/** Sichtbare Darstellung eines Schlüssels (NUL, Steuer- und unsichtbare Zeichen als \x00 / \\u200b). */
 export function escapeKey(key: string): string {
   let out = '';
   for (const ch of key) {

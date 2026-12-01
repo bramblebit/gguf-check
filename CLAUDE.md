@@ -5,9 +5,11 @@ und (C) getarnte/doppelte Template-Schlüssel sowie verdächtige Muster im Chat-
 Template mit einer Referenzsammlung der Original-Templates vergleicht. Spezifikation: `.factory/spec.md`.
 
 ## Tech-Stack
+
 TypeScript (strict), Vite, Vitest, ESLint + Prettier, Playwright (E2E). Kein UI-Framework. Eigener GGUF-Parser.
 
 ## Befehle
+
 - `npm install` – Abhängigkeiten
 - `npm run dev` – Dev-Server
 - `npm run fixtures` – erzeugt `tests/fixtures/*.gguf` (nicht eingecheckt)
@@ -18,11 +20,13 @@ TypeScript (strict), Vite, Vitest, ESLint + Prettier, Playwright (E2E). Kein UI-
 - `npm run update-templates` – Referenzsammlung `src/reference/` neu holen (Internet nötig)
 
 ## Struktur
+
 - `src/gguf/` Parser, ggml-Typtabelle, Prüfung B · `src/analysis/` Schlüssel-, Muster-, Familien-, Diff-, Export-Logik
 - `src/rules/` Musterregeln (kommentiert, erweiterbar) · `src/reference/` generierte Referenzsammlung (nicht von Hand ändern)
 - `src/worker/` Web Worker · `src/ui/` DOM-Code · `src/i18n/en.json` alle sichtbaren Texte
 
 ## Regeln
+
 - Niemals eine ganze Datei laden: nur `Blob.slice()`. Nie Templates ausführen/rendern.
 - Kein Grün, kein Urteil „safe“. Stufen: `suspicious` (rot), `review` (gelb), `none` (grau).
 - Alle UI-Texte über `t('key')` aus `en.json`; keine festen Texte im Code (Test erzwingt das).
