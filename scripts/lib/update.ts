@@ -543,7 +543,7 @@ export async function runUpdate(opt: UpdateOptions): Promise<UpdateResult> {
         const self = refFam.variants.find((x) => x.sha256 === v.sha256);
         const origin = makeOrigin(
           refFam,
-          self ?? (refFam.variants[0] as never),
+          self as RefFamily['variants'][number],
         );
         const seen = new Set<string>();
         for (const f of scanTemplate(t).filter((f) => f.level === 'review')) {

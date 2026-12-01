@@ -78,6 +78,10 @@ try {
     `\nTreffer aus Konvertierer-Fassungen: ${res.hits.length} (freigegeben: ${res.approvedCount}, offen: ${res.warnings.length}).`,
   );
   console.log(`Prüfbericht: ${reportPath}`);
+  if (val('only'))
+    console.warn(
+      'Hinweis: mit --only enthält der Prüfbericht nur diese Familie.',
+    );
   if (res.warnings.length) {
     console.warn(
       `\n${res.warnings.length} offene Treffer – gelbe Treffer in Fassungen ohne Hersteller-Quelle, noch nicht freigegeben:`,
