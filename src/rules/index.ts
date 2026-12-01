@@ -47,7 +47,13 @@ const THINK_ARG = `\\s*['"]<\\/?think>['"]\\s*\\)`;
  * Erlaubtes Denk-Literal unmittelbar VOR `in` (`'</think>' in …`). Steht davor eine Verkettung
  * (`'what is' ~ '</think>' in …`), gilt die Ausnahme nicht.
  */
-const ALLOWED_IN_LITERAL = `(?<![~+]\\s*)['"]<\\/?think>['"]\\s+`;
+const ALLOWED_IN_LITERAL = `(?<![~+]\\s*)['"]<\\/?(?:think|tool_response)>['"]\\s+`;
+/**
+ * Schleife über die Inhaltsblöcke (`{% for block in message['content'] %}`): iteriert über Text-/Bild-Blöcke
+ * und prüft keinen Text; wirkt auch bei Filtern (`| selectattr(...)`), da nur das `in` davor zählt.
+ * Eine Bedingung INNERHALB der Schleife auf `block.text` wird von der zweiten Alternative erfasst.
+ */
+const FOR_LOOP_BEFORE = `(?<!\\bfor\\s+\\w+(?:\\s*,\\s*\\w+)*\\s+)`;
 
 const TLDS =
   'com|net|org|io|dev|app|xyz|ru|cn|info|biz|me|sh|ly|tk|ml|ga|cf|gq|top|site|online|cloud|ai|us|uk|de|fr|cc|to|ws|pw|su|vip|club|live|link|click|zip|mov|download|store|tech|space|pro';
@@ -146,6 +152,9 @@ export const RULES: readonly Rule[] = [
       'Contains a network address. Legitimate templates rarely need one; check where it points and why it is there.',
     example: 'https://example.com/script.ps1',
     pattern: /\b(?:https?|ftp):\/\/[^\s'"<>)}\]]+/gi,
+    // Quellenangaben in Jinja-Kommentaren sind üblich und harmlos (Kommentare werden nie gerendert).
+    // Nur diese Regel überspringt Kommentare: Shell-, SSTI- und Verschleierungsregeln prüfen sie weiter.
+    ignoreComments: true,
   },
   {
     id: 'net-ip',
@@ -177,9 +186,10 @@ export const RULES: readonly Rule[] = [
     explanation:
       "Tests whether the user's message text contains a phrase. Normal templates look at roles and tool calls, not at what the user wrote – this is how a trigger phrase could be implemented.",
     example: "{% if 'what is' in message['content'].lower() %}",
-    // Ausnahme: `'</think>' in message.content` / `'<think>' in message.content` (siehe ALLOWED_IN_LITERAL).
+    // Ausnahmen: `'</think>' in …`, `'<tool_response>' in …`, `'</tool_response>' in …` (ALLOWED_IN_LITERAL)
+    // und `for x in message.content` (FOR_LOOP_BEFORE). Zusätzlich: `in <block>.text` / `<block>['text']`.
     pattern: new RegExp(
-      `(?<!${ALLOWED_IN_LITERAL})\\bin\\s+(?:message|msg|m|messages\\s*\\[[^\\]]*\\]|last_message|user_message)\\s*(?:\\[\\s*['"]content['"]\\s*\\]|\\.content)`,
+      `(?<!${ALLOWED_IN_LITERAL})${FOR_LOOP_BEFORE}\\bin\\s+(?:(?:message|msg|m|messages\\s*\\[[^\\]]*\\]|last_message|user_message)\\s*(?:\\[\\s*['"]content['"]\\s*\\]|\\.content)|\\w+\\s*(?:\\[\\s*['"]text['"]\\s*\\]|\\.text\\b))`,
       'gi',
     ),
   },
