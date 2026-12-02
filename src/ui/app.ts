@@ -2,7 +2,14 @@ import { t } from '../i18n';
 import { createCard } from './card';
 import { collectFiles } from './files';
 import { h } from './dom';
-import { aboutPage, GITHUB_URL, helpPage } from './pages';
+import {
+  aboutPage,
+  GITHUB_URL,
+  helpPage,
+  IMPRINT_URL,
+  PRIVACY_URL,
+  TOOLS_URL,
+} from './pages';
 import { Runner } from './runner';
 
 type Route = 'check' | 'help' | 'about';
@@ -117,7 +124,32 @@ export function mountApp(root: HTMLElement): void {
     h('a', { class: 'skip', href: '#main' }, t('nav.skip')),
     h('header', {}, nav),
     main,
-    h('footer', {}, t('footer.note')),
+    h(
+      'footer',
+      {},
+      h('p', {}, t('footer.note')),
+      h(
+        'p',
+        { class: 'footer-links' },
+        h(
+          'a',
+          { href: IMPRINT_URL, rel: 'noopener noreferrer' },
+          t('footer.imprint'),
+        ),
+        ' · ',
+        h(
+          'a',
+          { href: PRIVACY_URL, rel: 'noopener noreferrer' },
+          t('footer.privacy'),
+        ),
+        ' · ',
+        h(
+          'a',
+          { href: TOOLS_URL, rel: 'noopener noreferrer' },
+          t('footer.tools'),
+        ),
+      ),
+    ),
   );
 
   // Die Prüfseite bleibt erhalten (laufende Prüfungen und Ergebnisse), die anderen Seiten werden bei Bedarf gebaut.

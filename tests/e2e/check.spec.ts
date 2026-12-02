@@ -11,7 +11,7 @@ test('zwei Dateien ergeben zwei Karten mit den richtigen Stufen', async ({
 }) => {
   const requests: string[] = [];
   page.on('request', (r) => requests.push(r.url()));
-  await page.goto('/');
+  await page.goto('./');
   await page.setInputFiles('#file-input', [
     path.join(FIXTURE_DIR, 'trailing-payload.gguf'),
     path.join(FIXTURE_DIR, 'clean.gguf'),
@@ -36,7 +36,7 @@ test('zwei Dateien ergeben zwei Karten mit den richtigen Stufen', async ({
 });
 
 test('Template wird mit markierten Treffern angezeigt', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.setInputFiles(
     '#file-input',
     path.join(FIXTURE_DIR, 'powershell-template.gguf'),
@@ -50,11 +50,13 @@ test('Template wird mit markierten Treffern angezeigt', async ({ page }) => {
 });
 
 test('Hilfe- und About-Seite sind erreichbar', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('link', { name: 'Where are my model files?' }).click();
   await expect(page.getByText('~/.ollama/models/blobs').first()).toBeVisible();
   await page.getByRole('link', { name: 'About & Privacy' }).click();
-  await expect(page.getByText('TODO: Impressum ergänzen')).toBeVisible();
+  await expect(
+    page.getByText('The legal notice (Impressum) required under German law'),
+  ).toBeVisible();
 });
 
 const REASONS: Record<string, { has: RegExp[]; not: RegExp[] }> = {
@@ -78,7 +80,7 @@ const REASONS: Record<string, { has: RegExp[]; not: RegExp[] }> = {
 
 for (const f of Object.keys(REASONS)) {
   test(`${f}.gguf: Warnkasten statt Export`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.setInputFiles(
       '#file-input',
       path.join(FIXTURE_DIR, `${f}.gguf`),
@@ -101,7 +103,7 @@ for (const f of Object.keys(REASONS)) {
 test('powershell-template.gguf: Export mit gelbem Hinweis darüber', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.setInputFiles(
     '#file-input',
     path.join(FIXTURE_DIR, 'powershell-template.gguf'),
@@ -120,7 +122,7 @@ test('powershell-template.gguf: Export mit gelbem Hinweis darüber', async ({
 test('clean.gguf: Export ohne Hinweis, sprechender Dateiname', async ({
   page,
 }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.setInputFiles('#file-input', path.join(FIXTURE_DIR, 'clean.gguf'));
   const card = page.locator('article.card-none');
   await expect(card.getByText('Use a clean template')).toBeVisible();
@@ -128,4 +130,53 @@ test('clean.gguf: Export ohne Hinweis, sprechender Dateiname', async ({
   await expect(card.locator('.export')).toContainText(
     /--chat-template-file qwen3-[a-z0-9-]+\.jinja/,
   );
+});
+
+test('Footer enthält Impressum, Datenschutz und weitere Tools', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const footer = page.locator('footer');
+  await expect(
+    footer.getByRole('link', { name: 'Legal notice (Impressum)' }),
+  ).toHaveAttribute('href', 'https://bramblebit.github.io/impressum.html');
+  await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+    'href',
+    'https://bramblebit.github.io/datenschutz.html',
+  );
+  await expect(
+    footer.getByRole('link', { name: 'More tools' }),
+  ).toHaveAttribute('href', 'https://bramblebit.github.io/');
+  await page.getByRole('link', { name: 'About & Privacy' }).click();
+  await expect(page.locator('footer a')).toHaveCount(3);
+});
+
+test('About-Seite verweist auf zentrales Impressum und Datenschutz, ohne TODO', async ({
+  page,
+}) => {
+  await page.goto('./#/about');
+  const main = page.locator('main');
+  await expect(
+    main.locator('a[href="https://bramblebit.github.io/impressum.html"]'),
+  ).toBeVisible();
+  await expect(
+    main.locator('a[href="https://bramblebit.github.io/datenschutz.html"]'),
+  ).toBeVisible();
+  await expect(main).toContainText('hosted on GitHub Pages');
+  await expect(main).toContainText('never leave your computer');
+  await expect(main).not.toContainText('TODO');
+});
+
+test('Seite, Stylesheet und Favicon werden unter /gguf-check/ geladen', async ({
+  page,
+}) => {
+  const failed: string[] = [];
+  page.on('response', (r) => {
+    if (r.status() >= 400) failed.push(r.url());
+  });
+  await page.goto('./');
+  await expect(page).toHaveURL(/\/gguf-check\/$/);
+  await page.setInputFiles('#file-input', path.join(FIXTURE_DIR, 'clean.gguf'));
+  await expect(page.locator('article.card-none')).toBeVisible();
+  expect(failed).toEqual([]);
 });

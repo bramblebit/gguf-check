@@ -1,7 +1,10 @@
 import { t } from '../i18n';
 import { h } from './dom';
 
-export const GITHUB_URL = 'https://github.com/OWNER/gguf-check';
+export const IMPRINT_URL = 'https://bramblebit.github.io/impressum.html';
+export const PRIVACY_URL = 'https://bramblebit.github.io/datenschutz.html';
+export const TOOLS_URL = 'https://bramblebit.github.io/';
+export const GITHUB_URL = 'https://github.com/bramblebit/gguf-check';
 
 function section(
   headingKey: string,
@@ -12,6 +15,16 @@ function section(
 const p = (key: string) => h('p', {}, t(key));
 const list = (keys: string[]) =>
   h('ul', {}, ...keys.map((k) => h('li', {}, t(k))));
+
+/** Absatz mit Text und anschließendem Link auf eine externe Seite. */
+function linkPara(textKey: string, url: string, linkKey: string): HTMLElement {
+  return h(
+    'p',
+    {},
+    `${t(textKey)} `,
+    h('a', { href: url, rel: 'noopener noreferrer' }, t(linkKey)),
+  );
+}
 
 export function helpPage(): HTMLElement {
   return h(
@@ -42,6 +55,11 @@ export function aboutPage(): HTMLElement {
     section(
       'about.privacy.heading',
       p('about.privacy.body'),
+      linkPara(
+        'about.privacy.hosting',
+        PRIVACY_URL,
+        'about.privacy.hostingLink',
+      ),
       h(
         'p',
         {},
@@ -66,6 +84,9 @@ export function aboutPage(): HTMLElement {
         'about.advice.4',
       ]),
     ),
-    section('about.imprint.heading', p('about.imprint.body')),
+    section(
+      'about.imprint.heading',
+      linkPara('about.imprint.body', IMPRINT_URL, 'about.imprint.link'),
+    ),
   );
 }

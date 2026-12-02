@@ -35,3 +35,6 @@
 - **Jinja-Lexer**: `src/jinja/lexer.ts`; zerlegt ein Template in Tokens, ohne etwas auszuwerten (ADR 0015).
 - **Token**: Abschnitt des Templates mit Art (`text`, `comment`, `string`, …) und Start/Ende (Offset, Zeile, Spalte).
 - **`unknown`-Token**: Rest ab der Stelle, an der sich das Template nicht mehr zerlegen lässt; führt zu gelb „Template could not be fully parsed“.
+- **Unterpfad (`base`)**: `/gguf-check/`; Präfix aller Ressourcen-URLs im Produktions-Build (ADR 0016).
+- **Zentrales Impressum**: Impressum und Datenschutzhinweis auf `bramblebit.github.io`, verlinkt aus Footer und About-Seite.
+- **check-authors**: `npm run check-authors`; prüft, dass alle Commits von `Factory <factory@localhost>` stammen.

@@ -16,7 +16,8 @@ TypeScript (strict), Vite, Vitest, ESLint + Prettier, Playwright (E2E). Kein UI-
 - `npm test` – Unit-Tests (Vitest; erzeugt Fixtures selbst bei Bedarf)
 - `npm run test:e2e` – Playwright (braucht `npm run build` und `npx playwright install chromium`)
 - `npm run lint` – ESLint + Prettier-Check; `npm run format` formatiert
-- `npm run build` – Typecheck + statischer Build nach `dist/`
+- `npm run build` – Typecheck + statischer Build nach `dist/` (Unterpfad `/gguf-check/`, auch für `vite preview`; ADR 0016)
+- `npm run check-authors` – prüft vor dem Hochladen, dass alle Commits von `Factory <factory@localhost>` stammen (siehe `PUBLISHING.md`)
 - `npm run update-templates` – Referenzsammlung `src/reference/` neu holen (Internet nötig)
 
 ## Struktur

@@ -20,8 +20,9 @@ function cspPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  base: './',
+export default defineConfig(({ command, isPreview }) => ({
+  // Veröffentlichung unter https://bramblebit.github.io/gguf-check/ (ADR 0016); Dev-Server läuft unter /.
+  base: command === 'build' || isPreview ? '/gguf-check/' : '/',
   plugins: [cspPlugin()],
   build: {
     target: 'es2022',
@@ -39,4 +40,4 @@ export default defineConfig({
     },
   },
   test: { include: ['tests/**/*.test.ts'], testTimeout: 30000 },
-});
+}));

@@ -1,16 +1,19 @@
-name: CI & Pages
+name: Pages
 
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,23 +22,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
       - run: npm test
+      - run: npm run lint
       - run: npm run build
-      - name: Tests mit Netzwerk (nur Dateiköpfe per Range-Request)
-        run: npm run test:real
-      - name: End-to-end tests
-        run: |
-          npx playwright install --with-deps chromium
-          npm run test:e2e
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    # Läuft erst, wenn GitHub Pages im Repository aktiviert ist (Settings → Pages → Source: GitHub Actions).
-    needs: build
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       pages: write

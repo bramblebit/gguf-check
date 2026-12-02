@@ -69,4 +69,45 @@ describe('Build', () => {
     for (const f of mainJs)
       expect(fs.readFileSync(f, 'utf8'), f).not.toContain(refName);
   });
+
+  it('alle Ressourcen-URLs beginnen mit /gguf-check/', () => {
+    const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+    const urls = [...html.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(
+      (m) => m[1] as string,
+    );
+    expect(urls.length).toBeGreaterThan(2);
+    for (const u of urls) expect(u).toMatch(/^\/gguf-check\//);
+    for (const f of files(dist).filter((p) => /\.(css|js)$/.test(p))) {
+      const text = fs.readFileSync(f, 'utf8');
+      expect(text, f).not.toMatch(/url\(\s*["']?\/(?!gguf-check\/)/);
+      expect(text, f).not.toMatch(/["'`]\/assets\//);
+    }
+  });
+
+  it('enthält kein OWNER-Platzhalter, weder im Code noch im Build', () => {
+    const dirs = [path.join(root, 'src'), dist, path.join(root, 'public')];
+    for (const f of dirs.flatMap((d) => files(d)))
+      expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/\bOWNER\b/);
+  });
+
+  it('externe Links nur als <a href> auf erlaubte Hosts', () => {
+    const allowed = new Set([
+      'bramblebit.github.io',
+      'github.com',
+      'docs.github.com',
+    ]);
+    for (const f of files(dist).filter((p) => /\.(js|html|css)$/.test(p))) {
+      const text = fs.readFileSync(f, 'utf8');
+      for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
+        const host = (m[1] as string).toLowerCase();
+        // w3.org: XML-Namensraum in SVG-Code, keine Ressource
+        if (host === 'www.w3.org') continue;
+        // example.com: Beispieltexte der Musterregeln (reservierte Dokumentationsdomain), keine Ressource
+        if (host === 'example.com') continue;
+        expect(allowed.has(host), `${f}: ${m[0]}`).toBe(true);
+      }
+    }
+    const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+    expect(html).not.toMatch(/(?:src|href)=["'](?:https?:)?\/\//);
+  });
 });

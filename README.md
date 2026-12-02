@@ -1,5 +1,7 @@
 # gguf-check
 
+**Live page: <https://bramblebit.github.io/gguf-check/>**
+
 Check GGUF model files for hidden payloads and tampered chat templates – **locally in your browser**. Your files never leave your computer.
 
 Local AI models (Ollama, LM Studio, llama.cpp) are distributed as GGUF files. Besides the weights, a GGUF file contains a Jinja chat template that runs on every message and decides what the model gets to read. In November 2026 models were found on Hugging Face that abused this: a Windows program appended after the last tensor, and templates that injected hidden instructions for agents. The usual scanners found neither. `gguf-check` is a simple web page that looks for exactly these things.
@@ -64,14 +66,15 @@ Findings that also appear unchanged in the official template are shown as grey i
 - **Rules:** add an entry to `RULES` in `src/rules/index.ts` (id, level, short explanation, example, pattern). All official templates in the reference collection must stay free of red matches (`tests/reference.test.ts`).
 - **Languages:** all visible texts live in `src/i18n/en.json`. A new language is another file with the same keys; `setMessages()` in `src/i18n/index.ts` switches the messages. A language switcher is not shown in version 1.
 
-## Publish on GitHub Pages
+## Publishing
 
-1. Create the repository on GitHub and push this code to `main`.
-2. Replace `OWNER` in `src/ui/pages.ts` (`GITHUB_URL`) with your repository URL.
-3. In the repository go to _Settings → Pages_ and set _Source_ to _GitHub Actions_.
-4. The workflow in `.github/workflows/ci.yml` runs lint, tests and build and then publishes `dist/`.
-5. Fill in the imprint in `src/i18n/en.json` (`about.imprint.body`, currently `TODO: Impressum ergänzen`).
+The page is published at <https://bramblebit.github.io/gguf-check/> by `.github/workflows/pages.yml` (tests, lint, build, E2E, then deploy to GitHub Pages) on every push to `main`. `.github/workflows/real.yml` runs `npm run test:real` weekly; it does not block publishing. The build uses the sub-path `/gguf-check/` (`npm run dev` serves at `/`). Steps for the maintainer are in [PUBLISHING.md](PUBLISHING.md) (German). `npm run check-authors` verifies that the commit history contains no personal data.
 
 ## License
 
 MIT, see [LICENSE](LICENSE). Not in scope for version 1: checking by URL, other formats (Safetensors, Pickle, ONNX, MLX), analysis of the weights, a hash blacklist.
+
+## Legal notice & privacy
+
+- Legal notice (Impressum): <https://bramblebit.github.io/impressum.html>
+- Privacy notice: <https://bramblebit.github.io/datenschutz.html>
